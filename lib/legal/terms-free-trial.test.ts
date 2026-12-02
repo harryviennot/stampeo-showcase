@@ -27,6 +27,10 @@ interface Wording {
   paused: RegExp;
   /** No grace period follows a free trial. */
   noTrialGrace: RegExp;
+  /** While paused, the dashboard stays open to choosing a plan. */
+  dashboardLimitedToPlan: RegExp;
+  /** The dashboard listed among what stops working. */
+  dashboardListedAsUnavailable: RegExp;
   /** The 3-day grace period, and the failed payment it is for. */
   graceHeading: RegExp;
   graceOnlyForFailedPayment: RegExp;
@@ -38,6 +42,8 @@ const WORDING: Record<string, Wording> = {
     cardAtSignup: /payment card is requested at signup|card requested at signup is not debited/i,
     paused: /the service is paused/i,
     noTrialGrace: /No grace period applies after a free trial/i,
+    dashboardLimitedToPlan: /the dashboard is limited to choosing a plan/i,
+    dashboardListedAsUnavailable: /the dashboard, stamp addition/i,
     graceHeading: /3-day grace period/i,
     graceOnlyForFailedPayment: /3-day grace period\*\* applies only where a payment[^.]{0,120}fails/i,
   },
@@ -46,6 +52,8 @@ const WORDING: Record<string, Wording> = {
     cardAtSignup: /carte bancaire (?:est )?demandée à l['’]inscription/i,
     paused: /le service est mis en pause/i,
     noTrialGrace: /Aucune période de tolérance ne s['’]applique après un essai gratuit/i,
+    dashboardLimitedToPlan: /le tableau de bord se limite au choix d['’]un plan/i,
+    dashboardListedAsUnavailable: /le tableau de bord, l['’]ajout de tampons/i,
     graceHeading: /période de tolérance de 3 jours/i,
     graceOnlyForFailedPayment: /période de tolérance de 3 jours\*\* ne s['’]applique que lorsqu['’]un paiement[^.]{0,120}échoue/i,
   },
@@ -54,6 +62,8 @@ const WORDING: Record<string, Wording> = {
     cardAtSignup: /tarjeta bancaria al registrarse|tarjeta bancaria solicitada al registrarse/i,
     paused: /el servicio se pone en pausa/i,
     noTrialGrace: /no se aplica ningún periodo de tolerancia/i,
+    dashboardLimitedToPlan: /el panel se limita a la elección de un plan/i,
+    dashboardListedAsUnavailable: /el panel, la adición de sellos/i,
     graceHeading: /periodo de tolerancia de 3 días/i,
     graceOnlyForFailedPayment: /periodo de tolerancia de 3 días\*\* solo se aplica cuando falla un pago/i,
   },
@@ -62,6 +72,8 @@ const WORDING: Record<string, Wording> = {
     cardAtSignup: /wymagane jest podanie karty płatniczej|karta płatnicza podana przy rejestracji/i,
     paused: /usługa zostaje wstrzymana/i,
     noTrialGrace: /nie obowiązuje okres tolerancji/i,
+    dashboardLimitedToPlan: /panel pozwala wyłącznie wybrać plan/i,
+    dashboardListedAsUnavailable: /panel, dodawanie pieczątek/i,
     graceHeading: /3-dniowy okres tolerancji/i,
     graceOnlyForFailedPayment: /3-dniowy okres tolerancji\*\* obowiązuje wyłącznie wtedy, gdy nie powiedzie się płatność/i,
   },
@@ -99,6 +111,11 @@ describe.each(routing.locales)("Terms §5.1 free trial (%s)", (locale) => {
   it("pauses the service at the end of a trial with no plan, with no grace period", () => {
     expect(s51(locale)).toMatch(wording.paused);
     expect(s51(locale)).toMatch(wording.noTrialGrace);
+  });
+
+  it("keeps the dashboard open to choosing a plan once the trial has ended, and does not list it among what stops", () => {
+    expect(s51(locale)).toMatch(wording.dashboardLimitedToPlan);
+    expect(s51(locale)).not.toMatch(wording.dashboardListedAsUnavailable);
   });
 
   it("gives the 3-day grace period to a failed payment of a paid Subscription, and to nothing else", () => {
