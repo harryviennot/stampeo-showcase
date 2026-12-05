@@ -48,6 +48,14 @@ describe("the registry", () => {
     expect(LANDING_PAGES.platform.sections).not.toContain("faq");
   });
 
+  test("Platform opens with the hero, the business types, the proof and the problem, then what is delivered; the sectors sit right before the pricing and the numbers right after it", () => {
+    const { sections } = LANDING_PAGES.platform;
+
+    expect(sections.slice(0, 5)).toEqual(["hero", "marquee", "proof", "pain", "deliver"]);
+    expect(sections.indexOf("pricing") - sections.indexOf("sectors")).toBe(1);
+    expect(sections.indexOf("numbers") - sections.indexOf("pricing")).toBe(1);
+  });
+
   test.each(LANDING_SLUGS)("%s has the sectors and the pricing block", (slug) => {
     expect(LANDING_PAGES[slug].sections).toEqual(expect.arrayContaining(["sectors", "pricing"]));
   });
