@@ -1,6 +1,6 @@
 # Politique de Confidentialité : Stampeo
 
-**Dernière mise à jour : 10 novembre 2026**
+**Dernière mise à jour : 5 décembre 2026**
 
 ## 1. Introduction
 
@@ -79,6 +79,8 @@ Stampeo utilise aussi les données d'activité de l'équipe pour deux finalités
 
 Stampeo n'utilise pas les données d'activité de l'équipe pour évaluer les membres d'une équipe, et ne les communique à aucune autre entreprise.
 
+La mesure de l'utilisation du tableau de bord décrite au §3.4 est enregistrée pour l'entreprise, jamais pour un membre de l'équipe.
+
 ### 3.3 Clients finaux
 
 Les données collectées dépendent entièrement de la configuration choisie par l'entreprise. Les trois champs d'identification sont tous optionnels et désactivables indépendamment :
@@ -114,6 +116,7 @@ Pour tous les utilisateurs, nous pouvons collecter :
 - Données d'utilisation envoyées à PostHog pour nos statistiques internes : nom de l'événement, horodatage, page consultée, adresse IP du visiteur et, une fois le compte Business créé, l'identifiant de l'entreprise concernée. Aucun cookie n'est déposé et aucun identifiant n'est conservé dans le stockage du navigateur (voir §5)
 - Contexte de supervision des erreurs envoyé à Sentry en cas d'exception : identifiant utilisateur, identifiant d'entreprise, chemin de la requête et pile d'exécution (pas d'adresse email, pas de mot de passe, pas de données de paiement)
 - Pour les emails que nous adressons aux utilisateurs Business, les événements d'engagement enregistrés par notre prestataire d'envoi (Resend) : remise, ouverture, clic (y compris le lien cliqué), rejet (bounce) et signalement comme spam, rattachés à l'identifiant de l'entreprise et de l'utilisateur destinataire. Ils servent uniquement à mesurer et améliorer nos propres communications et à maintenir la qualité de nos listes, jamais à des fins publicitaires
+- Mesure de l'utilisation du tableau de bord, enregistrée pour l'entreprise et jamais pour une personne, tant que le tableau de bord ou l'assistant de configuration est ouvert : le type d'appareil (téléphone, tablette ou ordinateur), la famille de système d'exploitation et celle de navigateur, une plage de largeur de fenêtre, les rubriques du tableau de bord ouvertes et si c'était pendant la configuration, le temps d'activité, ainsi que l'heure de début et de fin de la visite. Pour déterminer le type d'appareil et la plage de largeur, votre navigateur envoie la taille de sa fenêtre, celle de votre écran et son type de pointeur : nos serveurs s'en servent à cette seule fin et ne les conservent pas. Rien n'est stocké sur votre appareil, et rien n'est enregistré si vous avez refusé la mesure d'audience (voir 5.1). Nous nous servons de ces données pour comprendre sur quels appareils le tableau de bord et la configuration sont utilisés, et si l'appareil de configuration influe sur la façon dont les entreprises démarrent, afin de prioriser les améliorations de la Plateforme. Le personnel autorisé de Stampeo les consulte sous forme de totaux et, pour chaque entreprise, sous forme de jours et de durées de visite (jamais l'heure de la journée, jamais le nom ni l'adresse email d'une personne), et les rapproche du fait que l'entreprise ait ou non souscrit un abonnement payant. Elles ne servent jamais à évaluer les membres d'une équipe, ne sont jamais communiquées à des tiers et ne sont jamais utilisées à des fins publicitaires. Base légale : notre intérêt légitime à améliorer la Plateforme (article 6.1.f du RGPD). Elles sont conservées 13 mois (voir §8)
 
 ## 4. Services tiers
 
@@ -158,6 +161,8 @@ Si votre navigateur émet un signal Global Privacy Control, nous le traitons com
 Les visiteurs situés aux États-Unis sont traités différemment, les lois des États applicables exigeant une information et une possibilité de refus plutôt qu'un consentement préalable. Les cookies de mesure et de publicité y sont chargés dès l'arrivée, et le lien **Vos choix de confidentialité** permet de les désactiver à tout moment. Il figure dans le pied de page de chaque page où nos cookies de mesure et de publicité peuvent être déposés. Un refus est conservé 13 mois et renouvelé à chacune de vos visites, et il est restauré depuis votre compte lorsque vous vous connectez au tableau de bord.
 
 Les règles qui s'appliquent à vous sont déterminées d'après le fuseau horaire de votre appareil. Lorsque les signaux divergent, les règles les plus strictes s'appliquent, et lorsque nous ne pouvons pas vous situer, ce sont les règles strictes (opt-in) qui s'appliquent. Nous n'utilisons pas votre adresse IP pour cela.
+
+La mesure de l'utilisation du tableau de bord (§3.4) ne fonctionne pas si vous avez refusé la mesure d'audience : rien n'est enregistré pour votre visite.
 
 ### 5.2 Cookies présents quel que soit votre choix
 
@@ -328,6 +333,7 @@ Les entreprises utilisant les broadcasts doivent publier leur propre politique d
 | Adresse IP et caractéristiques du navigateur utilisées pour la mesure des conversions (§5.5) | 45 jours au plus, puis supprimées |
 | Éléments de diagnostic de l'envoi de chaque étape signalée au titre du §5.5 (statut, heures des tentatives, code de réponse de la plateforme) | 13 mois |
 | Messages de réponse des plateformes aux étapes signalées au titre du §5.5 | 90 jours |
+| Mesure de l'utilisation du tableau de bord (§3.4) | 13 mois, puis suppression |
 | Enregistrements de consentement — preuve de vos choix en matière de cookies (§5.6) | 3 ans à compter de la fin du consentement (remplacement ou retrait). **Non** supprimés avec le compte Business : le lien vers le compte est retiré et l'enregistrement est conservé, au titre de l'article 17.3 b) et e) du RGPD |
 
 La durée de conservation de 24 mois pour les journaux d'accès support est définie pour permettre l'instruction d'un éventuel incident de sécurité tout en restant proportionnée à sa finalité, conformément aux recommandations de la CNIL en matière de journalisation des accès.
