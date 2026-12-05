@@ -20,53 +20,37 @@
     "cta": "Commencer",
     "ctaSubtext": "Essai gratuit de {trialDays} jours · Sans carte bancaire",
     "compareLink": "Comparer toutes les fonctionnalités",
-    "included": {
-      "title": "Inclus dans chaque plan",
-      "items": [
-        "Clients illimités, sans frais par client",
-        "Tampons, points ou niveaux",
-        "Apple Wallet et Google Wallet, sans appli",
-        "Vos clients prévenus à chaque visite",
-        "Une carte à vos couleurs, avec votre logo",
-        "Un téléphone suffit pour scanner les cartes"
-      ]
-    },
     "starter": {
       "name": "Starter",
-      "tagline": "Pour lancer votre carte de fidélité, sans papier",
-      "featuresLabel": "Starter comprend\u00a0:",
+      "tagline": "Pour lancer votre carte de fidélité",
+      "featuresLabel": "Pour démarrer\u00a0:",
       "features": [
-        "8\u00a0diffusions par mois pour vos offres",
-        "Vos visites en graphique, sur 30\u00a0jours",
-        "1 modèle de carte",
-        "2\u00a0personnes\u00a0: vous et un employé",
-        "On vous répond par e-mail"
+        "Votre carte dans Apple\u00a0Wallet et Google\u00a0Wallet",
+        "Tampons, points ou niveaux",
+        "8\u00a0diffusions par mois",
+        "Vous et un employé"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Pour transformer vos clients en habitués",
-      "featuresLabel": "Tout le plan Starter, plus\u00a0:",
+      "tagline": "Pour faire revenir vos clients plus souvent",
+      "featuresLabel": "Tout Starter, plus\u00a0:",
       "features": [
-        "Diffusions illimitées pour vos offres",
-        "Un rappel quand la récompense approche",
-        "Écrivez vos propres notifications",
-        "Les gros paniers rapportent plus de points",
-        "Vos chiffres en graphiques, sur 90\u00a0jours",
-        "Modèles de carte et équipe sans limite"
+        "Diffusions illimitées",
+        "Vos notifications, aux étapes de votre choix",
+        "Toute votre équipe, sans limite",
+        "Statistiques détaillées"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Pour gérer plusieurs établissements et anticiper",
-      "featuresLabel": "Tout le plan Growth, plus\u00a0:",
+      "tagline": "Pour plusieurs établissements",
+      "featuresLabel": "Tout Growth, plus\u00a0:",
       "features": [
-        "Plusieurs établissements et leurs chiffres",
+        "Plusieurs établissements",
         "Ciblez les clients qui ne viennent plus",
-        "Programmez vos diffusions à l'avance",
-        "1\u00a0an d'historique, fidélité mois par mois",
-        "Rappel à proximité (Apple\u00a0Wallet, bientôt)",
-        "On vous répond en priorité"
+        "Programmez vos diffusions",
+        "Assistance prioritaire"
       ]
     },
     "roi": {
@@ -110,54 +94,38 @@
     "cta": "Commencer",
     "ctaSubtext": "Essai gratuit de {trialDays} jours · Sans carte bancaire",
     "compareLink": "Comparer toutes les fonctionnalités",
-    "included": {
-      "title": "Inclus dans chaque plan",
-      "items": [
-        "Clients illimités, sans frais par client",
-        "Tampons, points ou niveaux",
-        "Apple Wallet et Google Wallet, sans appli",
-        "Vos clients prévenus à chaque visite",
-        "Une carte à vos couleurs, avec votre logo",
-        "Un téléphone suffit pour scanner les cartes"
-      ]
-    },
     "starter": {
       "name": "Starter",
-      "tagline": "Pour lancer votre carte de fidélité, sans papier",
+      "tagline": "Pour lancer votre carte de fidélité",
       "features": [
-        "8\u00a0diffusions par mois pour vos offres",
-        "Vos visites en graphique, sur 30\u00a0jours",
-        "1 modèle de carte",
-        "2\u00a0personnes\u00a0: vous et un employé",
-        "On vous répond par e-mail"
+        "Votre carte dans Apple\u00a0Wallet et Google\u00a0Wallet",
+        "Tampons, points ou niveaux",
+        "8\u00a0diffusions par mois",
+        "Vous et un employé"
       ],
-      "featuresLabel": "Starter comprend\u00a0:"
+      "featuresLabel": "Pour démarrer\u00a0:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Pour transformer vos clients en habitués",
+      "tagline": "Pour faire revenir vos clients plus souvent",
       "features": [
-        "Diffusions illimitées pour vos offres",
-        "Un rappel quand la récompense approche",
-        "Écrivez vos propres notifications",
-        "Les gros paniers rapportent plus de points",
-        "Vos chiffres en graphiques, sur 90\u00a0jours",
-        "Modèles de carte et équipe sans limite"
+        "Diffusions illimitées",
+        "Vos notifications, aux étapes de votre choix",
+        "Toute votre équipe, sans limite",
+        "Statistiques détaillées"
       ],
-      "featuresLabel": "Tout le plan Starter, plus\u00a0:"
+      "featuresLabel": "Tout Starter, plus\u00a0:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Pour gérer plusieurs établissements et anticiper",
+      "tagline": "Pour plusieurs établissements",
       "features": [
-        "Plusieurs établissements et leurs chiffres",
+        "Plusieurs établissements",
         "Ciblez les clients qui ne viennent plus",
-        "Programmez vos diffusions à l'avance",
-        "1\u00a0an d'historique, fidélité mois par mois",
-        "Rappel à proximité (Apple\u00a0Wallet, bientôt)",
-        "On vous répond en priorité"
+        "Programmez vos diffusions",
+        "Assistance prioritaire"
       ],
-      "featuresLabel": "Tout le plan Growth, plus\u00a0:"
+      "featuresLabel": "Tout Growth, plus\u00a0:"
     },
     "comparison": {
       "title": "Comparer toutes les fonctionnalités",

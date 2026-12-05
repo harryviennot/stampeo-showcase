@@ -20,53 +20,37 @@
     "cta": "Zaczynamy",
     "ctaSubtext": "{trialDays} dni za darmo · Bez karty płatniczej",
     "compareLink": "Porównaj wszystkie funkcje",
-    "included": {
-      "title": "W każdym planie",
-      "items": [
-        "Klienci bez limitu, bez opłat za klienta",
-        "Pieczątki, punkty lub poziomy",
-        "Apple Wallet i Google Wallet, bez aplikacji",
-        "Powiadomienie przy każdej wizycie",
-        "Karta w twoich kolorach, z twoim logo",
-        "Do skanowania kart wystarczy telefon"
-      ]
-    },
     "starter": {
       "name": "Starter",
-      "tagline": "Żeby ruszyć z kartą lojalnościową bez papieru",
-      "featuresLabel": "Starter obejmuje:",
+      "tagline": "Żeby ruszyć z kartą lojalnościową",
+      "featuresLabel": "Na start:",
       "features": [
-        "8\u00a0rozsyłek miesięcznie z twoimi ofertami",
-        "Wykres wizyt z ostatnich 30\u00a0dni",
-        "1 wzór karty",
-        "2\u00a0osoby: ty i ktoś z zespołu",
-        "Odpowiadamy przez e-mail"
+        "Twoja karta w Apple\u00a0Wallet i Google\u00a0Wallet",
+        "Pieczątki, punkty lub poziomy",
+        "8\u00a0rozsyłek miesięcznie",
+        "Ty i jedna osoba z zespołu"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Żeby nowi klienci zostali stałymi bywalcami",
-      "featuresLabel": "Wszystko z planu Starter, a do tego:",
+      "tagline": "Żeby klienci wracali częściej",
+      "featuresLabel": "Cały Starter, a do tego:",
       "features": [
-        "Rozsyłki bez limitu z twoimi ofertami",
-        "Przypomnienie, gdy nagroda jest blisko",
-        "Napisz własne powiadomienia",
-        "Większe zakupy, więcej punktów",
-        "Statystyki na wykresach z 90\u00a0dni",
-        "Wzory karty i zespół bez limitu"
+        "Rozsyłki bez limitu",
+        "Twoje powiadomienia na wybranych etapach",
+        "Cały zespół, bez limitu",
+        "Szczegółowe statystyki"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Żeby prowadzić wiele lokali i planować rozsyłki",
-      "featuresLabel": "Wszystko z planu Growth, a do tego:",
+      "tagline": "Dla więcej niż jednego lokalu",
+      "featuresLabel": "Cały Growth, a do tego:",
       "features": [
-        "Wiele lokali, każdy z własnymi wynikami",
+        "Wiele lokali",
         "Pisz tylko do klientów, którzy nie wracają",
-        "Zaplanuj rozsyłki z wyprzedzeniem",
-        "1\u00a0rok historii, powroty miesiąc po miesiącu",
-        "Przypomnienie w pobliżu lokalu (Apple\u00a0Wallet, wkrótce)",
-        "Odpowiadamy w pierwszej kolejności"
+        "Zaplanuj rozsyłki",
+        "Wsparcie priorytetowe"
       ]
     },
     "roi": {
@@ -110,54 +94,38 @@
     "cta": "Zaczynamy",
     "ctaSubtext": "{trialDays} dni za darmo · Bez karty płatniczej",
     "compareLink": "Porównaj wszystkie funkcje",
-    "included": {
-      "title": "W każdym planie",
-      "items": [
-        "Klienci bez limitu, bez opłat za klienta",
-        "Pieczątki, punkty lub poziomy",
-        "Apple Wallet i Google Wallet, bez aplikacji",
-        "Powiadomienie przy każdej wizycie",
-        "Karta w twoich kolorach, z twoim logo",
-        "Do skanowania kart wystarczy telefon"
-      ]
-    },
     "starter": {
       "name": "Starter",
-      "tagline": "Żeby ruszyć z kartą lojalnościową bez papieru",
+      "tagline": "Żeby ruszyć z kartą lojalnościową",
       "features": [
-        "8\u00a0rozsyłek miesięcznie z twoimi ofertami",
-        "Wykres wizyt z ostatnich 30\u00a0dni",
-        "1 wzór karty",
-        "2\u00a0osoby: ty i ktoś z zespołu",
-        "Odpowiadamy przez e-mail"
+        "Twoja karta w Apple\u00a0Wallet i Google\u00a0Wallet",
+        "Pieczątki, punkty lub poziomy",
+        "8\u00a0rozsyłek miesięcznie",
+        "Ty i jedna osoba z zespołu"
       ],
-      "featuresLabel": "Starter obejmuje:"
+      "featuresLabel": "Na start:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Żeby nowi klienci zostali stałymi bywalcami",
+      "tagline": "Żeby klienci wracali częściej",
       "features": [
-        "Rozsyłki bez limitu z twoimi ofertami",
-        "Przypomnienie, gdy nagroda jest blisko",
-        "Napisz własne powiadomienia",
-        "Większe zakupy, więcej punktów",
-        "Statystyki na wykresach z 90\u00a0dni",
-        "Wzory karty i zespół bez limitu"
+        "Rozsyłki bez limitu",
+        "Twoje powiadomienia na wybranych etapach",
+        "Cały zespół, bez limitu",
+        "Szczegółowe statystyki"
       ],
-      "featuresLabel": "Wszystko z planu Starter, a do tego:"
+      "featuresLabel": "Cały Starter, a do tego:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Żeby prowadzić wiele lokali i planować rozsyłki",
+      "tagline": "Dla więcej niż jednego lokalu",
       "features": [
-        "Wiele lokali, każdy z własnymi wynikami",
+        "Wiele lokali",
         "Pisz tylko do klientów, którzy nie wracają",
-        "Zaplanuj rozsyłki z wyprzedzeniem",
-        "1\u00a0rok historii, powroty miesiąc po miesiącu",
-        "Przypomnienie w pobliżu lokalu (Apple\u00a0Wallet, wkrótce)",
-        "Odpowiadamy w pierwszej kolejności"
+        "Zaplanuj rozsyłki",
+        "Wsparcie priorytetowe"
       ],
-      "featuresLabel": "Wszystko z planu Growth, a do tego:"
+      "featuresLabel": "Cały Growth, a do tego:"
     },
     "comparison": {
       "title": "Porównaj wszystkie funkcje",
