@@ -6,7 +6,8 @@ type Say = (key: string, values?: Record<string, string>) => string;
 /**
  * The price block of a plan card for one cadence: the per-month figure both
  * cadences lead with, the struck-through list price while a discount runs, and
- * the lines around them. The yearly total and what it saves sit in the sub-label.
+ * the lines around them. The yearly sub-label gives the year's total, what it
+ * saves, and what the plan costs month to month.
  */
 export function cardPriceProps(
   pricing: Pricing,
@@ -28,6 +29,7 @@ export function cardPriceProps(
       ? say("billedYearlyTotal", {
           price: formatMoney(view.yearlyTotal, pricing.currency, locale),
           saving: formatMoney(view.yearlySaving, pricing.currency, locale),
+          monthly: formatMoney(view.monthlyPrice, pricing.currency, locale),
         })
       : say("billedMonthly"),
   };

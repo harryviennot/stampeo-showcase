@@ -29,6 +29,10 @@ const CASES = SURFACES.flatMap((surface) => MARKETS.map((market) => [`${surface.
 
 const messagesOf = (locale: string, namespace: string) => loadCatalog(locale, "pricing.json")[namespace];
 
+/** The yearly sub-label with its three figures filled in: the year's total and saving, and what the plan costs month to month. */
+const billedYearly = (template: string, money: (amount: number) => string, { month, year }: { month: number; year: number }) =>
+  template.replace("{price}", money(year)).replace("{saving}", money(month * 12 - year)).replace("{monthly}", money(month));
+
 /** The cards of a rendered page, in order: the plan each is for and its markup, which ends with its feature list. */
 function cardsOf(html: string) {
   return html
@@ -94,7 +98,7 @@ describe("the prices the cards print", () => {
 
     PLANS.forEach((plan, at) => {
       const { month, year } = FALLBACK_PRICING[currency].tiers[plan];
-      const billed = messages.billedYearlyTotal.replace("{price}", money(year)).replace("{saving}", money(month * 12 - year));
+      const billed = billedYearly(messages.billedYearlyTotal, money, { month, year });
 
       expect(textOf(cards[at].html)).toContain([money(year / 12), messages.perMonth, billed].join("|"));
     });
@@ -111,7 +115,7 @@ describe("the prices the cards print", () => {
 
     return interval === "month"
       ? [money(month), messages.perMonth, messages.billedMonthly].join("|")
-      : [money(year / 12), messages.perMonth, messages.billedYearlyTotal.replace("{price}", money(year)).replace("{saving}", money(month * 12 - year))].join("|");
+      : [money(year / 12), messages.perMonth, billedYearly(messages.billedYearlyTotal, money, { month, year })].join("|");
   };
 
   test.each(INTERVAL_CASES)("%s: switching the cadence puts that cadence's price and its line on the card", (_name, interval, surface, locale, market, currency) => {
@@ -134,6 +138,42 @@ describe("the prices the cards print", () => {
       expect(textOf(renderIn(locale, card, { market }))).toContain(printed(interval, plan, currency, locale, messages));
     }
   });
+});
+
+describe("the yearly card also quotes the month-to-month price", () => {
+  /** What a shop would pay while the founding program is open: the founding rates, and list on Pro, which has none. */
+  const FOUNDING = { starter: { month: 10, year: 96 }, growth: { month: 20, year: 192 }, pro: { month: 60, year: 576 } } as const;
+
+  /** Every ladder the cards print, in the words of every locale and on both pages that print a plan card; the founding rates are euro ones. */
+  const ROWS = catalogLocales().flatMap((locale) =>
+    SURFACES.flatMap(({ namespace }) =>
+      PLANS.flatMap((plan) => [
+        ...(["eur", "usd"] as const).map((currency) => ({ locale, namespace, plan, currency, foundingOpen: false, ...FALLBACK_PRICING[currency].tiers[plan] })),
+        { locale, namespace, plan, currency: "eur" as const, foundingOpen: true, ...FOUNDING[plan] },
+      ]),
+    ),
+  ).map((row) => [`${row.locale} ${row.namespace} ${row.currency}${row.foundingOpen ? " founding" : ""} ${row.plan}`, row] as const);
+
+  test.each(ROWS)("%s: the line under the price holds what the plan costs month to month, the year's total and the saving", (_name, { locale, namespace, plan, currency, foundingOpen, month, year }) => {
+    const say = strictTranslator(locale, loadCatalog(locale, "pricing.json"), namespace);
+    const money = (amount: number) => formatMoney(amount, currency, locale);
+    const { subLabel } = cardPriceProps(FALLBACK_PRICING[currency], plan, "year", foundingOpen, locale, say);
+
+    expect(subLabel).toContain(money(month));
+    expect(subLabel).toContain(money(year));
+    expect(subLabel).toContain(money(month * 12 - year));
+  });
+
+  test.each(catalogLocales().flatMap((locale) => SURFACES.map(({ namespace }) => [`${locale} ${namespace}`, locale, namespace] as const)))(
+    "%s: the monthly view says only that it is billed monthly",
+    (_name, locale, namespace) => {
+      const say = strictTranslator(locale, loadCatalog(locale, "pricing.json"), namespace);
+
+      for (const plan of PLANS) {
+        expect(cardPriceProps(FALLBACK_PRICING.eur, plan, "month", false, locale, say).subLabel).toBe(messagesOf(locale, namespace).billedMonthly);
+      }
+    },
+  );
 });
 
 describe("what the cards hold", () => {

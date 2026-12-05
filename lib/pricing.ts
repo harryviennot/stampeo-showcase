@@ -142,6 +142,8 @@ export type PricingCardView = {
   /** Struck-through original, when one applies. Yearly cards have none: the
    *  saving is spelled out in words underneath instead. */
   discount?: { targetPrice: number };
+  /** What the plan costs paid month to month: the founding rate while the programme is open, the list price otherwise. */
+  monthlyPrice: number;
   /** What the customer is actually charged once a year. */
   yearlyTotal: number;
   /** Saved over a year versus paying monthly, in major units. */
@@ -183,6 +185,7 @@ export function yearlyCardView(
     return {
       isYearly: true,
       price: monthlyEquivalent(yearlyTotal),
+      monthlyPrice: monthlyRate,
       yearlyTotal,
       yearlySaving,
     };
@@ -191,6 +194,7 @@ export function yearlyCardView(
     isYearly: false,
     price: listMonthly,
     discount: founding ? { targetPrice: founding } : undefined,
+    monthlyPrice: monthlyRate,
     yearlyTotal,
     yearlySaving,
   };
