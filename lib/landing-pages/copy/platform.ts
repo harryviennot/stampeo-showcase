@@ -8,8 +8,9 @@ export const PLATFORM = {
       "Create, share and stamp a digital loyalty card in Apple Wallet and Google Wallet, run from a dashboard and a free Scanner app. Free trial, cancel anytime.",
   } satisfies PageMeta,
   hero: {
-    h1: "Loyalty cards for Apple & Google Wallet.",
-    accent: "Apple & Google Wallet.",
+    h1: "Customers come back. Revenue goes up.",
+    accent: "Revenue goes up.",
+    sub: "Loyalty cards in Apple Wallet and Google Wallet, with no app to download.",
   },
   /** What the hero's cards are, for a screen reader. */
   heroCards: {

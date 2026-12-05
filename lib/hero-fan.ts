@@ -303,10 +303,44 @@ export const PLATFORM_FAN_CARDS: Record<number, string> = {
   3: "pace",
 };
 
+/** Platform's desktop arch: a wide, shallow arc whose cards fill the width
+ *  under the headline instead of plunging down its flanks. Platform shows the
+ *  fan from `lg` only (a phone gets the wallet stack), so only the lg tier
+ *  changes. The lean of each pair, from the apex out, picks its place on the
+ *  circle. */
+export const PLATFORM_FAN_ARC = {
+  radiusPct: 125,
+  leans: [7.6, 15.3, 22.6],
+  /** A little larger than the homepage fan's, so the shallow arch fills a wide screen. */
+  cardWidth: "clamp(132px, 13vw, 220px)",
+} as const;
+
+/** Where a card leaning `lean` degrees sits on a circle of `radiusPct`:
+ *  offset = R sin0 from the middle, drop = R (1 - cos0). */
+function onArc(radiusPct: number, lean: number) {
+  const angle = (Math.abs(lean) * Math.PI) / 180;
+  const offset = radiusPct * Math.sin(angle) * Math.sign(lean);
+  return {
+    x: Math.round((50 + offset) * 10) / 10,
+    y: Math.round(radiusPct * (1 - Math.cos(angle)) * 100) / 100,
+  };
+}
+
+/** The seven places of Platform's arch: the homepage fan's, with the lg tier
+ *  on PLATFORM_FAN_ARC. */
+const PLATFORM_FAN_GEOMETRY: Omit<FanSlot, "cardId">[] = FAN_GEOMETRY.map((slot) => {
+  const width = { ...slot.width, lg: PLATFORM_FAN_ARC.cardWidth };
+  if (slot.index === 0) return { ...slot, width };
+  const lean = PLATFORM_FAN_ARC.leans[Math.abs(slot.index) - 1] * Math.sign(slot.index);
+  const { x, y } = onArc(PLATFORM_FAN_ARC.radiusPct, lean);
+  return { ...slot, x: { ...slot.x, lg: x }, y: { ...slot.y, lg: y }, r: { ...slot.r, lg: lean }, width };
+});
+
 /** The Platform fan for a season: the year-round cards by default, that
  *  season's own cards otherwise. */
 export function platformFanSlots(season: FanSeason): FanSlot[] {
-  return dealCards(season === "default" ? PLATFORM_FAN_CARDS : FAN_CARDS[season]);
+  const cards = season === "default" ? PLATFORM_FAN_CARDS : FAN_CARDS[season];
+  return PLATFORM_FAN_GEOMETRY.map((slot) => ({ ...slot, cardId: cards[slot.index] }));
 }
 
 export const PLATFORM_FAN_SLOTS: FanSlot[] = platformFanSlots(HERO_FAN_SEASON);

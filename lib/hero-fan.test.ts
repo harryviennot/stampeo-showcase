@@ -8,6 +8,7 @@ import {
   FAN_CARDS,
   FAN_SLOTS,
   HERO_FAN_SEASON,
+  PLATFORM_FAN_ARC,
   PLATFORM_FAN_CARDS,
   PLATFORM_FAN_SLOTS,
   fanSlots,
@@ -305,8 +306,25 @@ describe("the Platform page's cards", () => {
   const SEASONS = Object.keys(FAN_CARDS) as FanSeason[];
   const places = (slots: typeof FAN_SLOTS) => slots.map((s) => ({ ...s, cardId: "" }));
 
-  it("sit in the homepage fan's seven places in every season", () => {
-    for (const season of SEASONS) expect(places(platformFanSlots(season))).toEqual(places(FAN_SLOTS));
+  /** A slot's place on a phone and a tablet, where Platform shows the homepage fan's arch unchanged. */
+  const belowLg = (slots: typeof FAN_SLOTS) =>
+    slots.map(({ x, y, r, width, ...rest }) => ({ ...rest, cardId: "", x: [x.sm, x.md], y: [y.sm, y.md], r: [r.sm, r.md], width: [width.sm, width.md] }));
+
+  it("sit in the homepage fan's places below lg in every season", () => {
+    for (const season of SEASONS) expect(belowLg(platformFanSlots(season))).toEqual(belowLg(FAN_SLOTS));
+  });
+
+  it("sit on Platform's own shallow circle from lg, each where its lean says, with no card leaning past 25 degrees", () => {
+    const radius = PLATFORM_FAN_ARC.radiusPct;
+
+    for (const s of platformFanSlots("default")) {
+      const lean = (Math.abs(s.r.lg) * Math.PI) / 180;
+
+      expect(Math.abs(s.x.lg - 50)).toBeCloseTo(radius * Math.sin(lean), 0);
+      expect(s.y.lg).toBeCloseTo(radius * (1 - Math.cos(lean)), 0);
+      expect(Math.abs(s.r.lg)).toBeLessThanOrEqual(25);
+      expect(s.x.lg + (platformFanSlots("default").find((m) => m.index === -s.index)?.x.lg ?? 0)).toBeCloseTo(100);
+    }
   });
 
   it("are the year-round Platform set in the default season, Aurevo, the pages' sample café, at the apex", () => {

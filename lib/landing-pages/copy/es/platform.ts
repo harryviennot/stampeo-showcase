@@ -8,8 +8,9 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
       "Crea, comparte y sella una tarjeta de fidelidad digital en Apple Wallet y Google Wallet, desde un panel y una app de escaneo gratuita. Prueba gratis.",
   },
   hero: {
-    h1: "Tarjetas de fidelidad en Apple y Google Wallet.",
-    accent: "Apple y Google Wallet.",
+    h1: "Tus clientes vuelven. Tus ventas suben.",
+    accent: "Tus ventas suben.",
+    sub: "Tarjetas de fidelidad en Apple Wallet y Google Wallet, sin descargar ninguna app.",
   },
   heroCards: {
     stackAlt:

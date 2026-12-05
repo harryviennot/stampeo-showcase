@@ -5,6 +5,9 @@ import { ScaledCardWrapper } from "../card/ScaledCardWrapper";
 import { WalletCard } from "../card/WalletCard";
 import { InkArrow, InkNote } from "../ui/InkAnnotation";
 
+/** The strip's heights for the homepage arch, per tier. */
+const STRIP_HEIGHT = "h-[clamp(240px,62vw,280px)] sm:h-[clamp(320px,41vw,360px)] lg:h-[clamp(380px,30vw,470px)]";
+
 /**
  * The hero's arch of cards: seven real sample designs from the brand bank,
  * dealt out from the middle. Decoration — the headline in front of it carries
@@ -19,9 +22,13 @@ import { InkArrow, InkNote } from "../ui/InkAnnotation";
  * the demo card further down the page.
  *
  * `slots` deals another set of cards into the same seven places; it defaults
- * to the homepage's.
+ * to the homepage's. `height` replaces the strip's heights, for an arch of
+ * another shape.
  */
-export async function HeroCardFan({ slots = FAN_SLOTS }: Readonly<{ slots?: FanSlot[] }> = {}) {
+export async function HeroCardFan({
+  slots = FAN_SLOTS,
+  height = STRIP_HEIGHT,
+}: Readonly<{ slots?: FanSlot[]; height?: string }> = {}) {
   const t = await getTranslations("variant.hero");
 
   return (
@@ -33,7 +40,7 @@ export async function HeroCardFan({ slots = FAN_SLOTS }: Readonly<{ slots?: FanS
          every viewport. The height sets where the copy starts, so it has to
          clear the inner pair; the outer pairs hang below it on purpose, down
          the flanks of the headline. */
-      className="@container relative z-0 mx-auto max-w-[1800px] select-none h-[clamp(240px,62vw,280px)] sm:h-[clamp(320px,41vw,360px)] lg:h-[clamp(380px,30vw,470px)]"
+      className={`@container relative z-0 mx-auto max-w-[1800px] select-none ${height}`}
     >
       {slots.map((slot) => {
         const card = resolveFanCard(slot.cardId);

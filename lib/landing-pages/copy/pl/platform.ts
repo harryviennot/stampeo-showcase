@@ -8,8 +8,9 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
       "Cyfrowa karta lojalnościowa w Apple Wallet i Google Wallet: tworzysz ją w panelu, a pieczątki dodajesz w darmowej aplikacji. Darmowy okres próbny.",
   },
   hero: {
-    h1: "Karty lojalnościowe w Apple i Google Wallet.",
-    accent: "Apple i Google Wallet.",
+    h1: "Klienci wracają. Obroty rosną.",
+    accent: "Obroty rosną.",
+    sub: "Karty lojalnościowe w Apple Wallet i Google Wallet, bez pobierania aplikacji.",
   },
   heroCards: {
     stackAlt:
