@@ -240,7 +240,7 @@ describe("by the numbers", () => {
     expect(textOf(await block())).toContain(SHARED.cta);
   });
 
-  test("leaves the stamps issued count to the homepage: the page does not print it", async () => {
+  test("the numbers block prints no stamps issued count", async () => {
     const stamps = CATALOG.find((item) => /stamps/i.test(item.label));
     const text = textOf(await block());
 
