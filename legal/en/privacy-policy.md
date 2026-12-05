@@ -1,6 +1,8 @@
 # Privacy Policy: Stampeo
 
-**Last updated: November 10, 2026**
+**Last updated: December 5, 2026**
+
+{/* COUNSEL: set the date at sign-off */}
 
 ## 1. Introduction
 
@@ -79,6 +81,8 @@ Stampeo also uses staff activity data for two purposes of its own, as controller
 
 Stampeo does not use staff activity data to assess team members, and does not share it with any other business.
 
+The dashboard usage measurement described in §3.4 is recorded for the business, never for a team member. {/* COUNSEL: STA-597, confirm that this sentence is enough next to the controller roles in 2.1: the visits hold no user, role, name or email address, only the business */}
+
 ### 3.3 End Customers
 
 Data collected depends entirely on the configuration chosen by the business. All three identification fields are optional and can be disabled independently:
@@ -114,6 +118,7 @@ For all users, we may collect:
 - Usage data sent to PostHog for our internal product analytics: event name, timestamp, page viewed, visitor IP, and (after a Business account is created) the associated business identifier. No cookies are set and no identifier is persisted to browser storage (see §5)
 - Error-monitoring context sent to Sentry on exceptions: user identifier, business identifier, request path, and stack trace (no raw email, no password, no payment data)
 - For emails we send to Business Users, engagement events recorded by our email provider (Resend): delivery, open, click (including which link was clicked), bounce, and spam-complaint signals, linked to the recipient's business and user identifier. These are used only to measure and improve our own communications and to maintain list hygiene, never for advertising
+- Dashboard usage measurement, recorded for the business and never for a person, while the dashboard or the setup wizard is open: the type of device (phone, tablet or computer), the operating system and browser families, a range for the window width, the dashboard areas opened and whether that happened during setup, the active time, and when the visit started and ended. To work out the device type and the width range, your browser sends the size of its window, the size of its screen and its pointer type: our servers use them for that and do not store them. Nothing is stored on your device, and nothing is recorded if you have refused audience measurement (see 5.1). We use this data to understand which devices the dashboard and the setup are used on, and whether the device used for setup affects how businesses get started, so that we can prioritize improvements to the Platform. Authorized Stampeo personnel see it as totals and, for each business, as the days and lengths of its visits (never the time of day, never a person's name or email address), and compare it with whether the business became a paying customer. It is never used to assess team members, never shared with third parties, and never used for advertising. Legal basis: our legitimate interest in improving the Platform (GDPR Art. 6(1)(f)). It is kept for 13 months (see §8) {/* COUNSEL: STA-597, new bullet for the dashboard usage measurement. (1) Legal basis: legitimate interest (Art. 6(1)(f)). Please confirm it, and the balance against the people who use the dashboard: the visits hold no user, role, name or email address, but a business with a single owner still describes one person. (2) The browser sends its window size, screen size and pointer type, and our servers read them without storing them: please confirm whether reading them from the device needs consent (ePrivacy Art. 5(3), LCEN Art. 82). (3) The 5.4 consent exemption is deliberately not claimed: this measurement is compared with whether the business became a paying customer, so it does not qualify as strictly necessary audience measurement. */}
 
 ## 4. Third-Party Services
 
@@ -158,6 +163,8 @@ If your browser sends a Global Privacy Control signal, we treat it as a refusal 
 Visitors in the United States are handled differently, because the applicable state laws require notice and an opt-out rather than prior consent. There, measurement and advertising cookies load on arrival, and the **Your Privacy Choices** link switches them off at any time. It sits in the footer of every page where our measurement and advertising cookies can be set. A refusal is kept for 13 months and renewed on each visit, and when you sign in to the dashboard it is restored from your account.
 
 Which rules apply to you is decided from your device's time zone. When the signals disagree, the stricter rules apply, and where we cannot place you, the strict (opt-in) rules apply. We do not use your IP address for this.
+
+Dashboard usage measurement (§3.4) does not run when you have refused audience measurement: nothing is recorded for your visit. {/* COUNSEL: STA-597, the refusal is honored, but the 5.4 consent exemption is not claimed for this measurement (it is combined with billing data, so it does not qualify). Only a recorded refusal stops it: a visitor who has not chosen yet (opt-in regions) is not counted as refusing, and is recorded. Confirm the wording and that outcome */}
 
 ### 5.2 Cookies present whatever you choose
 
@@ -328,7 +335,10 @@ Businesses using broadcasts must publish their own privacy notice to their custo
 | IP address and browser characteristics used for conversion reporting (§5.5) | 45 days at most, then deleted |
 | Delivery diagnostics for each step reported under §5.5 (status, attempt times, the platform's response code) | 13 months |
 | Platforms' response messages to the steps reported under §5.5 | 90 days |
+| Dashboard usage measurement (§3.4) | 13 months, then deleted |
 | Consent records — proof of your cookie choices (§5.6) | 3 years after the consent ends (replaced or withdrawn). **Not** deleted with the Business account: the account link is removed and the record is kept, under GDPR Art. 17(3)(b) and (e) |
+
+{/* COUNSEL: STA-597, dashboard usage measurement is kept 13 months (395 days) and deleted with the business account it belongs to. Confirm the period is proportionate to the purpose */}
 
 The 24-month retention for support access logs is set to allow security-incident investigation while remaining proportionate to its purpose, in line with CNIL guidance on security logging.
 
