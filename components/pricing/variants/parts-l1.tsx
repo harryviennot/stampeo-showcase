@@ -210,9 +210,8 @@ export function PlanTrialLine({ card, tone }: Readonly<{ card: PricingCardView; 
 
 export type CtaKind = "keycap" | "keycap-on-ink" | "ink" | "outline";
 
-// A cream ledge and frame so the keycap still reads on the dark card; important because the keycap's own rule is unlayered.
-const KEYCAP_ON_INK =
-  "border-[var(--cream)]! shadow-[0_3px_0_var(--cream)]! hover:shadow-[0_4px_0_var(--cream)]! active:shadow-[0_0_0_var(--cream)]!";
+// On the dark card the keycap is a plain orange button: no frame, no ledge. Important because the keycap's own rule is unlayered.
+const KEYCAP_ON_INK = "border-transparent! shadow-none! hover:shadow-none! active:shadow-none!";
 
 function OutlineCta({ card, className }: Readonly<{ card: PricingCardView; className: string }>) {
   const onClick = useCtaTracking(card.trackAs, card.ctaHref);
