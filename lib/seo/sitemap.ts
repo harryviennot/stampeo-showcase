@@ -47,8 +47,8 @@ const absolute = (path: string) => `${SITEMAP_BASE_URL}${path}`;
 /**
  * Every indexable page, each with the hreflang cluster of its own page.
  * Only blog posts and comparison pages carry `lastModified`: theirs are the
- * dates that are real. Comparison pages come from the published ones, checked
- * against the competitor facts, unless a list is passed.
+ * dates that are real. Comparison pages default to the published ones, each
+ * dated from `facts`.
  */
 export function buildSitemap(
   comparisons: readonly ComparisonPage[] = comparisonPages(),
@@ -133,11 +133,12 @@ export function buildSitemap(
   // A US page is listed only while the US market is indexable, as its robots tag follows the same flag.
   for (const page of comparisons) {
     if (page.draft || (page.market === "us" && !MARKETS.us.indexable)) continue;
-    // The page's "Checked" date: the oldest fact it shows.
+    // Without facts the page has no checked date and its URL answers 404.
     const competitor = findCompetitor(page.competitor, facts);
+    if (!competitor) continue;
     entries.push({
       url: absolute(comparisonPath(page)),
-      ...(competitor && { lastModified: checkedDate(page, competitor) }),
+      lastModified: checkedDate(page, competitor),
       changeFrequency: "monthly",
       priority: 0.7,
     });

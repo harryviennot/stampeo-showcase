@@ -142,7 +142,7 @@ export type PricingCardView = {
   /** Struck-through original, when one applies. Yearly cards have none: the
    *  saving is spelled out in words underneath instead. */
   discount?: { targetPrice: number };
-  /** What the plan costs paid month to month: the founding rate while the programme is open, the list price otherwise. */
+  /** What the plan costs paid month to month: the founding rate when the tier has one and the programme is open, the list price otherwise. */
   monthlyPrice: number;
   /** What the customer is actually charged once a year. */
   yearlyTotal: number;

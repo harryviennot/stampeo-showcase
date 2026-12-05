@@ -108,7 +108,7 @@ describe.each(COPIES)("the homepage's questions in %s (%s)", (locale, market) =>
     expect(links.map((link) => link[1])).toEqual([market === "us" ? "/us/pricing" : localePath(locale, "/pricing")]);
   });
 
-  test("the three doubts shop owners type come before the price and the trial: buyers' doubts first, money last", () => {
+  test("the three doubts shop owners type come before the price and trial questions", () => {
     const { items } = faqOf(locale, market);
     const [stamping, promotion, smallShop] = [DOUBTS.selfStamping, DOUBTS.promotionWithoutNumbers, DOUBTS.smallShop].map((at) => items[at].answer);
     const words = [stamping, promotion, smallShop].map((answer) => answer.split(/\s+/).length);

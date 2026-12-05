@@ -155,6 +155,11 @@ describe("comparison pages", () => {
     }
   });
 
+  test("leaves out a page whose competitor has no facts, as its URL answers 404", () => {
+    const noFacts = buildSitemap(allComparisonPages(FIXTURES), []).map((entry) => entry.url);
+    expect(noFacts.filter((url) => /\/(?:us\/vs|comparatif)\//.test(url))).toEqual([]);
+  });
+
   test("never lists a draft", () => {
     expect(urls.filter((url) => /acme-loyalty-draft|acme-fidelite-brouillon/.test(url))).toEqual([]);
   });
@@ -169,7 +174,7 @@ describe("comparison pages", () => {
     const wasIndexable = MARKETS.us.indexable;
     MARKETS.us.indexable = false;
     try {
-      const held = buildSitemap(allComparisonPages(FIXTURES)).map((entry) => entry.url);
+      const held = buildSitemap(allComparisonPages(FIXTURES), FIXTURE_FACTS).map((entry) => entry.url);
       expect(held.filter((url) => url.includes("/us/vs/"))).toEqual([]);
       expect(held).toContain(`${SITEMAP_BASE_URL}/comparatif/acme-fidelite`);
     } finally {
