@@ -4,10 +4,12 @@ import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
 import { formatMoney } from "@/lib/pricing";
 import { PriceText } from "@/components/market/PriceText";
+import { MarketLink } from "@/components/market/MarketLink";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { InkArrow, InkNote } from "@/components/ui/InkAnnotation";
-import { InfoIcon } from "@/components/icons";
+import { ArrowRightIcon, CheckIcon, InfoIcon } from "@/components/icons";
 import type { CTALocation } from "@/lib/analytics";
+import type { Market } from "@/lib/markets";
 import { useCtaTracking } from "@/hooks/use-cta-tracking";
 
 export type FeatureItem = string | { text: string; tooltip: string };
@@ -44,8 +46,12 @@ type PricingTierCardProps = {
   ctaHref: string;
   /** Small line below the CTA — "14-day free trial · Cancel anytime" */
   ctaSubtext?: string;
+  /** The tier the page recommends: orange border and tint, filled CTA, raised on desktop. */
   highlighted?: boolean;
-  popularLabel?: string;
+  /** Pill on the top edge of the highlighted card ("Best value"). */
+  badgeLabel?: string;
+  /** Link under the feature list to the full comparison. A `#id` href stays on the page. */
+  compare?: { label: string; href: string; market?: Market };
   /** Handwritten margin note above the highlighted card ("we'd start here"). */
   annotationLabel?: string;
   /**
@@ -60,39 +66,65 @@ type PricingTierCardProps = {
   className?: string;
 };
 
-function FeatureListItem({ feature }: { feature: FeatureItem }) {
-  const checkClass = "text-[var(--muted-foreground)] text-base";
-
-  if (typeof feature === "string") {
-    return (
-      <li className="flex items-start gap-3 text-[15px]">
-        <span className={checkClass}>&#10003;</span>
-        <span>{feature}</span>
-      </li>
-    );
-  }
+function FeatureListItem({ feature, highlighted }: { feature: FeatureItem; highlighted?: boolean }) {
+  const text = typeof feature === "string" ? feature : feature.text;
+  const tooltip = typeof feature === "string" ? undefined : feature.tooltip;
 
   return (
-    <li className="flex items-start gap-3 text-[15px]">
-      <span className={checkClass}>&#10003;</span>
+    <li className="flex items-start gap-2.5 text-[15px] leading-snug text-pretty">
+      <CheckIcon
+        weight="bold"
+        className={`mt-[3px] h-4 w-4 shrink-0 ${highlighted ? "text-[var(--accent)]" : "text-[var(--muted-foreground)]"}`}
+      />
       <span className="flex items-center gap-1.5">
-        {feature.text}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              aria-label="Info"
-              className="inline-flex text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-            >
-              <InfoIcon className="w-4 h-4" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent className="max-w-xs text-sm leading-relaxed">
-            {feature.tooltip}
-          </TooltipContent>
-        </Tooltip>
+        {text}
+        {tooltip && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                aria-label="Info"
+                className="inline-flex text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+              >
+                <InfoIcon className="w-4 h-4" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent className="max-w-xs text-sm leading-relaxed">{tooltip}</TooltipContent>
+          </Tooltip>
+        )}
       </span>
     </li>
+  );
+}
+
+/** Warm glow from the top edge of the recommended card, over the cream surface. */
+const HIGHLIGHT_SURFACE =
+  "[background:radial-gradient(90%_55%_at_50%_0%,rgb(249_115_22/0.14),transparent_72%),linear-gradient(180deg,rgb(249_115_22/0.05),transparent_65%),var(--cream)]";
+
+function CompareLink({ label, href, market = "int" }: NonNullable<PricingTierCardProps["compare"]>) {
+  const className =
+    "group inline-flex min-h-11 items-center text-sm font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--accent)]";
+  // The arrow sits in the text flow so it follows the last word when the label wraps.
+  const content = (
+    <span>
+      {label}
+      <ArrowRightIcon
+        weight="bold"
+        className="ml-1.5 inline h-3.5 w-3.5 align-[-1px] transition-transform group-hover:translate-x-0.5"
+      />
+    </span>
+  );
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={className}>
+        {content}
+      </a>
+    );
+  }
+  return (
+    <MarketLink market={market} href={href} className={className}>
+      {content}
+    </MarketLink>
   );
 }
 
@@ -110,8 +142,9 @@ export function PricingTierCard({
   ctaHref,
   ctaSubtext,
   highlighted,
-  popularLabel,
+  badgeLabel,
   annotationLabel,
+  compare,
   currency,
   trackAs,
   className = "",
@@ -125,41 +158,44 @@ export function PricingTierCard({
   // own link reports like every other CTA.
   const handleCtaClick = useCtaTracking(trackAs, ctaHref);
 
-  // The recommended tier is drawn in the accent ink; the others in black. Both
-  // sit proud of the page like the rest of the site's cards.
+  // The recommended tier carries a 2px orange border, a warm tint and a soft
+  // glow, and on desktop stands 16px taller than its neighbours at the top
+  // (the extra top padding keeps its rows level with theirs). The others keep
+  // the house ink ledge.
   const containerClass = highlighted
-    ? "card-stamp bg-[var(--cream)] border-[var(--accent)] shadow-[0_3px_0_var(--accent)] z-10"
+    ? `border-2 border-solid border-[var(--accent)] shadow-[0_3px_0_var(--accent),0_24px_48px_-20px_rgb(249_115_22/0.5)] ${HIGHLIGHT_SURFACE} z-10 lg:-mt-4 lg:pt-12`
     : "card-stamp bg-[var(--cream)]";
 
   // Stacked on mobile the note has no margin to sit in, so the card buys it
   // some: the grid gap alone is not tall enough for the note plus its arrow.
-  const headroomClass = annotated ? "mt-12 lg:mt-0" : "";
+  const headroomClass = annotated ? "mt-16" : "";
 
   return (
     <div
       className={`relative flex flex-col rounded-3xl p-7 lg:p-8 transition-all duration-300 ${containerClass} ${headroomClass} ${className}`}
     >
-      {highlighted && popularLabel && (
+      {highlighted && badgeLabel && (
         <div className="absolute -top-4 left-1/2 -translate-x-1/2">
           <div className="bg-[var(--accent)] text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
-            {popularLabel}
+            {badgeLabel}
           </div>
         </div>
       )}
 
-      {/* Margin note above the recommended card. On mobile it hangs in the
-          headroom bought above, clear of the "most popular" badge, which sits
-          centred and lower. */}
+      {/* Margin note above the recommended card, its arrow ending just over the
+          badge whatever the badge's width. It hangs in the headroom bought
+          above (mt-16 stacked, the toggle's bottom margin on desktop). */}
       {annotated && (
-        <div className="absolute -top-14 lg:-top-12 right-0 flex flex-col items-start pointer-events-none">
+        <div className="absolute bottom-full right-0 mb-5 flex flex-col items-start pointer-events-none">
           <InkNote rotate={3}>{annotationLabel}</InkNote>
-          <InkArrow variant="downLeft" className="w-7 mt-0.5 ml-1" delay={0.4} />
+          <InkArrow variant="downLeft" className="w-6 mt-0.5 ml-1" delay={0.4} />
         </div>
       )}
 
-      <div className="flex flex-col gap-3 mb-7">
+      <div className="flex flex-col gap-3">
         <h3 className="text-h3">{name}</h3>
-        <p className="text-sm text-[var(--muted-foreground)] font-medium">{tagline}</p>
+        {/* Two lines tall on desktop so the price and the CTA line up across cards. */}
+        <p className="text-sm leading-5 text-[var(--muted-foreground)] font-medium lg:min-h-10">{tagline}</p>
 
         {showDiscount ? (
           <div className="flex flex-col gap-1">
@@ -193,25 +229,13 @@ export function PricingTierCard({
         )}
       </div>
 
-      <div className="flex flex-col gap-4 flex-1 mb-7">
-        {featuresLabel && (
-          <p className="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-widest">
-            {featuresLabel}
-          </p>
-        )}
-        <ul className="flex flex-col gap-3">
-          {features.map((feature, i) => (
-            <FeatureListItem key={i} feature={feature} />
-          ))}
-        </ul>
-      </div>
-
-      <div className="flex flex-col gap-2 mt-auto">
+      {/* One filled CTA on the page: the recommended tier's. */}
+      <div className="mt-6 flex flex-col gap-2">
         {highlighted ? (
           <Link
             href={ctaHref}
             onClick={handleCtaClick}
-            className="w-full flex cursor-pointer items-center justify-center rounded-full h-12 px-6 bg-[var(--accent)] text-white text-[15px] font-semibold shadow-md shadow-[var(--accent)]/20 transition-all hover:brightness-105"
+            className="w-full flex cursor-pointer items-center justify-center rounded-full h-12 px-6 bg-[var(--accent)] text-white text-[15px] font-semibold shadow-md shadow-[var(--accent)]/25 transition-all hover:brightness-105"
           >
             <span>{cta}</span>
           </Link>
@@ -219,7 +243,7 @@ export function PricingTierCard({
           <Link
             href={ctaHref}
             onClick={handleCtaClick}
-            className="w-full flex cursor-pointer items-center justify-center rounded-full h-12 px-6 border-2 border-[var(--foreground)] text-[var(--foreground)] text-[15px] font-semibold transition-all hover:bg-[var(--foreground)] hover:text-white"
+            className="w-full flex cursor-pointer items-center justify-center rounded-full h-12 px-6 border-2 border-[var(--foreground)]/20 text-[var(--foreground)] text-[15px] font-semibold transition-all hover:border-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-white"
           >
             <span>{cta}</span>
           </Link>
@@ -230,6 +254,25 @@ export function PricingTierCard({
           </PriceText>
         )}
       </div>
+
+      <div className="mt-7 flex flex-1 flex-col gap-4">
+        {featuresLabel && (
+          <p className="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-widest">
+            {featuresLabel}
+          </p>
+        )}
+        <ul className="flex flex-col gap-2.5">
+          {features.map((feature, i) => (
+            <FeatureListItem key={i} feature={feature} highlighted={highlighted} />
+          ))}
+        </ul>
+      </div>
+
+      {compare && (
+        <div className="mt-5 border-t border-[var(--border)] pt-1.5">
+          <CompareLink {...compare} />
+        </div>
+      )}
     </div>
   );
 }

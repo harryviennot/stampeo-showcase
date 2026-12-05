@@ -243,8 +243,10 @@ describe("pricing page feature lists", () => {
     for (const section of ["pricingPage", "pricing"] as const) {
       const features = (tier: string) => messages[section][tier].features as string[];
 
+      // Points are stated once, in the strip of what every plan includes above the cards.
       it(`${locale} ${section}: Starter offers points as well as stamps`, () => {
-        expect(features("starter").some((item) => vocab.points.test(item))).toBe(true);
+        const everyPlan = messages[section].included.items as string[];
+        expect(everyPlan.some((item) => vocab.points.test(item))).toBe(true);
       });
 
       // The bullets that quote a plan's broadcast allowance (the scheduling bullet is about timing, not volume).

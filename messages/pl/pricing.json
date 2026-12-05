@@ -6,7 +6,7 @@
     "subtitleStandard": "Klienci, skany i urządzenia bez limitu w każdym planie.",
     "foundingReassurance": "Twoja cena założycielska zostaje z tobą na zawsze. Nawet jeśli ceny wzrosną, albo zrezygnujesz i wrócisz później, płacisz dokładnie tyle samo.",
     "foundingPartner": "ZAŁOŻYCIEL",
-    "popular": "Najczęściej wybierany",
+    "bestValue": "Najlepszy stosunek jakości do ceny",
     "perMonth": "/mies.",
     "billedYearlyTotal": "Płatność {price} rocznie, oszczędzasz {saving}",
     "forLife": "/mies. na zawsze",
@@ -19,19 +19,27 @@
     },
     "cta": "Zaczynamy",
     "ctaSubtext": "{trialDays} dni za darmo · Bez karty płatniczej",
+    "compareLink": "Porównaj wszystkie funkcje",
+    "included": {
+      "title": "W każdym planie",
+      "items": [
+        "Klienci i skany bez limitu",
+        "Pieczątki, punkty lub poziomy",
+        "Apple Wallet i Google Wallet",
+        "Automatyczne powiadomienia",
+        "Klienci i statystyki",
+        "Darmowa aplikacja skanera"
+      ]
+    },
     "starter": {
       "name": "Starter",
       "tagline": "Dla jednoosobowych firm i pojedynczych lokali",
-      "featuresLabel": "Wszystko w cenie:",
+      "featuresLabel": "Starter obejmuje:",
       "features": [
-        "Klienci i skany bez limitu",
-        "Pieczątki, punkty lub poziomy",
-        "Automatyczne powiadomienia",
-        "8 rozsyłek miesięcznie do wszystkich klientów",
+        "8\u00a0rozsyłek miesięcznie",
         "1 aktywny wzór karty",
         "2 osoby w zespole (właściciel + 1)",
-        "Lista klientów, statystyki i wyszukiwanie",
-        "Wykres wizyt i najważniejsze statystyki (30 dni)",
+        "Wykres wizyt, 30\u00a0dni historii",
         "Wsparcie przez e-mail"
       ]
     },
@@ -40,14 +48,12 @@
       "tagline": "Dla firm, które chcą, żeby klienci wracali",
       "featuresLabel": "Wszystko z planu Starter, a do tego:",
       "features": [
-        "Rozsyłki bez limitu do wszystkich klientów",
-        "Dodatkowe punkty za zakupy powyżej kwoty, którą ustawisz",
-        "Dostosuj automatyczne powiadomienia",
+        "Rozsyłki bez limitu",
+        "Wykresy i\u00a090\u00a0dni historii",
+        "Dodatkowe punkty za większe zakupy",
+        "Własne treści automatycznych powiadomień",
         "Zapisane wzory karty bez limitu",
-        "Wykresy statystyk, 90 dni historii",
-        "Osoby w zespole bez limitu",
-        "Widzisz, kto z zespołu zrobił każdy skan",
-        "Podaruj prezent i ustaw, kiedy wygasa"
+        "Osoby w zespole bez limitu"
       ]
     },
     "pro": {
@@ -56,11 +62,10 @@
       "featuresLabel": "Wszystko z planu Growth, a do tego:",
       "features": [
         "Wiele lokali, ze statystykami dla każdego",
-        "Zaawansowana segmentacja klientów (pieczątki lub punkty, ostatnia wizyta, nagrody, lokal)",
-        "Kilka progów kwotowych, każdy z własną premią punktową",
-        "Zaplanuj rozsyłki z wyprzedzeniem (wzory karty wkrótce)",
-        "Powiadomienia, gdy klienci są w pobliżu (Apple Wallet, wkrótce)",
-        "1 rok historii, kohorty miesięczne, statystyki dla każdego lokalu",
+        "Zaawansowana segmentacja klientów",
+        "Zaplanuj rozsyłki z wyprzedzeniem",
+        "Powiadomienia, gdy klienci są w pobliżu (Apple\u00a0Wallet, wkrótce)",
+        "1\u00a0rok historii, kohorty miesięczne",
         "Wsparcie priorytetowe"
       ]
     },
@@ -93,7 +98,7 @@
       "subtitle": "Bez ukrytych opłat. Bez opłat za każdego klienta. Klienci bez limitu w każdym planie."
     },
     "foundingReassurance": "Twoja cena założycielska zostaje z tobą na zawsze. Nawet jeśli ceny wzrosną, albo zrezygnujesz i wrócisz później, płacisz dokładnie tyle samo.",
-    "popular": "Najczęściej wybierany",
+    "bestValue": "Najlepszy stosunek jakości do ceny",
     "perMonth": "/mies.",
     "billedYearlyTotal": "Płatność {price} rocznie, oszczędzasz {saving}",
     "intervalMonthly": "Miesięcznie",
@@ -104,34 +109,40 @@
     "forLife": "/mies. na zawsze",
     "cta": "Zaczynamy",
     "ctaSubtext": "{trialDays} dni za darmo · Bez karty płatniczej",
+    "compareLink": "Porównaj wszystkie funkcje",
+    "included": {
+      "title": "W każdym planie",
+      "items": [
+        "Klienci i skany bez limitu",
+        "Pieczątki, punkty lub poziomy",
+        "Apple Wallet i Google Wallet",
+        "Automatyczne powiadomienia",
+        "Klienci i statystyki",
+        "Darmowa aplikacja skanera"
+      ]
+    },
     "starter": {
       "name": "Starter",
       "tagline": "Dla jednoosobowych firm i pojedynczych lokali",
       "features": [
-        "Klienci i skany bez limitu",
-        "Pieczątki, punkty lub poziomy",
-        "Automatyczne powiadomienia",
-        "8 rozsyłek miesięcznie do wszystkich klientów",
+        "8\u00a0rozsyłek miesięcznie",
         "1 aktywny wzór karty",
         "2 osoby w zespole (właściciel + 1)",
-        "Lista klientów, statystyki i wyszukiwanie",
-        "Wykres wizyt i najważniejsze statystyki (30 dni)",
+        "Wykres wizyt, 30\u00a0dni historii",
         "Wsparcie przez e-mail"
       ],
-      "featuresLabel": "Wszystko w cenie:"
+      "featuresLabel": "Starter obejmuje:"
     },
     "growth": {
       "name": "Growth",
       "tagline": "Dla firm, które chcą, żeby klienci wracali",
       "features": [
-        "Rozsyłki bez limitu do wszystkich klientów",
-        "Dodatkowe punkty za zakupy powyżej kwoty, którą ustawisz",
-        "Dostosuj automatyczne powiadomienia",
+        "Rozsyłki bez limitu",
+        "Wykresy i\u00a090\u00a0dni historii",
+        "Dodatkowe punkty za większe zakupy",
+        "Własne treści automatycznych powiadomień",
         "Zapisane wzory karty bez limitu",
-        "Wykresy statystyk, 90 dni historii",
-        "Osoby w zespole bez limitu",
-        "Widzisz, kto z zespołu zrobił każdy skan",
-        "Podaruj prezent i ustaw, kiedy wygasa"
+        "Osoby w zespole bez limitu"
       ],
       "featuresLabel": "Wszystko z planu Starter, a do tego:"
     },
@@ -140,11 +151,10 @@
       "tagline": "Dla firm z wieloma lokalami, które planują z wyprzedzeniem",
       "features": [
         "Wiele lokali, ze statystykami dla każdego",
-        "Zaawansowana segmentacja klientów (pieczątki lub punkty, ostatnia wizyta, nagrody, lokal)",
-        "Kilka progów kwotowych, każdy z własną premią punktową",
-        "Zaplanuj rozsyłki z wyprzedzeniem (wzory karty wkrótce)",
-        "Powiadomienia, gdy klienci są w pobliżu (Apple Wallet, wkrótce)",
-        "1 rok historii, kohorty miesięczne, statystyki dla każdego lokalu",
+        "Zaawansowana segmentacja klientów",
+        "Zaplanuj rozsyłki z wyprzedzeniem",
+        "Powiadomienia, gdy klienci są w pobliżu (Apple\u00a0Wallet, wkrótce)",
+        "1\u00a0rok historii, kohorty miesięczne",
         "Wsparcie priorytetowe"
       ],
       "featuresLabel": "Wszystko z planu Growth, a do tego:"

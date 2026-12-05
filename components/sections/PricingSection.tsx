@@ -12,9 +12,10 @@ import {
 } from "@/lib/pricing";
 import { PricingTierCard, type FeatureItem } from "@/components/pricing/PricingTierCard";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
+import { PricingIncludedStrip } from "@/components/pricing/PricingIncludedStrip";
 import { MarketSuggestion } from "@/components/market/MarketSuggestion";
 import { usePricingRegion } from "@/hooks/use-pricing-region";
-import type { Market } from "@/lib/markets";
+import { marketPath, type Market } from "@/lib/markets";
 
 const TIERS = [
   { id: "starter" as const, trackAs: "pricing_starter" as const },
@@ -57,9 +58,17 @@ export function PricingSection({
           </p>
         </ScrollReveal>
 
-        {/* lg:mb-14: the margin note above the recommended card needs the
-            extra headroom or it collides with this toggle. */}
-        <ScrollReveal delay={150} className="mb-10 lg:mb-14">
+        <ScrollReveal delay={100} className="mb-8">
+          <PricingIncludedStrip
+            title={t("included.title")}
+            items={t.raw("included.items") as string[]}
+          />
+        </ScrollReveal>
+
+        {/* lg:mb-[88px]: the margin note above the recommended card, which
+            stands 16px above its neighbours, needs the headroom or it collides
+            with this toggle. */}
+        <ScrollReveal delay={150} className="mb-10 lg:mb-[88px]">
           <BillingIntervalToggle value={interval} onChange={setInterval} />
         </ScrollReveal>
 
@@ -97,8 +106,13 @@ export function PricingSection({
                 ctaHref="/onboarding"
                 ctaSubtext={t("ctaSubtext", { trialDays })}
                 highlighted={highlighted}
-                popularLabel={highlighted ? t("popular") : undefined}
+                badgeLabel={highlighted ? t("bestValue") : undefined}
                 annotationLabel={highlighted ? t("annotation") : undefined}
+                compare={{
+                  label: t("compareLink"),
+                  href: `${marketPath(market, "/pricing")}#compare`,
+                  market,
+                }}
                 trackAs={trackAs}
               />
             );

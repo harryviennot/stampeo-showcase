@@ -14,6 +14,7 @@ import {
 } from "@/lib/pricing";
 import { PricingTierCard } from "@/components/pricing/PricingTierCard";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
+import { PricingIncludedStrip } from "@/components/pricing/PricingIncludedStrip";
 import { ROICalculator } from "@/components/pricing/ROICalculator";
 import { FEATURE_CATEGORIES, type CellType } from "@/lib/pricing-features";
 import { MarketSuggestion } from "@/components/market/MarketSuggestion";
@@ -66,8 +67,9 @@ function PricingCard({
       ctaHref="/onboarding"
       ctaSubtext={t("ctaSubtext", { trialDays })}
       highlighted={highlighted}
-      popularLabel={t("popular")}
+      badgeLabel={t("bestValue")}
       annotationLabel={t("annotation")}
+      compare={{ label: t("compareLink"), href: "#compare" }}
       trackAs={`pricing_${tier}`}
     />
   );
@@ -126,7 +128,7 @@ function FeatureComparisonTable() {
   let globalRowIndex = 0;
 
   return (
-    <div className="mt-16 lg:mt-24">
+    <div id="compare" className="mt-16 lg:mt-24 scroll-mt-24">
       <ScrollReveal className="text-center mb-12">
         <h2 className="text-h2">{t("comparison.title")}</h2>
         <p className="text-lead text-[var(--muted-foreground)] mt-4 max-w-2xl mx-auto">
@@ -392,6 +394,14 @@ export function PricingPageContent({
         <MarketSuggestion market={market} />
       </div>
 
+      {/* What every plan includes, so the cards below list only their own. */}
+      <ScrollReveal delay={100} className="mt-8">
+        <PricingIncludedStrip
+          title={t("included.title")}
+          items={t.raw("included.items") as string[]}
+        />
+      </ScrollReveal>
+
       {/* Billing cycle switcher */}
       <ScrollReveal delay={150} className="mt-8">
         <BillingIntervalToggle value={interval} onChange={setInterval} />
@@ -401,7 +411,7 @@ export function PricingPageContent({
           order matches the desktop one. */}
       <ScrollReveal
         delay={200}
-        className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-md lg:max-w-none mx-auto mt-8 lg:mt-14"
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-md lg:max-w-none mx-auto mt-8 lg:mt-[88px]"
       >
         <PricingCard tier="starter" interval={interval} foundingOpen={foundingOpen} />
         <PricingCard tier="growth" interval={interval} foundingOpen={foundingOpen} highlighted />
