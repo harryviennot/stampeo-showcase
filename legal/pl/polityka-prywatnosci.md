@@ -1,6 +1,6 @@
 # Polityka prywatności: Stampeo
 
-**Ostatnia aktualizacja: 10 listopada 2026**
+**Ostatnia aktualizacja: 5 grudnia 2026**
 
 ## 1. Wprowadzenie
 
@@ -79,6 +79,8 @@ Stampeo wykorzystuje dane o aktywności zespołu również w dwóch własnych ce
 
 Stampeo nie wykorzystuje danych o aktywności zespołu do oceniania członków zespołu i nie udostępnia ich żadnej innej firmie.
 
+Pomiar korzystania z panelu opisany w §3.4 jest zapisywany dla firmy, nigdy dla członka zespołu.
+
 ### 3.3 Klienci końcowi
 
 Zbierane dane zależą w całości od konfiguracji wybranej przez firmę. Wszystkie trzy pola identyfikacyjne są opcjonalne i można je wyłączać niezależnie od siebie:
@@ -114,6 +116,7 @@ W przypadku wszystkich użytkowników możemy zbierać:
 - Dane o korzystaniu wysyłane do PostHog na potrzeby naszych wewnętrznych statystyk produktowych: nazwa zdarzenia, znacznik czasu, przeglądana strona, adres IP odwiedzającego oraz, po utworzeniu konta Business, powiązany identyfikator firmy. Nie zapisujemy żadnych plików cookie ani żadnego identyfikatora w pamięci przeglądarki (zob. §5)
 - Kontekst monitorowania błędów wysyłany do Sentry przy wystąpieniu wyjątku: identyfikator użytkownika, identyfikator firmy, ścieżka żądania i ślad stosu (bez adresu e-mail, bez hasła, bez danych płatniczych)
 - W przypadku e-maili, które wysyłamy do użytkowników Business, zdarzenia interakcji rejestrowane przez naszego dostawcę poczty (Resend): dostarczenie, otwarcie, kliknięcie (w tym to, w który link nastąpiło kliknięcie), odrzucenie (bounce) i zgłoszenie jako spam, powiązane z identyfikatorem firmy i użytkownika będącego odbiorcą. Służą wyłącznie do mierzenia i ulepszania naszej własnej komunikacji oraz do utrzymania jakości list adresowych, nigdy do celów reklamowych
+- Pomiar korzystania z panelu, zapisywany dla firmy, nigdy dla osoby, gdy otwarty jest panel lub kreator konfiguracji: rodzaj urządzenia (telefon, tablet lub komputer), rodzina systemu operacyjnego i rodzina przeglądarki, przedział szerokości okna, otwierane działy panelu oraz informacja, czy stało się to podczas konfiguracji, czas aktywności i moment rozpoczęcia oraz zakończenia wizyty. Żeby ustalić rodzaj urządzenia i przedział szerokości, Twoja przeglądarka wysyła rozmiar swojego okna, rozmiar ekranu i rodzaj urządzenia wskazującego: nasze serwery używają ich tylko do tego i ich nie zapisują. Na Twoim urządzeniu nic nie jest zapisywane, a jeśli odrzucisz pomiar ruchu, nic nie jest rejestrowane (zob. 5.1). Dzięki tym danym wiemy, na jakich urządzeniach korzysta się z panelu i z konfiguracji oraz czy urządzenie użyte do konfiguracji wpływa na to, jak firmy zaczynają korzystać ze Stampeo, i możemy lepiej ustalać kolejność ulepszeń Platformy. Upoważniony personel Stampeo widzi je jako sumy oraz, dla każdej firmy, jako dni i czas trwania jej wizyt (bez pory dnia, imienia, nazwiska i adresu e-mail osoby) i zestawia je z tym, czy firma wykupiła płatną subskrypcję. Dane te nigdy nie służą do oceniania członków zespołu, nie są udostępniane osobom trzecim ani wykorzystywane do reklamy. Podstawa prawna: nasz prawnie uzasadniony interes w ulepszaniu Platformy (art. 6 ust. 1 lit. f RODO). Przechowujemy je 13 miesięcy (zob. §8)
 
 ## 4. Usługi podmiotów trzecich
 
@@ -158,6 +161,8 @@ Jeśli twoja przeglądarka wysyła sygnał Global Privacy Control, traktujemy go
 Odwiedzających ze Stanów Zjednoczonych traktujemy inaczej, ponieważ tamtejsze przepisy stanowe wymagają poinformowania i możliwości sprzeciwu, a nie uprzedniej zgody. Tam pliki cookie do statystyk i do reklamy wczytują się od razu, a link **Twoje ustawienia prywatności** pozwala je wyłączyć w dowolnym momencie. Znajdziesz go w stopce każdej strony, na której mogą być zapisywane nasze pliki cookie do statystyk i do reklamy. Odmowę zapisujemy na 13 miesięcy i odnawiamy przy każdej wizycie, a po zalogowaniu do panelu przywracamy ją z Twojego konta.
 
 O tym, jakie zasady Cię dotyczą, decyduje strefa czasowa Twojego urządzenia. Gdy sygnały są sprzeczne, obowiązują zasady bardziej rygorystyczne, a gdy nie możemy Cię zlokalizować, obowiązują zasady ścisłe (opt-in). Nie używamy do tego Twojego adresu IP.
+
+Pomiar korzystania z panelu (§3.4) nie działa, jeśli odrzucisz pomiar ruchu: nic z Twojej wizyty nie jest rejestrowane.
 
 ### 5.2 Pliki cookie obecne niezależnie od wyboru
 
@@ -328,6 +333,7 @@ Firmy korzystające z rozsyłek muszą opublikować własną informację o prywa
 | Adres IP i parametry przeglądarki używane do pomiaru konwersji (§5.5) | Najwyżej 45 dni, następnie usuwane |
 | Dane diagnostyczne wysyłki każdego etapu przekazanego zgodnie z §5.5 (status, czasy prób, kod odpowiedzi platformy) | 13 miesięcy |
 | Komunikaty odpowiedzi platform na etapy przekazane zgodnie z §5.5 | 90 dni |
+| Pomiar korzystania z panelu (§3.4) | 13 miesięcy, następnie usuwany |
 | Zapisy zgody — dowód Twoich decyzji dotyczących cookie (§5.6) | 3 lata od zakończenia zgody (zastąpienie lub wycofanie). **Nie** są usuwane wraz z kontem firmowym: powiązanie z kontem zostaje usunięte, a zapis zachowany, na podstawie art. 17 ust. 3 lit. b) i e) RODO |
 
 Okres 24 miesięcy dla dzienników dostępu serwisowego został ustalony tak, aby umożliwić zbadanie incydentu bezpieczeństwa, pozostając jednocześnie proporcjonalnym do tego celu, zgodnie z wytycznymi CNIL dotyczącymi rejestrowania zdarzeń bezpieczeństwa.

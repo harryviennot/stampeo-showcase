@@ -1,6 +1,6 @@
 # Política de privacidad: Stampeo
 
-**Última actualización: 10 de noviembre de 2026**
+**Última actualización: 5 de diciembre de 2026**
 
 ## 1. Introducción
 
@@ -79,6 +79,8 @@ Stampeo también utiliza los datos de actividad del equipo para dos finalidades 
 
 Stampeo no utiliza los datos de actividad del equipo para evaluar a los miembros de un equipo, y no los comunica a ningún otro comercio.
 
+La medición del uso del panel descrita en el §3.4 se registra para el comercio, nunca para un miembro del equipo.
+
 ### 3.3 Clientes finales
 
 Los datos recogidos dependen por completo de la configuración elegida por el comercio. Los tres campos de identificación son todos opcionales y pueden desactivarse de forma independiente:
@@ -114,6 +116,7 @@ Para todos los usuarios, podemos recoger:
 - Datos de uso enviados a PostHog para nuestras estadísticas internas: nombre del evento, marca de tiempo, página consultada, dirección IP del visitante y, una vez creada la cuenta Business, el identificador del comercio correspondiente. No se deposita ninguna cookie ni se conserva ningún identificador en el almacenamiento del navegador (véase el §5)
 - Contexto de supervisión de errores enviado a Sentry en caso de excepción: identificador de usuario, identificador de comercio, ruta de la solicitud y traza de ejecución (sin dirección de correo electrónico, sin contraseña, sin datos de pago)
 - Para los correos que enviamos a los usuarios Business, los eventos de interacción registrados por nuestro proveedor de envío (Resend): entrega, apertura, clic (incluido el enlace en el que se hace clic), rebote (bounce) y marca como spam, vinculados al identificador del comercio y del usuario destinatario. Se utilizan únicamente para medir y mejorar nuestras propias comunicaciones y mantener la calidad de nuestras listas, nunca con fines publicitarios
+- Medición del uso del panel, registrada para el comercio y nunca para una persona, mientras el panel o el asistente de configuración está abierto: el tipo de dispositivo (teléfono, tableta u ordenador), las familias de sistema operativo y de navegador, un intervalo para el ancho de la ventana, las secciones del panel que se abren y si fue durante la configuración, el tiempo de actividad y el momento en que empezó y terminó la visita. Para determinar el tipo de dispositivo y el intervalo de ancho, tu navegador envía el tamaño de su ventana, el de tu pantalla y su tipo de puntero: nuestros servidores los usan para eso y no los almacenan. No se guarda nada en tu dispositivo, y no se registra nada si has rechazado la medición de audiencia (véase el 5.1). Usamos estos datos para entender en qué dispositivos se utilizan el panel y la configuración, y si el dispositivo con el que se configura influye en cómo empiezan los comercios, para priorizar mejoras de la Plataforma. El personal autorizado de Stampeo los consulta en forma de totales y, para cada comercio, como los días y las duraciones de sus visitas (nunca la hora del día, nunca el nombre ni el correo electrónico de una persona), y los compara con si el comercio ha contratado o no una suscripción de pago. Nunca se utilizan para evaluar a los miembros de un equipo, nunca se comparten con terceros y nunca se usan con fines publicitarios. Base jurídica: nuestro interés legítimo en mejorar la Plataforma (artículo 6.1.f del RGPD). Se conservan 13 meses (véase el §8)
 
 ## 4. Servicios de terceros
 
@@ -158,6 +161,8 @@ Si tu navegador envía una señal Global Privacy Control, la tratamos como un re
 Los visitantes situados en Estados Unidos reciben un trato distinto, porque las leyes estatales aplicables exigen información y una opción de rechazo, no un consentimiento previo. Allí las cookies de medición y de publicidad se cargan desde la llegada, y el enlace **Tus opciones de privacidad** permite desactivarlas en cualquier momento. Está en el pie de todas las páginas donde pueden instalarse nuestras cookies de medición y de publicidad. Un rechazo se guarda durante 13 meses y se renueva en cada visita, y se restaura desde tu cuenta cuando inicias sesión en el panel.
 
 Las reglas que se te aplican se determinan a partir de la zona horaria de tu dispositivo. Cuando las señales no coinciden, se aplican las reglas más estrictas, y cuando no podemos ubicarte, se aplican las reglas estrictas (opt-in). No usamos tu dirección IP para ello.
+
+La medición del uso del panel (§3.4) no se realiza si has rechazado la medición de audiencia: no se registra nada de tu visita.
 
 ### 5.2 Cookies presentes elijas lo que elijas
 
@@ -328,6 +333,7 @@ Los comercios que utilicen las difusiones deben publicar su propia política de 
 | Dirección IP y características del navegador utilizadas para la medición de conversiones (§5.5) | 45 días como máximo, después se eliminan |
 | Datos de diagnóstico del envío de cada paso comunicado conforme al §5.5 (estado, horas de los intentos, código de respuesta de la plataforma) | 13 meses |
 | Mensajes de respuesta de las plataformas a los pasos comunicados conforme al §5.5 | 90 días |
+| Medición del uso del panel (§3.4) | 13 meses, después se elimina |
 | Registros de consentimiento — prueba de tus decisiones sobre cookies (§5.6) | 3 años desde que finaliza el consentimiento (sustitución o retirada). **No** se eliminan con la cuenta Business: se retira el vínculo con la cuenta y el registro se conserva, al amparo del art. 17.3 b) y e) del RGPD |
 
 El plazo de conservación de 24 meses para los registros de acceso de soporte se establece para permitir la investigación de un posible incidente de seguridad, manteniéndose a la vez proporcionado a su finalidad, conforme a las recomendaciones de la CNIL en materia de registro de accesos.
