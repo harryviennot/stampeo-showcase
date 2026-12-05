@@ -304,7 +304,7 @@ describe("cards from the sector brands", () => {
 
 describe("the Platform page's cards", () => {
   const SEASONS = Object.keys(FAN_CARDS) as FanSeason[];
-  /** A slot's place on a phone and a tablet, where Platform shows the homepage fan's arch unchanged. */
+  /** A slot's place on a phone and a tablet: Platform hides the fan there, so these tiers stay the homepage fan's. */
   const belowLg = (slots: typeof FAN_SLOTS) =>
     slots.map(({ x, y, r, width, ...rest }) => ({ ...rest, cardId: "", x: [x.sm, x.md], y: [y.sm, y.md], r: [r.sm, r.md], width: [width.sm, width.md] }));
 

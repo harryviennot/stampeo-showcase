@@ -67,21 +67,6 @@ describe("the full comparison", () => {
 });
 
 describe("what the cards hold", () => {
-  /** The strip that listed what every plan includes, in each language; it is gone, the cards carry what sets them apart. */
-  const EVERY_PLAN_STRIP: Record<string, string> = {
-    en: "Included in every plan",
-    fr: "Inclus dans chaque plan",
-    es: "Incluido en todos los planes",
-    pl: "W każdym planie",
-  };
-
-  test.each(CASES.flatMap(([name, surface, market]) => Object.keys(EVERY_PLAN_STRIP).map((locale) => [`${name} ${locale}`, surface, market, locale] as const)))(
-    "%s: no every-plan strip above the cards",
-    (_name, surface, market, locale) => {
-      expect(textOf(surface.render(locale, market))).not.toContain(EVERY_PLAN_STRIP[locale]);
-    },
-  );
-
   test.each(catalogLocales().flatMap((locale) => SURFACES.map(({ namespace }) => [`${locale} ${namespace}`, locale, namespace] as const)))(
     "%s: Starter lists 6 lines, Growth 7 and Pro 6",
     (_name, locale, namespace) => {

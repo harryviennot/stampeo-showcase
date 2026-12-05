@@ -45,7 +45,7 @@ export type PricingTierCardProps = {
   ctaHref: string;
   /** Small line below the CTA — "14-day free trial · Cancel anytime" */
   ctaSubtext?: string;
-  /** The tier the page recommends: a dark ink card, raised on desktop, with the only filled CTA. */
+  /** The tier the page recommends: a dark ink card, raised on desktop, with the only filled CTA of the three cards. */
   highlighted?: boolean;
   /** Pill on the top edge of the highlighted card ("Best value"). */
   badgeLabel?: string;
@@ -174,7 +174,7 @@ export function PricingTierCard({
 
       {/* Margin note above the recommended card, its arrow ending just over the
           badge whatever the badge's width. It hangs in the headroom bought
-          above (mt-16 stacked, the toggle's bottom margin on desktop). */}
+          above (mt-16 stacked; on desktop, the 88px each page leaves above the cards). */}
       {annotated && (
         <div className="absolute bottom-full right-0 mb-5 flex flex-col items-start pointer-events-none">
           <InkNote rotate={3}>{annotationLabel}</InkNote>
@@ -215,7 +215,8 @@ export function PricingTierCard({
         )}
       </div>
 
-      {/* One filled CTA on the page: the recommended tier's, a plain orange button on the ink. */}
+      {/* The recommended tier's CTA is the only filled one of the cards: a plain orange button on the ink. It keeps the
+          keycap's press motion, without its frame or ledge. */}
       <div data-cta={highlighted ? "filled" : "outline"} className="mt-6 flex flex-col gap-2">
         {highlighted ? (
           <CTAButton
@@ -225,7 +226,7 @@ export function PricingTierCard({
             size="md"
             showArrow={false}
             keycap
-            className="mb-[3px] w-full border-transparent! shadow-none! hover:shadow-none! active:shadow-none!"
+            className="w-full border-transparent! shadow-none! hover:shadow-none! active:shadow-none!"
           />
         ) : (
           <OutlineCta label={cta} href={ctaHref} trackAs={trackAs} />
