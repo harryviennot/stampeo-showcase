@@ -8,6 +8,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { createElement } from "react";
 import { BlogPostsSection } from "@/components/landing-pages/platform/BlogPostsSection";
@@ -22,7 +23,10 @@ import { getAllPosts } from "../blog";
 import { ROOT, code, findTag, literalAttr, openingTags, read, sourceFiles } from "../testing/jsx-source";
 import { COMPONENTS_DIR, pageFile } from "../testing/landing-pages-source";
 import { trackedBy } from "../testing/cta-recorder";
-import { expectInOrder, renderEn, renderEnAsync, renderIn, textOf } from "../testing/render-en";
+import { loadCatalog } from "../testing/catalogs";
+import { COPIES } from "../testing/landing-copy";
+import { renderPreviewPage, sectionOf } from "../testing/preview-page";
+import { decodeEntities, expectInOrder, renderEn, renderEnAsync, renderIn, textOf } from "../testing/render-en";
 import { mockEnglishServerTranslations } from "../testing/server-intl";
 import { landingCopy } from "./copy/bundle";
 import { PLATFORM } from "./copy/platform";
@@ -34,6 +38,10 @@ import { loyaltyLink } from "./preview-nav";
 await mockEnglishServerTranslations();
 const { PlatformHero } = await import("@/components/landing-pages/platform/hero/PlatformHero");
 const { NumbersBlock } = await import("@/components/landing-pages/platform/NumbersBlock");
+
+/** The handwritten figures of a render, in order. */
+const figuresOf = (html: string) =>
+  [...html.matchAll(/<[^>]*class="[^"]*\bink-figure\b[^"]*"[^>]*>([^<]*)</g)].map((match) => decodeEntities(match[1]));
 
 const PLATFORM_DIR = join(COMPONENTS_DIR, "platform");
 const platformFile = (name: string) => join(PLATFORM_DIR, `${name}.tsx`);
@@ -111,6 +119,17 @@ describe("the hero: the headline, the cards, then the pair of actions", () => {
 
     expect(findTag(page, "PlatformHero")?.attrs).toMatch(/^\s*market=\{market\}\s*\/?\s*$/);
     expect(findTag(page, "LpAccentBand")?.attrs).toMatch(/^\s*\/?\s*$/);
+  });
+
+  test.each(COPIES)("%s (%s): the page's h1 is the outcome line, its accent the second sentence, and the sub follows it", async (locale, market) => {
+    const html = await renderPreviewPage("platform", locale, market);
+    const { h1, accent, sub } = landingCopy(locale, market).platform.PLATFORM.hero;
+    const heading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? "";
+    const accented = /<span class="[^"]*text-\[var\(--accent\)\][^"]*">([^<]*)<\/span>/.exec(heading)?.[1];
+
+    expect(decodeEntities(heading.replace(/<[^>]*>/g, ""))).toBe(h1);
+    expect(decodeEntities(accented ?? "")).toBe(accent);
+    expect(textOf(html.slice(html.indexOf("</h1>")))).toContain(sub);
   });
 
   test("is a headline and its one sub line: no label above it, and nothing else between it and the cards", async () => {
@@ -199,8 +218,6 @@ describe("by the numbers", () => {
   const businesses = CATALOG.find((item) => /business/i.test(item.label)) as (typeof CATALOG)[number];
   const countries = CATALOG.find((item) => /countr/i.test(item.label)) as (typeof CATALOG)[number];
   const block = () => renderEnAsync(<NumbersBlock />);
-  const figuresOf = (html: string) =>
-    [...html.matchAll(/<[^>]*class="[^"]*\bink-figure\b[^"]*"[^>]*>([^<]*)</g)].map((match) => match[1]);
 
   test("the pair of actions follows the figures", () => {
     const source = code(platformFile("NumbersBlock"));
@@ -213,6 +230,14 @@ describe("by the numbers", () => {
 
     expect(figuresOf(html)).toEqual([businesses.value, countries.value, measured.value]);
     expectInOrder(html, [businesses.value, businesses.label, countries.value, countries.label, measured.value, measured.text]);
+  });
+
+  test("closes with no pair of actions on Platform, where the closing band follows; with the pair on, it carries the trial button", async () => {
+    const tag = findTag(code(pageFile("platform")), "NumbersBlock");
+
+    expect(tag?.attrs).toMatch(/\bcta=\{false\}/);
+    expect(textOf(await renderEnAsync(<NumbersBlock cta={false} />))).not.toContain(SHARED.cta);
+    expect(textOf(await block())).toContain(SHARED.cta);
   });
 
   test("leaves the stamps issued count to the homepage: the page does not print it", async () => {
@@ -240,6 +265,77 @@ describe("by the numbers", () => {
     expect(reveals).toHaveLength(3);
     expect(reveals.map((match) => figuresOf(match[1])).flat()).toEqual([businesses.value, countries.value, measured.value]);
     expect(delays).toEqual([0, 250, 500]);
+  });
+});
+
+describe.each(["en", "fr", "es", "pl"])("the strip of figures under the hero, in %s", (locale) => {
+  const catalog = (loadCatalog(locale).variant as { metrics: { items: Array<{ value: string; label: string }> } }).metrics.items;
+  const [businesses, stamps, countries] = catalog;
+  const [measured] = landingCopy(locale).platform.PLATFORM.numbers.figures;
+  const strip = () => sectionOf("platform", "proof", locale);
+
+  test("shows four figures, each over its label: the catalog's businesses, stamps and countries, then the measured card retention rate", async () => {
+    const html = await strip();
+
+    expect(figuresOf(html)).toEqual([businesses.value, stamps.value, countries.value, measured.value]);
+    expectInOrder(html, [businesses.value, businesses.label, stamps.value, stamps.label, countries.value, countries.label, measured.value, measured.text]);
+  });
+
+  test("prints no study line and no asterisk: the strip is figures alone, and has no heading", async () => {
+    const html = await strip();
+
+    expect(textOf(html)).not.toContain(measured.source);
+    expect(textOf(html)).not.toContain("*");
+    expect(html).not.toMatch(/<h[1-6]\b/);
+  });
+
+  test("is named for a screen reader in the language's words", async () => {
+    const label = landingCopy(locale).platform.PLATFORM.proof.label;
+
+    expect(decodeEntities((await strip()).match(/<section\b[^>]*\baria-label="([^"]*)"/)?.[1] ?? "")).toBe(label);
+  });
+});
+
+describe("the problem section: why customers do not come back", () => {
+  const FREE_OF = { int: "$", us: "€" } as const;
+  /** The receipt's total as each language and market writes the money (spaces read as one). */
+  const TOTAL = { "en/int": "€4.80", "en/us": "$4.80", "fr/int": "4,80 €", "es/int": "4,80 €", "pl/int": "4,80 €" } as const;
+  const plainSpaces = (text: string) => text.replace(/[\u00a0\u202f]/g, " ");
+
+  test.each(COPIES)("%s (%s): four tiles, each its pain, its sentence and what Stampeo does, in the language's words", async (locale, market) => {
+    const html = await sectionOf("platform", "pain", locale, market);
+    const { pain } = landingCopy(locale, market).platform.PLATFORM;
+
+    expect(html.match(/<h3\b/g)).toHaveLength(4);
+    expectInOrder(html, [pain.eyebrow, pain.title, pain.lead, ...pain.tiles.flatMap((tile) => [tile.title, tile.body, tile.fix])]);
+  });
+
+  test.each(COPIES)("%s (%s): the receipt's total is in the market's money", async (locale, market) => {
+    const text = plainSpaces(textOf(await sectionOf("platform", "pain", locale, market)));
+
+    expect(text).toContain(TOTAL[`${locale}/${market}`]);
+    expect(text).not.toContain(FREE_OF[market]);
+  });
+
+  test.each(COPIES)("%s (%s): every drawing prints the language's own words, and the card is the café's", async (locale, market) => {
+    const html = await sectionOf("platform", "pain", locale, market);
+    const text = textOf(html);
+    const { name, tagline, free, bakery, barber } = landingCopy(locale, market).platform.PLATFORM.pain.art.loyaltyCard;
+    const { receipt, lockScreen, store } = landingCopy(locale, market).platform.PLATFORM.pain.art;
+
+    for (const words of [name.toUpperCase(), tagline, free.toUpperCase(), bakery.toUpperCase(), barber.toUpperCase()]) expect(text).toContain(words);
+    for (const words of [receipt.heading, receipt.item, receipt.total, receipt.customer, lockScreen.empty, store.name, store.subtitle, store.get]) {
+      expect(text).toContain(words);
+    }
+    expect(html).toContain("/themes/cafe/logo.png");
+    expect(existsSync(join(ROOT, "public", "themes", "cafe", "logo.png"))).toBe(true);
+  });
+
+  test("the US card is a punch card, and no other market's drawing says punch", async () => {
+    expect(textOf(await sectionOf("platform", "pain", "en", "us"))).toContain("PUNCH CARD");
+    for (const [locale, market] of COPIES.filter(([, market]) => market === "int")) {
+      expect(textOf(await sectionOf("platform", "pain", locale, market))).not.toMatch(/punch/i);
+    }
   });
 });
 
