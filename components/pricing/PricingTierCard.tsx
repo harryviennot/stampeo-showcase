@@ -217,7 +217,7 @@ export function PricingTierCard({
 
       {/* The recommended tier's CTA is the only filled one of the cards: a plain orange button on the ink. It keeps the
           keycap's press motion, without its frame or ledge. */}
-      <div data-cta={highlighted ? "filled" : "outline"} className="mt-6 flex flex-col gap-2">
+      <div className="mt-6 flex flex-col gap-2">
         {highlighted ? (
           <CTAButton
             label={cta}
