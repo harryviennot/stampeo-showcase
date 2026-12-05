@@ -5,6 +5,7 @@
  */
 export const PROOF_ITEMS = {
   businesses: 0,
+  stamps: 1,
   countries: 2,
 } as const;
 

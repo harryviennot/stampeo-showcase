@@ -10,8 +10,10 @@
 import { describe, expect, test } from "bun:test";
 import { availability } from "../plans/plan-facts";
 import { ALL } from "../testing/landing-copy";
+import { textOf } from "../testing/render-en";
 import { renderPreviewPage, sectionsOf } from "../testing/preview-page";
 import { routing } from "@/i18n/routing";
+import { landingCopy } from "./copy/bundle";
 import { ALL_LANDING_SLUGS } from "./pages";
 
 /** A plan named in a line of words: its name, or a phrase that says every plan has something. */
@@ -36,6 +38,18 @@ const planWordsIn = (markup: string): string[] =>
 describe("a landing page names no plan outside its pricing section", () => {
   test.each(routing.locales.flatMap((locale) => ALL_LANDING_SLUGS.map((slug) => [locale, slug] as const)))("%s: %s", async (locale, slug) => {
     expect(planWordsIn(outsidePricing(await renderPreviewPage(slug, locale)))).toEqual([]);
+  });
+
+  test("the US homepage names none either: its own words are laid over the English", async () => {
+    expect(planWordsIn(outsidePricing(await renderPreviewPage("platform", "en", "us")))).toEqual([]);
+  });
+
+  test.each(routing.locales)("%s: the homepage the check reads has its proof strip and its problem section, with their words in them", async (locale) => {
+    const sections = sectionsOf(await renderPreviewPage("platform", locale));
+    const { pain } = landingCopy(locale).platform.PLATFORM;
+
+    expect(sections.map((section) => section.id)).toEqual(expect.arrayContaining(["proof", "pain"]));
+    expect(textOf(sections.find((section) => section.id === "pain")?.html ?? "")).toContain(pain.tiles[0].fix);
   });
 
   test("the check reads words, not class names, and leaves the pricing section to its own plans", () => {

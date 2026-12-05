@@ -60,11 +60,11 @@ describe("the hero reads in order: the headline, the cards, then the trial and t
     expect(html.indexOf('role="img"')).toBeLessThan(html.indexOf('href="/en/onboarding"'));
   });
 
-  test("is a headline alone over the cards: no label above it and no sub line", async () => {
+  test("is a headline and its one sub line over the cards: no label above it", async () => {
     const html = await hero();
 
     expect(html.slice(0, html.indexOf("<h1"))).not.toContain("<p");
-    expect(html.slice(html.indexOf("</h1>"), html.indexOf('role="img"'))).not.toContain("<p");
+    expect(html.slice(html.indexOf("</h1>"), html.indexOf('role="img"')).match(/<p/g)).toHaveLength(1);
   });
 
   test("has one trial button as the hero's keycap and one second button to the page's demo, whatever the width", async () => {

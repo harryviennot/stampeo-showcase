@@ -197,8 +197,10 @@ describe("the wallet badges and the dashboard duo", () => {
     expect(duo().indexOf("<figcaption")).toBeGreaterThan(duo().indexOf("<PhoneScreenshot"));
   });
 
-  test("Platform's hero is a headline alone: its numbers come lower down", () => {
-    expect(pageWords("platform", "en", "us").hero.sub).toBeUndefined();
+  test("Platform's hero says the outcome, and its sub says what the product is: the keyword stays above the fold", () => {
+    for (const market of ["int", "us"] as const) {
+      expect(pageWords("platform", "en", market).hero.sub).toMatch(/Apple Wallet and Google Wallet/);
+    }
   });
 });
 
@@ -418,8 +420,13 @@ describe("components the pages extend: their other callers pass none of the new 
    */
   const ANNOTATED = join(ROOT, "components", "features", "design-de-carte", "AnnotatedWalletCard.tsx");
 
+  /** The pricing card's recommended plan uses the pages' keycap button. */
+  const PRICING_CARD = join(ROOT, "components", "pricing", "PricingTierCard.tsx");
+
   test.each(EXTENDED)("%s", (name, file, props) => {
-    const callers = otherCallers(name, file).filter(({ file: caller }) => !(name === "Segmented" && caller === ANNOTATED));
+    const callers = otherCallers(name, file).filter(
+      ({ file: caller }) => !(name === "Segmented" && caller === ANNOTATED) && !(name === "CTAButton" && caller === PRICING_CARD),
+    );
 
     expect(callers.length).toBeGreaterThan(0);
     for (const { file: caller, attrs } of callers) {

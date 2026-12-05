@@ -5,9 +5,11 @@ import { Hairline } from "@/components/landing-pages/platform/Hairline";
 import { HowTable } from "@/components/landing-pages/platform/HowTable";
 import { LpAccentBand } from "@/components/landing-pages/platform/LpAccentBand";
 import { NumbersBlock } from "@/components/landing-pages/platform/NumbersBlock";
+import { PainSection } from "@/components/landing-pages/platform/PainSection";
 import { PlatformHero } from "@/components/landing-pages/platform/hero/PlatformHero";
 import { PlatformSection } from "@/components/landing-pages/platform/PlatformSection";
 import { ProgramTypeRowsSection } from "@/components/landing-pages/platform/ProgramTypeRowsSection";
+import { ProofStrip } from "@/components/landing-pages/platform/ProofStrip";
 import { ShareTree } from "@/components/landing-pages/platform/ShareTree";
 import { TypeMarquee } from "@/components/landing-pages/platform/TypeMarquee";
 import { LandingPageShell } from "@/components/landing-pages/shared/LandingPageShell";
@@ -27,9 +29,9 @@ export async function PlatformPage({ market }: Readonly<{ market: Market }>) {
     <LandingPageShell slug="platform" market={market}>
       <PlatformHero market={market} />
       <TypeMarquee />
+      <ProofStrip />
+      <PainSection market={market} />
       <DeliverComposition />
-      <Hairline />
-      <NumbersBlock />
       <Hairline />
       <HowTable />
       <LpDemo eyebrow={platform.PLATFORM.demo.eyebrow} align="center" />
@@ -38,11 +40,12 @@ export async function PlatformPage({ market }: Readonly<{ market: Market }>) {
       <PlatformSection />
       <LpTrialCta location="platform_apps" />
       <ShareTree />
+      <LpSectors eyebrow={shared.SHARED.sectorsEyebrow} market={market} />
       <LpSection section="pricing" bare>
         <PricingSection market={market} />
       </LpSection>
+      <NumbersBlock cta={false} />
       <LpAccentBand />
-      <LpSectors eyebrow={shared.SHARED.sectorsEyebrow} market={market} />
       <BlogPostsSection />
     </LandingPageShell>
   );

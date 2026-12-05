@@ -141,7 +141,7 @@ describe("what Platform's own pieces render when the previews' new props are lef
     expect(await renderEnAsync(<HowTable />)).toMatchSnapshot();
   });
 
-  test("PlatformHero: the headline, the phone stack and the fan of seven cards, then the trial and demo buttons, with no label or sub", async () => {
+  test("PlatformHero: the headline and its sub, the phone stack and the fan of seven cards, then the trial and demo buttons, with no label", async () => {
     // The year-round cards, whichever season the page is set to.
     const hero = <PlatformHero market="us" slots={platformFanSlots("default")} deck={phoneDeck("default")} />;
 

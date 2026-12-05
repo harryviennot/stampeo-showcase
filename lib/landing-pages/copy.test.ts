@@ -186,6 +186,54 @@ describe("the accent words", () => {
   });
 });
 
+describe("the homepage hero says the outcome, and its sub says what the product is", () => {
+  /** The headline of each language and market: the claim, then its accent, which is the second sentence. */
+  const OUTCOME = {
+    "en/int": ["Customers come back. Revenue goes up.", "Revenue goes up."],
+    "en/us": ["Customers come back. Sales go up.", "Sales go up."],
+    "fr/int": ["Vos clients reviennent. Votre chiffre grimpe.", "Votre chiffre grimpe."],
+    "es/int": ["Tus clientes vuelven. Tus ventas suben.", "Tus ventas suben."],
+    "pl/int": ["Klienci wracają. Obroty rosną.", "Obroty rosną."],
+  } as const;
+
+  test.each(COPIES)("%s (%s): the headline is the outcome line, and the accent is its second sentence", (locale, market) => {
+    const { h1, accent } = landingCopy(locale, market).platform.PLATFORM.hero;
+    const [line, words] = OUTCOME[`${locale}/${market}`];
+
+    expect([h1, accent]).toEqual([line, words]);
+    expect(h1.split(/(?<=\.)\s+/)).toHaveLength(2);
+    expect(h1.split(/(?<=\.)\s+/)[1]).toBe(accent);
+  });
+
+  test.each(COPIES)("%s (%s): the sub names both wallets, so the keyword stays above the fold", (locale, market) => {
+    const { sub } = landingCopy(locale, market).platform.PLATFORM.hero;
+
+    expect(sub).toContain("Apple Wallet");
+    expect(sub).toContain("Google Wallet");
+  });
+});
+
+describe.each(COPIES)("the proof strip and the problem section in %s (%s)", (locale, market) => {
+  const { pain, proof } = landingCopy(locale, market).platform.PLATFORM;
+
+  test("the problem is four tiles, each a pain, its sentence and what Stampeo does about it", () => {
+    expect(pain.tiles).toHaveLength(4);
+    expect(new Set(pain.tiles.map((tile) => tile.title)).size).toBe(4);
+    for (const { title, body, fix } of pain.tiles) {
+      expect([title, body, fix].every((words) => words.trim().length > 0)).toBe(true);
+      expect(fix).toContain("Stampeo");
+    }
+  });
+
+  test("the only numbers they print are their drawings' own: the receipt's two coffees and the card's tenth (a language may spell it out)", () => {
+    const drawn = [".pain.art.loyaltyCard.tagline", ".pain.art.receipt.item"];
+    const numbered = lines({ proof, pain }, "").filter((line) => /\d/.test(line.value));
+
+    expect(numbered.filter((line) => !drawn.includes(line.path))).toEqual([]);
+    expect(numbered.map((line) => line.path)).toContain(".pain.art.receipt.item");
+  });
+});
+
 describe("figures from other people", () => {
   const figures = Object.entries(MODULES).flatMap(([name, value]) => objectsWith(value, ["source"], name));
 

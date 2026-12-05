@@ -6,7 +6,7 @@
     "subtitleStandard": "Unlimited customers, scans, and devices on every plan.",
     "foundingReassurance": "Your founding rate is locked for good. Even if prices rise, or you cancel and come back later, you keep this price.",
     "foundingPartner": "FOUNDING PARTNER",
-    "popular": "Most popular",
+    "bestValue": "Best value",
     "perMonth": "/month",
     "billedYearlyTotal": "Billed {price} a year, saving {saving}",
     "forLife": "/month for life",
@@ -19,48 +19,44 @@
     },
     "cta": "Get started",
     "ctaSubtext": "{trialDays}-day free trial · No card required",
+    "compareLink": "Compare all features",
     "starter": {
       "name": "Starter",
-      "tagline": "For solo operators and single-location businesses",
-      "featuresLabel": "Everything included:",
+      "tagline": "For launching your loyalty card",
+      "featuresLabel": "To get started:",
       "features": [
-        "Unlimited customers and scans",
+        "Your card in Apple\u00a0Wallet and Google\u00a0Wallet",
         "Stamps, points or levels",
-        "Automatic notifications",
-        "8 broadcasts a month to all your customers",
-        "1 active card style",
-        "2 team members (owner + 1)",
-        "Customer list, stats and lookup",
-        "Visits chart and analytics highlights (30 days)",
-        "Email support"
+        "A free app to scan cards",
+        "8 broadcasts a month",
+        "You and one team member",
+        "A visits chart going back 30 days"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "For businesses that want customers coming back",
+      "tagline": "For bringing customers back more often",
       "featuresLabel": "Everything in Starter, plus:",
       "features": [
-        "Unlimited broadcasts to all your customers",
-        "Extra points on baskets above the amount you set",
-        "Customise automatic notifications",
-        "Unlimited saved card styles",
-        "Analytics charts, 90 days of history",
-        "Unlimited team members",
-        "See which team member made each scan",
-        "Gift a free item and set when it expires"
+        "Unlimited broadcasts",
+        "Your notifications, at the steps you choose",
+        "Your whole team, no limit",
+        "Detailed analytics over 90 days",
+        "More ways to set up your loyalty program",
+        "Expiry dates on your gifts and rewards",
+        "Unlimited card styles"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "For multi-location businesses that plan ahead",
+      "tagline": "For more than one location",
       "featuresLabel": "Everything in Growth, plus:",
       "features": [
         "Multiple locations, with stats for each",
-        "Advanced customer segmentation (stamps or points, last visit, rewards, location)",
-        "Several basket levels, each with its own boost",
-        "Schedule broadcasts in advance (card styles coming soon)",
-        "Notifications when customers are nearby (Apple Wallet, coming soon)",
-        "1 year of history, monthly cohorts, per-location stats",
+        "Target customers who stopped coming",
+        "Schedule your broadcasts",
+        "Bigger bonuses for bigger baskets",
+        "1 year of history, month by month",
         "Priority support"
       ]
     },
@@ -93,7 +89,7 @@
       "subtitle": "No hidden fees. No per-customer charges. Unlimited customers on every plan."
     },
     "foundingReassurance": "Your founding rate is locked for good. Even if prices rise, or you cancel and come back later, you keep this price.",
-    "popular": "Most popular",
+    "bestValue": "Best value",
     "perMonth": "/mo",
     "billedYearlyTotal": "Billed {price} a year, saving {saving}",
     "intervalMonthly": "Monthly",
@@ -106,45 +102,40 @@
     "ctaSubtext": "{trialDays}-day free trial · No card required",
     "starter": {
       "name": "Starter",
-      "tagline": "For solo operators and single-location businesses",
+      "tagline": "For launching your loyalty card",
       "features": [
-        "Unlimited customers and scans",
+        "Your card in Apple\u00a0Wallet and Google\u00a0Wallet",
         "Stamps, points or levels",
-        "Automatic notifications",
-        "8 broadcasts a month to all your customers",
-        "1 active card style",
-        "2 team members (owner + 1)",
-        "Customer list, stats and lookup",
-        "Visits chart and analytics highlights (30 days)",
-        "Email support"
+        "A free app to scan cards",
+        "8 broadcasts a month",
+        "You and one team member",
+        "A visits chart going back 30 days"
       ],
-      "featuresLabel": "Everything included:"
+      "featuresLabel": "To get started:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "For businesses that want customers coming back",
+      "tagline": "For bringing customers back more often",
       "features": [
-        "Unlimited broadcasts to all your customers",
-        "Extra points on baskets above the amount you set",
-        "Customise automatic notifications",
-        "Unlimited saved card styles",
-        "Analytics charts, 90 days of history",
-        "Unlimited team members",
-        "See which team member made each scan",
-        "Gift a free item and set when it expires"
+        "Unlimited broadcasts",
+        "Your notifications, at the steps you choose",
+        "Your whole team, no limit",
+        "Detailed analytics over 90 days",
+        "More ways to set up your loyalty program",
+        "Expiry dates on your gifts and rewards",
+        "Unlimited card styles"
       ],
       "featuresLabel": "Everything in Starter, plus:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "For multi-location businesses that plan ahead",
+      "tagline": "For more than one location",
       "features": [
         "Multiple locations, with stats for each",
-        "Advanced customer segmentation (stamps or points, last visit, rewards, location)",
-        "Several basket levels, each with its own boost",
-        "Schedule broadcasts in advance (card styles coming soon)",
-        "Notifications when customers are nearby (Apple Wallet, coming soon)",
-        "1 year of history, monthly cohorts, per-location stats",
+        "Target customers who stopped coming",
+        "Schedule your broadcasts",
+        "Bigger bonuses for bigger baskets",
+        "1 year of history, month by month",
         "Priority support"
       ],
       "featuresLabel": "Everything in Growth, plus:"

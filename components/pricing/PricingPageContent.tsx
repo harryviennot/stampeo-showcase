@@ -9,9 +9,9 @@ import {
   formatMoney,
   isFoundingProgramOpen,
   tierPrice,
-  yearlyCardView,
   type BillingInterval,
 } from "@/lib/pricing";
+import { cardPriceProps } from "@/lib/pricing-card-props";
 import { PricingTierCard } from "@/components/pricing/PricingTierCard";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
 import { ROICalculator } from "@/components/pricing/ROICalculator";
@@ -39,34 +39,21 @@ function PricingCard({
   // Region-resolved: the page market's ladder and trial length on the server,
   // the visitor's detected region's after hydration.
   const { pricing, trialDays } = usePricingRegion();
-  const view = yearlyCardView(pricing, tier, interval, foundingOpen);
 
   return (
     <PricingTierCard
-      currency={pricing.currency}
+      // Both cadences quote a per-MONTH figure so the two are directly
+      // comparable; the yearly total moves to the sub-label below.
+      {...cardPriceProps(pricing, tier, interval, foundingOpen, locale, t)}
       name={t(`${tier}.name`)}
       tagline={t(`${tier}.tagline`)}
       features={t.raw(`${tier}.features`) as string[]}
-      price={view.price}
-      discount={view.discount}
-      // Both cadences quote a per-MONTH figure so the two are directly
-      // comparable; the yearly total moves to the sub-label below.
-      perMonthLabel={t("perMonth")}
-      forLifeLabel={view.isYearly ? t("perMonth") : t("forLife")}
-      subLabel={
-        view.isYearly
-          ? t("billedYearlyTotal", {
-              price: formatMoney(view.yearlyTotal, pricing.currency, locale),
-              saving: formatMoney(view.yearlySaving, pricing.currency, locale),
-            })
-          : t("billedMonthly")
-      }
       featuresLabel={t(`${tier}.featuresLabel`)}
       cta={t("cta")}
       ctaHref="/onboarding"
       ctaSubtext={t("ctaSubtext", { trialDays })}
       highlighted={highlighted}
-      popularLabel={t("popular")}
+      badgeLabel={t("bestValue")}
       annotationLabel={t("annotation")}
       trackAs={`pricing_${tier}`}
     />
@@ -126,7 +113,7 @@ function FeatureComparisonTable() {
   let globalRowIndex = 0;
 
   return (
-    <div className="mt-16 lg:mt-24">
+    <div id="compare" className="mt-16 lg:mt-24 scroll-mt-24">
       <ScrollReveal className="text-center mb-12">
         <h2 className="text-h2">{t("comparison.title")}</h2>
         <p className="text-lead text-[var(--muted-foreground)] mt-4 max-w-2xl mx-auto">
@@ -401,7 +388,7 @@ export function PricingPageContent({
           order matches the desktop one. */}
       <ScrollReveal
         delay={200}
-        className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-md lg:max-w-none mx-auto mt-8 lg:mt-14"
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-md lg:max-w-none mx-auto mt-8 lg:mt-[88px]"
       >
         <PricingCard tier="starter" interval={interval} foundingOpen={foundingOpen} />
         <PricingCard tier="growth" interval={interval} foundingOpen={foundingOpen} highlighted />
