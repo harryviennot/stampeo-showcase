@@ -49,7 +49,13 @@ export const PLATFORM = {
       },
     ],
     art: {
-      punchCardNote: "Forgot it again!",
+      loyaltyCard: {
+        name: "Loyalty card",
+        tagline: "Your 10th coffee is on us",
+        free: "Free",
+        bakery: "Bakery",
+        barber: "Barber",
+      },
       receipt: { heading: "Receipt", item: "2 coffees", total: "Total", customer: "Customer: ???" },
       lockScreen: { empty: "No notifications" },
       store: { name: "My Bakery", subtitle: "The app", get: "Get" },
