@@ -102,7 +102,7 @@ const WORDING: Record<string, Wording> = {
       "mode hors[- ]ligne"
     ),
     scheduledStyle:
-      /(?:programm(?:ez|er|é|ation)|planifi)[^.]{0,40}(?:styles? de carte|design)|(?:styles? de carte|design)[^.]{0,40}(?:programm(?:ez|er|é|ation)|planifi)/i,
+      /(?:programm(?:ez|er|é|ation)|planifi)[^.]{0,40}(?:modèles? de carte|styles? de carte|design)|(?:modèles? de carte|styles? de carte|design)[^.]{0,40}(?:programm(?:ez|er|é|ation)|planifi)/i,
     openRate: openRate("d['’]ouverture", "e-?mails?"),
     locationNotify: /\bpass(?:e|ent)\s+(?:devant\b|à côté)/i,
   },
@@ -213,6 +213,7 @@ describe("product claim wording", () => {
     ["pl", "offlineScan", "Jeden skan, jedna pieczątka. Nawet bez internetu."],
     ["en", "scheduledStyle", "Schedule broadcasts and card styles in advance"],
     ["fr", "scheduledStyle", "Programmez vos diffusions et vos styles de carte à l'avance"],
+    ["fr", "scheduledStyle", "Programmez vos modèles de carte à l'avance"],
     ["es", "scheduledStyle", "Programa tus difusiones y tus estilos de tarjeta con antelación"],
     ["pl", "scheduledStyle", "Zaplanuj rozsyłki i wzory karty z wyprzedzeniem"],
     ["en", "openRate", "Reach every customer, 85% open rate."],

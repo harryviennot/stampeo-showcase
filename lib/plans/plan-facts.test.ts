@@ -182,7 +182,8 @@ describe("feature meta descriptions state the plan facts", () => {
 });
 
 describe("pricing page feature lists", () => {
-  // Locked vocabulary per locale (see the stampeo-copywriting skill).
+  // Locked vocabulary per locale (see the stampeo-copywriting skill). The cards
+  // sell advanced segmentation as writing to a chosen group ("Target customers who…").
   const VOCAB: Record<
     string,
     {
@@ -198,7 +199,7 @@ describe("pricing page feature lists", () => {
     en: {
       broadcast: /broadcast/i,
       unlimited: /unlimited/i,
-      segmentation: /segmentation/i,
+      segmentation: /segmentation|\btarget/i,
       points: /points/i,
       nearby: /nearby/i,
       cardStyle: /card styles?/i,
@@ -207,16 +208,16 @@ describe("pricing page feature lists", () => {
     fr: {
       broadcast: /diffusion/i,
       unlimited: /illimit/i,
-      segmentation: /segmentation/i,
+      segmentation: /segmentation|\bcibl/i,
       points: /points/i,
       nearby: /proximité/i,
-      cardStyle: /styles? de carte/i,
+      cardStyle: /modèles? de carte|styles? de carte/i,
       schedule: /programm|planifi/i,
     },
     es: {
       broadcast: /difusi/i,
       unlimited: /ilimitad/i,
-      segmentation: /segmentaci/i,
+      segmentation: /segmentaci|\bsolo a\b/i,
       points: /puntos/i,
       nearby: /cerca/i,
       cardStyle: /estilos? de tarjeta/i,
@@ -225,7 +226,7 @@ describe("pricing page feature lists", () => {
     pl: {
       broadcast: /rozsył/i,
       unlimited: /bez limitu/i,
-      segmentation: /segmentacj/i,
+      segmentation: /segmentacj|\btylko do\b/i,
       points: /punkt/i,
       nearby: /pobliżu/i,
       cardStyle: /wz[oó]r\w* karty/i,

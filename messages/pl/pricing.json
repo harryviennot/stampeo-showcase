@@ -23,50 +23,50 @@
     "included": {
       "title": "W każdym planie",
       "items": [
-        "Klienci i skany bez limitu",
+        "Klienci bez limitu, bez opłat za klienta",
         "Pieczątki, punkty lub poziomy",
-        "Apple Wallet i Google Wallet",
-        "Automatyczne powiadomienia",
-        "Klienci i statystyki",
-        "Darmowa aplikacja skanera"
+        "Apple Wallet i Google Wallet, bez aplikacji",
+        "Powiadomienie przy każdej wizycie",
+        "Karta w twoich kolorach, z twoim logo",
+        "Do skanowania kart wystarczy telefon"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "Dla jednoosobowych firm i pojedynczych lokali",
+      "tagline": "Żeby ruszyć z kartą lojalnościową bez papieru",
       "featuresLabel": "Starter obejmuje:",
       "features": [
-        "8\u00a0rozsyłek miesięcznie",
-        "1 aktywny wzór karty",
-        "2 osoby w zespole (właściciel + 1)",
-        "Wykres wizyt, 30\u00a0dni historii",
-        "Wsparcie przez e-mail"
+        "8\u00a0rozsyłek miesięcznie z twoimi ofertami",
+        "Wykres wizyt z ostatnich 30\u00a0dni",
+        "1 wzór karty",
+        "2\u00a0osoby: ty i ktoś z zespołu",
+        "Odpowiadamy przez e-mail"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Dla firm, które chcą, żeby klienci wracali",
+      "tagline": "Żeby nowi klienci zostali stałymi bywalcami",
       "featuresLabel": "Wszystko z planu Starter, a do tego:",
       "features": [
-        "Rozsyłki bez limitu",
-        "Wykresy i\u00a090\u00a0dni historii",
-        "Dodatkowe punkty za większe zakupy",
-        "Własne treści automatycznych powiadomień",
-        "Zapisane wzory karty bez limitu",
-        "Osoby w zespole bez limitu"
+        "Rozsyłki bez limitu z twoimi ofertami",
+        "Przypomnienie, gdy nagroda jest blisko",
+        "Napisz własne powiadomienia",
+        "Większe zakupy, więcej punktów",
+        "Statystyki na wykresach z 90\u00a0dni",
+        "Wzory karty i zespół bez limitu"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Dla firm z wieloma lokalami, które planują z wyprzedzeniem",
+      "tagline": "Żeby prowadzić wiele lokali i planować rozsyłki",
       "featuresLabel": "Wszystko z planu Growth, a do tego:",
       "features": [
-        "Wiele lokali, ze statystykami dla każdego",
-        "Zaawansowana segmentacja klientów",
+        "Wiele lokali, każdy z własnymi wynikami",
+        "Pisz tylko do klientów, którzy nie wracają",
         "Zaplanuj rozsyłki z wyprzedzeniem",
-        "Powiadomienia, gdy klienci są w pobliżu (Apple\u00a0Wallet, wkrótce)",
-        "1\u00a0rok historii, kohorty miesięczne",
-        "Wsparcie priorytetowe"
+        "1\u00a0rok historii, powroty miesiąc po miesiącu",
+        "Przypomnienie w pobliżu lokalu (Apple\u00a0Wallet, wkrótce)",
+        "Odpowiadamy w pierwszej kolejności"
       ]
     },
     "roi": {
@@ -113,49 +113,49 @@
     "included": {
       "title": "W każdym planie",
       "items": [
-        "Klienci i skany bez limitu",
+        "Klienci bez limitu, bez opłat za klienta",
         "Pieczątki, punkty lub poziomy",
-        "Apple Wallet i Google Wallet",
-        "Automatyczne powiadomienia",
-        "Klienci i statystyki",
-        "Darmowa aplikacja skanera"
+        "Apple Wallet i Google Wallet, bez aplikacji",
+        "Powiadomienie przy każdej wizycie",
+        "Karta w twoich kolorach, z twoim logo",
+        "Do skanowania kart wystarczy telefon"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "Dla jednoosobowych firm i pojedynczych lokali",
+      "tagline": "Żeby ruszyć z kartą lojalnościową bez papieru",
       "features": [
-        "8\u00a0rozsyłek miesięcznie",
-        "1 aktywny wzór karty",
-        "2 osoby w zespole (właściciel + 1)",
-        "Wykres wizyt, 30\u00a0dni historii",
-        "Wsparcie przez e-mail"
+        "8\u00a0rozsyłek miesięcznie z twoimi ofertami",
+        "Wykres wizyt z ostatnich 30\u00a0dni",
+        "1 wzór karty",
+        "2\u00a0osoby: ty i ktoś z zespołu",
+        "Odpowiadamy przez e-mail"
       ],
       "featuresLabel": "Starter obejmuje:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Dla firm, które chcą, żeby klienci wracali",
+      "tagline": "Żeby nowi klienci zostali stałymi bywalcami",
       "features": [
-        "Rozsyłki bez limitu",
-        "Wykresy i\u00a090\u00a0dni historii",
-        "Dodatkowe punkty za większe zakupy",
-        "Własne treści automatycznych powiadomień",
-        "Zapisane wzory karty bez limitu",
-        "Osoby w zespole bez limitu"
+        "Rozsyłki bez limitu z twoimi ofertami",
+        "Przypomnienie, gdy nagroda jest blisko",
+        "Napisz własne powiadomienia",
+        "Większe zakupy, więcej punktów",
+        "Statystyki na wykresach z 90\u00a0dni",
+        "Wzory karty i zespół bez limitu"
       ],
       "featuresLabel": "Wszystko z planu Starter, a do tego:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Dla firm z wieloma lokalami, które planują z wyprzedzeniem",
+      "tagline": "Żeby prowadzić wiele lokali i planować rozsyłki",
       "features": [
-        "Wiele lokali, ze statystykami dla każdego",
-        "Zaawansowana segmentacja klientów",
+        "Wiele lokali, każdy z własnymi wynikami",
+        "Pisz tylko do klientów, którzy nie wracają",
         "Zaplanuj rozsyłki z wyprzedzeniem",
-        "Powiadomienia, gdy klienci są w pobliżu (Apple\u00a0Wallet, wkrótce)",
-        "1\u00a0rok historii, kohorty miesięczne",
-        "Wsparcie priorytetowe"
+        "1\u00a0rok historii, powroty miesiąc po miesiącu",
+        "Przypomnienie w pobliżu lokalu (Apple\u00a0Wallet, wkrótce)",
+        "Odpowiadamy w pierwszej kolejności"
       ],
       "featuresLabel": "Wszystko z planu Growth, a do tego:"
     },

@@ -23,50 +23,50 @@
     "included": {
       "title": "Inclus dans chaque plan",
       "items": [
-        "Clients et scans illimités",
+        "Clients illimités, sans frais par client",
         "Tampons, points ou niveaux",
-        "Apple Wallet et Google Wallet",
-        "Notifications automatiques",
-        "Liste clients et statistiques",
-        "Appli scanner gratuite"
+        "Apple Wallet et Google Wallet, sans appli",
+        "Vos clients prévenus à chaque visite",
+        "Une carte à vos couleurs, avec votre logo",
+        "Un téléphone suffit pour scanner les cartes"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "Pour les indépendants et les commerces mono-établissement",
+      "tagline": "Pour lancer votre carte de fidélité, sans papier",
       "featuresLabel": "Starter comprend\u00a0:",
       "features": [
-        "8\u00a0diffusions par mois",
-        "1 style de carte actif",
-        "2 membres d'équipe (propriétaire + 1)",
-        "Graphique des visites, 30\u00a0jours d'historique",
-        "Assistance par e-mail"
+        "8\u00a0diffusions par mois pour vos offres",
+        "Vos visites en graphique, sur 30\u00a0jours",
+        "1 modèle de carte",
+        "2\u00a0personnes\u00a0: vous et un employé",
+        "On vous répond par e-mail"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Pour les commerces qui veulent faire revenir leurs clients",
+      "tagline": "Pour transformer vos clients en habitués",
       "featuresLabel": "Tout le plan Starter, plus\u00a0:",
       "features": [
-        "Diffusions illimitées",
-        "Graphiques et 90\u00a0jours d'historique",
-        "Points en plus sur les gros paniers",
-        "Notifications automatiques personnalisées",
-        "Styles de carte enregistrés illimités",
-        "Membres d'équipe illimités"
+        "Diffusions illimitées pour vos offres",
+        "Un rappel quand la récompense approche",
+        "Écrivez vos propres notifications",
+        "Les gros paniers rapportent plus de points",
+        "Vos chiffres en graphiques, sur 90\u00a0jours",
+        "Modèles de carte et équipe sans limite"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Pour les commerces multi-établissements qui planifient à l'avance",
+      "tagline": "Pour gérer plusieurs établissements et anticiper",
       "featuresLabel": "Tout le plan Growth, plus\u00a0:",
       "features": [
-        "Plusieurs établissements et leurs statistiques",
-        "Segmentation clients avancée",
+        "Plusieurs établissements et leurs chiffres",
+        "Ciblez les clients qui ne viennent plus",
         "Programmez vos diffusions à l'avance",
-        "Notifications de proximité (Apple\u00a0Wallet, bientôt)",
-        "1\u00a0an d'historique, cohortes mensuelles",
-        "Assistance prioritaire"
+        "1\u00a0an d'historique, fidélité mois par mois",
+        "Rappel à proximité (Apple\u00a0Wallet, bientôt)",
+        "On vous répond en priorité"
       ]
     },
     "roi": {
@@ -113,49 +113,49 @@
     "included": {
       "title": "Inclus dans chaque plan",
       "items": [
-        "Clients et scans illimités",
+        "Clients illimités, sans frais par client",
         "Tampons, points ou niveaux",
-        "Apple Wallet et Google Wallet",
-        "Notifications automatiques",
-        "Liste clients et statistiques",
-        "Appli scanner gratuite"
+        "Apple Wallet et Google Wallet, sans appli",
+        "Vos clients prévenus à chaque visite",
+        "Une carte à vos couleurs, avec votre logo",
+        "Un téléphone suffit pour scanner les cartes"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "Pour les indépendants et les commerces mono-établissement",
+      "tagline": "Pour lancer votre carte de fidélité, sans papier",
       "features": [
-        "8\u00a0diffusions par mois",
-        "1 style de carte actif",
-        "2 membres d'équipe (propriétaire + 1)",
-        "Graphique des visites, 30\u00a0jours d'historique",
-        "Assistance par e-mail"
+        "8\u00a0diffusions par mois pour vos offres",
+        "Vos visites en graphique, sur 30\u00a0jours",
+        "1 modèle de carte",
+        "2\u00a0personnes\u00a0: vous et un employé",
+        "On vous répond par e-mail"
       ],
       "featuresLabel": "Starter comprend\u00a0:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Pour les commerces qui veulent faire revenir leurs clients",
+      "tagline": "Pour transformer vos clients en habitués",
       "features": [
-        "Diffusions illimitées",
-        "Graphiques et 90\u00a0jours d'historique",
-        "Points en plus sur les gros paniers",
-        "Notifications automatiques personnalisées",
-        "Styles de carte enregistrés illimités",
-        "Membres d'équipe illimités"
+        "Diffusions illimitées pour vos offres",
+        "Un rappel quand la récompense approche",
+        "Écrivez vos propres notifications",
+        "Les gros paniers rapportent plus de points",
+        "Vos chiffres en graphiques, sur 90\u00a0jours",
+        "Modèles de carte et équipe sans limite"
       ],
       "featuresLabel": "Tout le plan Starter, plus\u00a0:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Pour les commerces multi-établissements qui planifient à l'avance",
+      "tagline": "Pour gérer plusieurs établissements et anticiper",
       "features": [
-        "Plusieurs établissements et leurs statistiques",
-        "Segmentation clients avancée",
+        "Plusieurs établissements et leurs chiffres",
+        "Ciblez les clients qui ne viennent plus",
         "Programmez vos diffusions à l'avance",
-        "Notifications de proximité (Apple\u00a0Wallet, bientôt)",
-        "1\u00a0an d'historique, cohortes mensuelles",
-        "Assistance prioritaire"
+        "1\u00a0an d'historique, fidélité mois par mois",
+        "Rappel à proximité (Apple\u00a0Wallet, bientôt)",
+        "On vous répond en priorité"
       ],
       "featuresLabel": "Tout le plan Growth, plus\u00a0:"
     },
@@ -165,7 +165,7 @@
       "soon": "Bientôt",
       "categories": {
         "loyalty": "Programme de fidélité",
-        "cardDesign": "Design de carte",
+        "cardDesign": "Modèle de carte",
         "locations": "Établissements",
         "notifications": "Notifications",
         "team": "Équipe",
@@ -233,7 +233,7 @@
           "pro": "Illimités"
         },
         "broadcastNotifications": {
-          "label": "Notifications broadcast",
+          "label": "Diffusions",
           "starter": "8/mois",
           "growth": "Illimitées",
           "pro": "Illimitées"
@@ -245,7 +245,7 @@
           "pro": "Avancée (tampons, inactivité, récompenses, établissement)"
         },
         "scheduledSends": {
-          "label": "Envois programmés"
+          "label": "Diffusions programmées"
         },
         "teamMembers": {
           "label": "Membres de l'équipe",
