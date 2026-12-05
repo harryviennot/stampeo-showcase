@@ -26,7 +26,7 @@ export async function PainSection({ market }: Readonly<{ market: Market }>) {
   const total = formatMoney(RECEIPT_TOTAL, MARKETS[market].currency.code, locale);
 
   const arts = [
-    <PunchCardArt key="card" note={pain.art.punchCardNote} />,
+    <PunchCardArt key="card" {...pain.art.loyaltyCard} />,
     <ReceiptArt key="receipt" {...pain.art.receipt} amount={total} />,
     <LockScreenArt key="lock" date={lockScreen("lockScreenDate")} empty={pain.art.lockScreen.empty} />,
     <AppStoreArt key="store" {...pain.art.store} />,

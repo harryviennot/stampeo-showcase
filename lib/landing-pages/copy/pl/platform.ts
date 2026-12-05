@@ -45,7 +45,13 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
       },
     ],
     art: {
-      punchCardNote: "Znowu zapomniana!",
+      loyaltyCard: {
+        name: "Karta lojalnościowa",
+        tagline: "Dziesiąta kawa gratis",
+        free: "Gratis",
+        bakery: "Piekarnia",
+        barber: "Barber",
+      },
       receipt: { heading: "Paragon", item: "2 kawy", total: "Razem", customer: "Klient: ???" },
       lockScreen: { empty: "Brak powiadomień" },
       store: { name: "Moja Piekarnia", subtitle: "Aplikacja", get: "Pobierz" },

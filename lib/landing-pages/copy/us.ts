@@ -15,7 +15,7 @@ export const US_WORDS = {
           "Create, share and stamp a digital punch card in Apple Wallet and Google Wallet, run from a dashboard and a free Scanner app. Free trial, cancel anytime.",
       },
       hero: { h1: "Digital punch cards for Apple & Google Wallet." },
-      pain: { tiles: [{ title: "Paper punch cards get lost." }] },
+      pain: { tiles: [{ title: "Paper punch cards get lost." }], art: { loyaltyCard: { name: "Punch card" } } },
     },
   },
   previews: {
