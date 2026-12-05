@@ -6,7 +6,7 @@
     "subtitleStandard": "Clientes, escaneos y dispositivos ilimitados en todos los planes.",
     "foundingReassurance": "Tu precio fundador queda garantizado para siempre. Aunque suban los precios, o canceles y vuelvas más tarde, conservas este precio.",
     "foundingPartner": "FUNDADOR",
-    "popular": "Más popular",
+    "bestValue": "Mejor relación calidad-precio",
     "perMonth": "/mes",
     "billedYearlyTotal": "Facturado {price} al año, ahorras {saving}",
     "forLife": "/mes de por vida",
@@ -19,48 +19,44 @@
     },
     "cta": "Empezar",
     "ctaSubtext": "Prueba gratuita de {trialDays} días · Sin tarjeta bancaria",
+    "compareLink": "Compara todas las funciones",
     "starter": {
       "name": "Starter",
-      "tagline": "Para autónomos y comercios de un solo local",
-      "featuresLabel": "Todo incluido:",
+      "tagline": "Para lanzar tu tarjeta de fidelidad",
+      "featuresLabel": "Para empezar:",
       "features": [
-        "Clientes y escaneos ilimitados",
+        "Tu tarjeta en Apple\u00a0Wallet y Google\u00a0Wallet",
         "Sellos, puntos o niveles",
-        "Notificaciones automáticas",
-        "8 difusiones al mes a todos tus clientes",
-        "1 estilo de tarjeta activo",
-        "2 miembros del equipo (propietario + 1)",
-        "Lista de clientes, estadísticas y búsqueda",
-        "Gráfico de visitas y lo esencial de las estadísticas (30 días)",
-        "Asistencia por correo"
+        "App gratuita para escanear las tarjetas",
+        "8\u00a0difusiones al mes",
+        "Tú y una persona de tu equipo",
+        "Tus visitas en un gráfico de 30\u00a0días"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Para comercios que quieren que sus clientes vuelvan",
-      "featuresLabel": "Todo el plan Starter, y además:",
+      "tagline": "Para que tus clientes vuelvan más a menudo",
+      "featuresLabel": "Todo Starter, y además:",
       "features": [
-        "Difusiones ilimitadas a todos tus clientes",
-        "Puntos extra en compras por encima del importe que fijes",
-        "Personaliza las notificaciones automáticas",
-        "Estilos de tarjeta guardados ilimitados",
-        "Gráficos de estadísticas, 90 días de historial",
-        "Miembros del equipo ilimitados",
-        "Quién ha escaneado cada tarjeta en tu equipo",
-        "Regala un producto y fija cuándo caduca"
+        "Difusiones ilimitadas",
+        "Tus notificaciones, en las etapas que elijas",
+        "Todo tu equipo, sin límite",
+        "Estadísticas detalladas de 90\u00a0días",
+        "Un programa de fidelidad más configurable",
+        "Fecha límite en tus regalos y recompensas",
+        "Estilos de tarjeta ilimitados"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Para comercios con varios locales que planifican con antelación",
-      "featuresLabel": "Todo el plan Growth, y además:",
+      "tagline": "Para más de un local",
+      "featuresLabel": "Todo Growth, y además:",
       "features": [
-        "Varios locales, con estadísticas de cada uno",
-        "Segmentación de clientes avanzada (sellos o puntos, última visita, recompensas, local)",
-        "Varios niveles de compra, cada uno con su bonus",
-        "Programa tus difusiones con antelación (estilos de tarjeta, pronto)",
-        "Notificaciones cuando tus clientes están cerca (Apple Wallet, pronto)",
-        "1 año de historial, cohortes mensuales, estadísticas por establecimiento",
+        "Varios locales, con sus cifras",
+        "Escribe solo a quienes ya no vienen",
+        "Programa tus difusiones",
+        "Más bonificación cuanto mayor es la compra",
+        "1\u00a0año de historial, mes a mes",
         "Asistencia prioritaria"
       ]
     },
@@ -93,7 +89,7 @@
       "subtitle": "Sin costes ocultos. Sin cargos por cliente. Clientes ilimitados en todos los planes."
     },
     "foundingReassurance": "Tu precio fundador queda garantizado para siempre. Aunque suban los precios, o canceles y vuelvas más tarde, conservas este precio.",
-    "popular": "Más popular",
+    "bestValue": "Mejor relación calidad-precio",
     "perMonth": "/mes",
     "billedYearlyTotal": "Facturado {price} al año, ahorras {saving}",
     "intervalMonthly": "Mensual",
@@ -106,48 +102,43 @@
     "ctaSubtext": "Prueba gratuita de {trialDays} días · Sin tarjeta bancaria",
     "starter": {
       "name": "Starter",
-      "tagline": "Para autónomos y comercios de un solo local",
+      "tagline": "Para lanzar tu tarjeta de fidelidad",
       "features": [
-        "Clientes y escaneos ilimitados",
+        "Tu tarjeta en Apple\u00a0Wallet y Google\u00a0Wallet",
         "Sellos, puntos o niveles",
-        "Notificaciones automáticas",
-        "8 difusiones al mes a todos tus clientes",
-        "1 estilo de tarjeta activo",
-        "2 miembros del equipo (propietario + 1)",
-        "Lista de clientes, estadísticas y búsqueda",
-        "Gráfico de visitas y lo esencial de las estadísticas (30 días)",
-        "Asistencia por correo"
+        "App gratuita para escanear las tarjetas",
+        "8\u00a0difusiones al mes",
+        "Tú y una persona de tu equipo",
+        "Tus visitas en un gráfico de 30\u00a0días"
       ],
-      "featuresLabel": "Todo incluido:"
+      "featuresLabel": "Para empezar:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Para comercios que quieren que sus clientes vuelvan",
+      "tagline": "Para que tus clientes vuelvan más a menudo",
       "features": [
-        "Difusiones ilimitadas a todos tus clientes",
-        "Puntos extra en compras por encima del importe que fijes",
-        "Personaliza las notificaciones automáticas",
-        "Estilos de tarjeta guardados ilimitados",
-        "Gráficos de estadísticas, 90 días de historial",
-        "Miembros del equipo ilimitados",
-        "Quién ha escaneado cada tarjeta en tu equipo",
-        "Regala un producto y fija cuándo caduca"
+        "Difusiones ilimitadas",
+        "Tus notificaciones, en las etapas que elijas",
+        "Todo tu equipo, sin límite",
+        "Estadísticas detalladas de 90\u00a0días",
+        "Un programa de fidelidad más configurable",
+        "Fecha límite en tus regalos y recompensas",
+        "Estilos de tarjeta ilimitados"
       ],
-      "featuresLabel": "Todo el plan Starter, y además:"
+      "featuresLabel": "Todo Starter, y además:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Para comercios con varios locales que planifican con antelación",
+      "tagline": "Para más de un local",
       "features": [
-        "Varios locales, con estadísticas de cada uno",
-        "Segmentación de clientes avanzada (sellos o puntos, última visita, recompensas, local)",
-        "Varios niveles de compra, cada uno con su bonus",
-        "Programa tus difusiones con antelación (estilos de tarjeta, pronto)",
-        "Notificaciones cuando tus clientes están cerca (Apple Wallet, pronto)",
-        "1 año de historial, cohortes mensuales, estadísticas por establecimiento",
+        "Varios locales, con sus cifras",
+        "Escribe solo a quienes ya no vienen",
+        "Programa tus difusiones",
+        "Más bonificación cuanto mayor es la compra",
+        "1\u00a0año de historial, mes a mes",
         "Asistencia prioritaria"
       ],
-      "featuresLabel": "Todo el plan Growth, y además:"
+      "featuresLabel": "Todo Growth, y además:"
     },
     "comparison": {
       "title": "Compara todas las funciones",

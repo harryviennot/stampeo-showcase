@@ -142,8 +142,8 @@ describe("the homepage renders Platform, in the visitor's language and market", 
     const uk = landingCopy("en", "uk");
 
     expect(uk).toBe(landingCopy("en", "int"));
-    expect(uk.platform.PLATFORM.hero.h1).not.toMatch(/punch/i);
-    expect(landingCopy("en", "us").platform.PLATFORM.hero.h1).toMatch(/punch card/i);
+    expect(Object.values(uk.platform.PLATFORM.hero).join(" ")).not.toMatch(/punch/i);
+    expect(landingCopy("en", "us").platform.PLATFORM.hero.sub).toMatch(/punch card/i);
   });
 });
 

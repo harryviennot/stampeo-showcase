@@ -35,6 +35,8 @@ export type LandingSlug = (typeof ALL_LANDING_SLUGS)[number];
 
 export type LandingSectionId =
   | "hero"
+  | "proof"
+  | "pain"
   | "marquee"
   | "deliver"
   | "numbers"
@@ -89,16 +91,18 @@ export const LANDING_PAGES: Record<LandingSlug, LandingPage> = {
     sections: [
       "hero",
       "marquee",
+      "proof",
+      "pain",
       "deliver",
-      "numbers",
       "how",
       "demo",
       "program_types",
       "platform",
       "share",
-      "pricing",
-      "final_cta",
       "sectors",
+      "pricing",
+      "numbers",
+      "final_cta",
       "blog",
     ],
   },
@@ -158,7 +162,7 @@ export const LANDING_PAGES: Record<LandingSlug, LandingPage> = {
   },
 };
 
-/** What a page says in its head, its hero and its closing ask. Platform's hero is a headline alone, so its `sub` is optional. */
+/** What a page says in its head, its hero and its closing ask. A hero's `sub` is optional. */
 export interface PageWords {
   meta: PageMeta;
   hero: Omit<HeroCopy, "sub"> & { sub?: string };
