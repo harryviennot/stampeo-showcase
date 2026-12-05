@@ -1,7 +1,7 @@
 /**
  * The homepage's questions: what a shop owner reads right before the closing band, and the FAQPage data search
  * engines and answer engines read. The visible answers print the visitor's region; the structured data states the
- * page market's own price and trial length, with no token left in it.
+ * page market's own prices (month to month and yearly) and trial length, with no token left in it.
  */
 
 import { beforeEach, describe, expect, test } from "bun:test";
@@ -26,12 +26,32 @@ const HOMES = [...COPIES, ["en", "uk"]] as const;
 
 const faqOf = (locale: string, market: Market) => landingCopy(locale, market).platform.PLATFORM.faq;
 
+/** The questions in the copy's order: the doubts a shop owner types, then what it costs, then what follows the trial. */
+const QUESTIONS = 10;
+const DOUBTS = { selfStamping: 5, promotionWithoutNumbers: 6, smallShop: 7 } as const;
+
+/** The positions of the questions whose answer carries `token`. */
+function answersWith(locale: string, market: Market, token: string): number[] {
+  return faqOf(locale, market).items.flatMap((item, index) => (item.answer.includes(token) ? [index] : []));
+}
+
 /** The one question whose answer carries `token`, by position. */
 function answerWith(locale: string, market: Market, token: string): number {
-  const found = faqOf(locale, market).items.flatMap((item, index) => (item.answer.includes(token) ? [index] : []));
+  const found = answersWith(locale, market, token);
 
   expect(found).toHaveLength(1);
   return found[0];
+}
+
+/** What the market's entry plan costs as the page prints it: month to month, and per month when paid yearly. */
+async function entryFigures(locale: string, market: Market): Promise<{ monthly: string; yearly: string }> {
+  const pricing = await getPlanCatalog(MARKETS[market].currency.code.toLowerCase());
+  const { starter } = pricing.tiers;
+
+  return {
+    monthly: formatMoney(starter.month, pricing.currency, locale),
+    yearly: formatMoney(monthlyEquivalent(starter.year), pricing.currency, locale),
+  };
 }
 
 /** Markup read as the text it shows, tags dropped with nothing in their place. */
@@ -69,11 +89,11 @@ beforeEach(() => {
 });
 
 describe.each(COPIES)("the homepage's questions in %s (%s)", (locale, market) => {
-  test("seven questions, collapsed, in the copy's order", async () => {
+  test("ten questions, collapsed, in the copy's order", async () => {
     const html = await sectionOf("platform", "faq", locale, market);
     const { items, title } = faqOf(locale, market);
 
-    expect(items).toHaveLength(7);
+    expect(items).toHaveLength(QUESTIONS);
     expect(rowsOf(html).map((row) => row.question)).toEqual(items.map((item) => item.question));
     expect(html).not.toMatch(/<details\b[^>]*\bopen\b/);
     expect(plain(html)).toContain(title);
@@ -86,6 +106,19 @@ describe.each(COPIES)("the homepage's questions in %s (%s)", (locale, market) =>
 
     expect(faqOf(locale, market).items[answerWith(locale, market, "{starterYearlyMonthly}")].answer).toContain(pricingLink);
     expect(links.map((link) => link[1])).toEqual([market === "us" ? "/us/pricing" : localePath(locale, "/pricing")]);
+  });
+
+  test("the three doubts shop owners type come before the price and the trial: buyers' doubts first, money last", () => {
+    const { items } = faqOf(locale, market);
+    const [stamping, promotion, smallShop] = [DOUBTS.selfStamping, DOUBTS.promotionWithoutNumbers, DOUBTS.smallShop].map((at) => items[at].answer);
+    const words = [stamping, promotion, smallShop].map((answer) => answer.split(/\s+/).length);
+
+    expect(answerWith(locale, market, "{starterYearlyMonthly}")).toBe(QUESTIONS - 2);
+    expect(answersWith(locale, market, "{trialDays}")).toEqual([DOUBTS.smallShop, QUESTIONS - 1]);
+    expect(words.filter((count) => count < 30 || count > 70)).toEqual([]);
+    expect([stamping, promotion].some((answer) => /\{\w+\}/.test(answer))).toBe(false);
+    expect(smallShop).toContain("{starterPrice}");
+    expect(smallShop).not.toContain(faqOf(locale, market).pricingLink);
   });
 
   test("names nothing that is coming later", () => {
@@ -102,6 +135,8 @@ test("the US questions say punch card and register, as US shop owners do; the in
   expect(us).toMatch(/punch card/i);
   expect(us).toMatch(/\bregister\b/);
   expect(int).not.toMatch(/punch/i);
+  expect(faqOf("en", "us").items[DOUBTS.smallShop].answer).toMatch(/paper punch cards/i);
+  expect(faqOf("en", "int").items[DOUBTS.smallShop].answer).toMatch(/paper cards/i);
 });
 
 describe.each(HOMES)("the FAQPage data of the %s homepage (%s)", (locale, market) => {
@@ -110,25 +145,35 @@ describe.each(HOMES)("the FAQPage data of the %s homepage (%s)", (locale, market
     const shown = rowsOf(await sectionOf("platform", "faq", locale, market === "uk" ? "int" : market));
 
     expect(data.mainEntity.map((entity) => ({ question: entity.name, answer: entity.acceptedAnswer.text }))).toEqual(shown);
+    expect(data.mainEntity).toHaveLength(QUESTIONS);
     expect(JSON.stringify(data)).not.toMatch(/\{\w+\}/);
   });
 
-  test("quotes the price in the market's currency: the catalog's yearly entry price, per month", async () => {
+  test("the price answer quotes both prices of the market's currency, month to month and per month when paid yearly, and the small-shop answer the first", async () => {
     const { currency } = MARKETS[market];
-    const pricing = await getPlanCatalog(currency.code.toLowerCase());
-    const figure = formatMoney(monthlyEquivalent(pricing.tiers.starter.year), pricing.currency, locale);
+    const { monthly, yearly } = await entryFigures(locale, market);
+    const price = answerWith(locale, market, "{starterYearlyMonthly}");
     const data = await faqPage(locale, market);
-    const text = JSON.stringify(data);
+    const shown = rowsOf(await sectionOf("platform", "faq", locale, market === "uk" ? "int" : market));
+    const answers = (at: number) => [data.mainEntity[at].acceptedAnswer.text, shown[at].answer];
 
-    expect(data.mainEntity[answerWith(locale, market, "{starterYearlyMonthly}")].acceptedAnswer.text).toContain(figure);
-    expect(text).toContain(currency.symbol);
-    expect(text).not.toContain(currency.symbol === "$" ? "€" : "$");
+    for (const answer of answers(price)) expect([answer.includes(monthly), answer.includes(yearly)]).toEqual([true, true]);
+    for (const answer of answers(DOUBTS.smallShop)) expect(answer).toContain(monthly);
+    expect(monthly).not.toBe(yearly);
+    expect(JSON.stringify(data)).toContain(currency.symbol);
+    expect(JSON.stringify(data)).not.toContain(currency.symbol === "$" ? "€" : "$");
   });
 
-  test("gives the market's trial length, and no other count of days", async () => {
+  test("gives the market's trial length wherever it is told, and no other count of days", async () => {
+    const { monthly, yearly } = await entryFigures(locale, market);
     const data = await faqPage(locale, market);
-    const answer = data.mainEntity[answerWith(locale, market, "{trialDays}")].acceptedAnswer.text;
+    const told = answersWith(locale, market, "{trialDays}");
 
-    expect(answer.match(/\d+/g)).toEqual([String(MARKETS[market].trialDays)]);
+    expect(told).toHaveLength(2);
+    for (const at of told) {
+      const answer = data.mainEntity[at].acceptedAnswer.text.replaceAll(monthly, "").replaceAll(yearly, "");
+
+      expect(answer.match(/\d+/g)).toEqual([String(MARKETS[market].trialDays)]);
+    }
   });
 });

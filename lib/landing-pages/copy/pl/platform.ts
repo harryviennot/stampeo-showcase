@@ -195,9 +195,24 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
           "Tak. Klient dodaje twoją kartę do telefonu, a twój zespół skanuje ją i za jednym razem dodaje pieczątki z papierowej karty. Klient zachowuje wszystkie zebrane pieczątki.",
       },
       {
+        question: "Czy klient może sam dodać pieczątki do swojej karty?",
+        answer:
+          "Nie. Pieczątki albo punkty dodaje tylko twój zespół, skanując kartę klienta w darmowej aplikacji do skanowania. Karta w telefonie klienta tylko je pokazuje, więc nikt nie doda sobie pieczątek sam, nawet gdy akurat nie patrzysz na ladę.",
+      },
+      {
+        question: "Jak powiadomić klientów o promocji bez numeru telefonu?",
+        answer:
+          "Wyślij rozsyłkę z panelu. To krótka wiadomość, która pojawia się na ekranie blokady każdego klienta mającego twoją kartę w telefonie. Numer telefonu nie jest potrzebny: bez SMS-ów i bez aplikacji do instalowania.",
+      },
+      {
+        question: "Czy to się opłaca w małej piekarni albo kawiarni?",
+        answer:
+          "Tak, Stampeo jest dla małych firm. Kosztuje od {starterPrice} miesięcznie, bez limitu klientów i bez opłat za każdego klienta czy pieczątkę. Masz {trialDays} dni za darmo, bez karty płatniczej, a zrezygnować możesz w każdej chwili. Papierowa karta się gubi i nic ci nie powie o klientach; tu karta zostaje w telefonie, a ty widzisz, kto wraca.",
+      },
+      {
         question: "Ile kosztuje Stampeo?",
         answer:
-          "Od {starterYearlyMonthly} miesięcznie przy płatności rocznej, bez limitu klientów i bez opłat za każdego klienta. Szczegóły znajdziesz w cenniku.",
+          "Od {starterPrice} miesięcznie bez zobowiązań albo {starterYearlyMonthly} miesięcznie przy płatności rocznej. Bez limitu klientów i bez opłat za każdego klienta. Szczegóły znajdziesz w cenniku.",
       },
       {
         question: "Co się dzieje po okresie próbnym?",
