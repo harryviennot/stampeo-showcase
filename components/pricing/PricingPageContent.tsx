@@ -9,9 +9,9 @@ import {
   formatMoney,
   isFoundingProgramOpen,
   tierPrice,
-  yearlyCardView,
   type BillingInterval,
 } from "@/lib/pricing";
+import { cardPriceProps } from "@/lib/pricing-card-props";
 import { PricingTierCard } from "@/components/pricing/PricingTierCard";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
 import { ROICalculator } from "@/components/pricing/ROICalculator";
@@ -39,28 +39,15 @@ function PricingCard({
   // Region-resolved: the page market's ladder and trial length on the server,
   // the visitor's detected region's after hydration.
   const { pricing, trialDays } = usePricingRegion();
-  const view = yearlyCardView(pricing, tier, interval, foundingOpen);
 
   return (
     <PricingTierCard
-      currency={pricing.currency}
+      // Both cadences quote a per-MONTH figure so the two are directly
+      // comparable; the yearly total moves to the sub-label below.
+      {...cardPriceProps(pricing, tier, interval, foundingOpen, locale, t)}
       name={t(`${tier}.name`)}
       tagline={t(`${tier}.tagline`)}
       features={t.raw(`${tier}.features`) as string[]}
-      price={view.price}
-      discount={view.discount}
-      // Both cadences quote a per-MONTH figure so the two are directly
-      // comparable; the yearly total moves to the sub-label below.
-      perMonthLabel={t("perMonth")}
-      forLifeLabel={view.isYearly ? t("perMonth") : t("forLife")}
-      subLabel={
-        view.isYearly
-          ? t("billedYearlyTotal", {
-              price: formatMoney(view.yearlyTotal, pricing.currency, locale),
-              saving: formatMoney(view.yearlySaving, pricing.currency, locale),
-            })
-          : t("billedMonthly")
-      }
       featuresLabel={t(`${tier}.featuresLabel`)}
       cta={t("cta")}
       ctaHref="/onboarding"
