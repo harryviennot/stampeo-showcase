@@ -192,9 +192,24 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
           "Sí. Tu cliente añade tu tarjeta a su teléfono, y tu equipo la escanea y le suma de una vez los sellos de su tarjeta de papel. No pierde nada de lo que ya había ganado.",
       },
       {
+        question: "¿Puede un cliente sellar su propia tarjeta?",
+        answer:
+          "No. Solo tu equipo añade sellos o puntos, escaneando la tarjeta del cliente con la app de escaneo gratuita. La tarjeta que el cliente lleva en el teléfono se limita a mostrarlos, así que nadie puede sellarse la suya, ni siquiera cuando no estás mirando el mostrador.",
+      },
+      {
+        question: "¿Cómo aviso a mis clientes de una promoción sin tener su número de teléfono?",
+        answer:
+          "Envía una difusión desde tu panel. Es un mensaje breve que aparece en la pantalla de bloqueo de cada cliente que tiene tu tarjeta guardada en el teléfono. No necesitas su número: ni SMS, ni aplicación que instalar.",
+      },
+      {
+        question: "¿Merece la pena para una panadería o una cafetería pequeña?",
+        answer:
+          "Sí, está pensado para comercios pequeños. Cuesta desde {starterPrice} al mes, con clientes ilimitados y sin coste por cliente ni por sello, y puedes probarlo {trialDays} días gratis, sin tarjeta bancaria. Cancelas cuando quieras. La tarjeta de papel se pierde y no te cuenta nada; esta se queda en el teléfono y ves quién vuelve.",
+      },
+      {
         question: "¿Cuánto cuesta Stampeo?",
         answer:
-          "Desde {starterYearlyMonthly} al mes pagando al año, con clientes ilimitados y sin coste por cliente. Tienes todos los detalles en la página de precios.",
+          "Desde {starterPrice} al mes sin compromiso, o {starterYearlyMonthly} al mes si pagas al año. Clientes ilimitados y sin coste por cliente. Tienes todos los detalles en la página de precios.",
       },
       {
         question: "¿Qué pasa después de la prueba gratuita?",

@@ -196,9 +196,24 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
           "Oui. Le client ajoute votre carte à son téléphone, puis votre équipe la scanne et y ajoute d'un coup les tampons de sa carte papier. Il ne perd rien de ce qu'il avait gagné.",
       },
       {
+        question: "Un client peut-il ajouter des tampons à sa propre carte\u00a0?",
+        answer:
+          "Non. Seule votre équipe ajoute des tampons ou des points, en scannant la carte du client avec l'application scanner gratuite. La carte dans le téléphone du client se contente de les afficher\u00a0: personne ne peut se tamponner tout seul, même quand vous avez le dos tourné.",
+      },
+      {
+        question: "Comment prévenir mes clients d'une promotion sans leur numéro de téléphone\u00a0?",
+        answer:
+          "Envoyez une diffusion depuis votre tableau de bord. C'est un court message qui s'affiche sur l'écran de verrouillage de chaque client qui a votre carte dans son téléphone. Pas besoin de son numéro\u00a0: ni SMS, ni application à installer.",
+      },
+      {
+        question: "Est-ce que ça vaut le coup pour une petite boulangerie ou un café\u00a0?",
+        answer:
+          "Oui, Stampeo est pensé pour les petits commerces. Il coûte à partir de {starterPrice} par mois, avec des clients illimités et sans frais par client ni par tampon. L'essai gratuit dure {trialDays} jours, sans carte bancaire, et vous résiliez quand vous voulez. Une carte papier se perd et ne vous apprend rien\u00a0; ici, la carte reste dans le téléphone et vous voyez qui revient.",
+      },
+      {
         question: "Combien coûte Stampeo ?",
         answer:
-          "À partir de {starterYearlyMonthly} par mois en payant à l'année, avec des clients illimités et sans frais par client. Tout le détail est sur la page des tarifs.",
+          "À partir de {starterPrice} par mois sans engagement, ou {starterYearlyMonthly} par mois en payant à l'année. Clients illimités, sans frais par client. Tout le détail est sur la page des tarifs.",
       },
       {
         question: "Que se passe-t-il après l'essai gratuit ?",

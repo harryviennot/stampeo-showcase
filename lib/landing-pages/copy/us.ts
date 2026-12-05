@@ -39,6 +39,12 @@ export const US_WORDS = {
             answer:
               "Yes. A customer adds your card to their phone, then your team scans it and adds the stamps from their paper punch card in one go. They keep everything they've earned.",
           },
+          undefined,
+          undefined,
+          {
+            answer:
+              "Yes, it's built for small shops. It costs from {starterPrice} a month, with unlimited customers and no fee per customer or per stamp, and you can try it free for {trialDays} days with no credit card required. Cancel anytime. Paper punch cards get lost and tell you nothing; here the card stays on the phone and you see who comes back.",
+          },
         ],
       },
     },

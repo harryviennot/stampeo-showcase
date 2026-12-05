@@ -202,9 +202,24 @@ export const PLATFORM = {
           "Yes. A customer adds your card to their phone, then your team scans it and adds the stamps from their paper card in one go. They keep everything they've earned.",
       },
       {
+        question: "Can customers add stamps to their own card?",
+        answer:
+          "No. Only your team can add stamps or points, by scanning the customer's card with the free Scanner app. The card in a customer's wallet only shows what they've earned, so nobody can stamp their own card, even on a busy day when you can't watch the counter.",
+      },
+      {
+        question: "How do I tell my customers about a promotion without their phone number?",
+        answer:
+          "Send a broadcast from your dashboard. It's a short message that appears on the lock screen of every customer who has your card in their wallet. You don't need their phone number: no SMS, and no app for them to install.",
+      },
+      {
+        question: "Is it worth it for a small bakery or café?",
+        answer:
+          "Yes, it's built for small shops. It costs from {starterPrice} a month, with unlimited customers and no fee per customer or per stamp, and you can try it free for {trialDays} days with no credit card required. Cancel anytime. Paper cards get lost and tell you nothing; here the card stays on the phone and you see who comes back.",
+      },
+      {
         question: "How much does Stampeo cost?",
         answer:
-          "From {starterYearlyMonthly} a month, paid yearly, with unlimited customers and no fee per customer. See the pricing page for the details.",
+          "From {starterPrice} a month with no commitment, or {starterYearlyMonthly} a month when you pay yearly. Unlimited customers, no fee per customer. See the pricing page for the details.",
       },
       {
         question: "What happens after the free trial?",
