@@ -11,8 +11,10 @@ import sitemap from "../../app/sitemap";
 import { routing } from "../../i18n/routing";
 import { getAllSlugs } from "../blog/index";
 import { BLOG_LOCALES } from "../blog/locales";
-import { FIXTURES } from "../compare/__fixtures__";
+import { FIXTURES, FIXTURE_FACTS } from "../compare/__fixtures__";
+import { checkedDate } from "../compare/checked";
 import { allComparisonPages, comparisonPages } from "../compare/content";
+import { findCompetitor } from "../compare/facts";
 import { PRIVATE_SEGMENTS, PRIVATE_SUBPATHS } from "../consent-routes";
 import { FEATURE_SLUGS } from "../feature-slugs";
 import { MARKETS, indexablePilotPaths, marketFromPath } from "../markets";
@@ -76,10 +78,11 @@ describe("inventory", () => {
     }
   });
 
-  test("only blog posts carry a lastModified date", () => {
+  test("only blog posts and comparison pages carry a lastModified date, the two dates that are real", () => {
     for (const entry of entries) {
       const isPost = segmentsOf(entry.url)[0] === "blog" && segmentsOf(entry.url).length === 2;
-      expect(entry.lastModified !== undefined).toBe(isPost);
+      const isComparison = /\/(?:us\/vs|comparatif)\//.test(entry.url);
+      expect(entry.lastModified !== undefined).toBe(isPost || isComparison);
     }
   });
 });
@@ -132,7 +135,7 @@ describe("hreflang clusters", () => {
 
 describe("comparison pages", () => {
   // Every fixture page, drafts included: the sitemap must drop the drafts itself.
-  const withComparisons = buildSitemap(allComparisonPages(FIXTURES));
+  const withComparisons = buildSitemap(allComparisonPages(FIXTURES), FIXTURE_FACTS);
   const urls = withComparisons.map((entry) => entry.url);
 
   test("lists each published comparison once, at its own market's URL", () => {
@@ -141,6 +144,15 @@ describe("comparison pages", () => {
     expect(urls).toContain(`${SITEMAP_BASE_URL}/comparatif/acme-fidelite`);
     expect(urls).toContain(`${SITEMAP_BASE_URL}/comparatif/bravo-carte`);
     expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  test("dates each comparison with its checked date, the oldest fact it shows", () => {
+    for (const page of comparisonPages(FIXTURES)) {
+      const competitor = findCompetitor(page.competitor, FIXTURE_FACTS);
+      const entry = withComparisons.find((candidate) => candidate.url.endsWith(`/${page.slug}`));
+      if (!competitor || !entry) throw new Error(`fixture ${page.slug} is not listed or has no facts`);
+      expect(entry.lastModified).toBe(checkedDate(page, competitor));
+    }
   });
 
   test("never lists a draft", () => {
