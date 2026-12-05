@@ -6,7 +6,7 @@
     "subtitleStandard": "Clients, scans et appareils illimités sur chaque plan.",
     "foundingReassurance": "Votre tarif fondateur est garanti à vie. Même si nos prix augmentent, ou si vous résiliez puis revenez plus tard, vous gardez ce tarif.",
     "foundingPartner": "FONDATEUR",
-    "popular": "Le plus populaire",
+    "bestValue": "Meilleur rapport qualité-prix",
     "perMonth": "/mois",
     "billedYearlyTotal": "Facturé {price} par an, vous économisez {saving}",
     "forLife": "/mois à vie",
@@ -19,48 +19,53 @@
     },
     "cta": "Commencer",
     "ctaSubtext": "Essai gratuit de {trialDays} jours · Sans carte bancaire",
+    "compareLink": "Comparer toutes les fonctionnalités",
+    "included": {
+      "title": "Inclus dans chaque plan",
+      "items": [
+        "Clients et scans illimités",
+        "Tampons, points ou niveaux",
+        "Apple Wallet et Google Wallet",
+        "Notifications automatiques",
+        "Liste clients et statistiques",
+        "Appli scanner gratuite"
+      ]
+    },
     "starter": {
       "name": "Starter",
       "tagline": "Pour les indépendants et les commerces mono-établissement",
-      "featuresLabel": "Tout est inclus :",
+      "featuresLabel": "Starter comprend\u00a0:",
       "features": [
-        "Clients et scans illimités",
-        "Tampons, points ou niveaux",
-        "Notifications automatiques",
-        "8 diffusions par mois à tous vos clients",
+        "8\u00a0diffusions par mois",
         "1 style de carte actif",
         "2 membres d'équipe (propriétaire + 1)",
-        "Liste clients, statistiques et recherche",
-        "Graphique des visites et l'essentiel des statistiques (30 jours)",
+        "Graphique des visites, 30\u00a0jours d'historique",
         "Assistance par e-mail"
       ]
     },
     "growth": {
       "name": "Growth",
       "tagline": "Pour les commerces qui veulent faire revenir leurs clients",
-      "featuresLabel": "Tout le plan Starter, plus :",
+      "featuresLabel": "Tout le plan Starter, plus\u00a0:",
       "features": [
-        "Diffusions illimitées à tous vos clients",
-        "Des points en plus sur les paniers au-dessus du montant que vous fixez",
-        "Personnalisez les notifications automatiques",
+        "Diffusions illimitées",
+        "Graphiques et 90\u00a0jours d'historique",
+        "Points en plus sur les gros paniers",
+        "Notifications automatiques personnalisées",
         "Styles de carte enregistrés illimités",
-        "Graphiques des statistiques, 90 jours d'historique",
-        "Membres d'équipe illimités",
-        "Voir qui a scanné quoi dans votre équipe",
-        "Offrez un cadeau et fixez sa date d'expiration"
+        "Membres d'équipe illimités"
       ]
     },
     "pro": {
       "name": "Pro",
       "tagline": "Pour les commerces multi-établissements qui planifient à l'avance",
-      "featuresLabel": "Tout le plan Growth, plus :",
+      "featuresLabel": "Tout le plan Growth, plus\u00a0:",
       "features": [
-        "Plusieurs établissements, avec les statistiques de chacun",
-        "Segmentation clients avancée (tampons ou points, dernière visite, récompenses, établissement)",
-        "Plusieurs paliers de panier, chacun avec son bonus",
-        "Programmez vos diffusions à l'avance (styles de carte bientôt)",
-        "Notifications quand vos clients sont à proximité (Apple Wallet, bientôt)",
-        "1 an d'historique, cohortes mensuelles, statistiques par établissement",
+        "Plusieurs établissements et leurs statistiques",
+        "Segmentation clients avancée",
+        "Programmez vos diffusions à l'avance",
+        "Notifications de proximité (Apple\u00a0Wallet, bientôt)",
+        "1\u00a0an d'historique, cohortes mensuelles",
         "Assistance prioritaire"
       ]
     },
@@ -93,7 +98,7 @@
       "subtitle": "Pas de frais cachés. Pas de facturation par client. Clients illimités sur chaque plan."
     },
     "foundingReassurance": "Votre tarif fondateur est garanti à vie. Même si nos prix augmentent, ou si vous résiliez puis revenez plus tard, vous gardez ce tarif.",
-    "popular": "Le plus populaire",
+    "bestValue": "Meilleur rapport qualité-prix",
     "perMonth": "/mois",
     "billedYearlyTotal": "Facturé {price} par an, vous économisez {saving}",
     "intervalMonthly": "Mensuel",
@@ -104,50 +109,55 @@
     "forLife": "/mois à vie",
     "cta": "Commencer",
     "ctaSubtext": "Essai gratuit de {trialDays} jours · Sans carte bancaire",
+    "compareLink": "Comparer toutes les fonctionnalités",
+    "included": {
+      "title": "Inclus dans chaque plan",
+      "items": [
+        "Clients et scans illimités",
+        "Tampons, points ou niveaux",
+        "Apple Wallet et Google Wallet",
+        "Notifications automatiques",
+        "Liste clients et statistiques",
+        "Appli scanner gratuite"
+      ]
+    },
     "starter": {
       "name": "Starter",
       "tagline": "Pour les indépendants et les commerces mono-établissement",
       "features": [
-        "Clients et scans illimités",
-        "Tampons, points ou niveaux",
-        "Notifications automatiques",
-        "8 diffusions par mois à tous vos clients",
+        "8\u00a0diffusions par mois",
         "1 style de carte actif",
         "2 membres d'équipe (propriétaire + 1)",
-        "Liste clients, statistiques et recherche",
-        "Graphique des visites et l'essentiel des statistiques (30 jours)",
+        "Graphique des visites, 30\u00a0jours d'historique",
         "Assistance par e-mail"
       ],
-      "featuresLabel": "Tout est inclus :"
+      "featuresLabel": "Starter comprend\u00a0:"
     },
     "growth": {
       "name": "Growth",
       "tagline": "Pour les commerces qui veulent faire revenir leurs clients",
       "features": [
-        "Diffusions illimitées à tous vos clients",
-        "Des points en plus sur les paniers au-dessus du montant que vous fixez",
-        "Personnalisez les notifications automatiques",
+        "Diffusions illimitées",
+        "Graphiques et 90\u00a0jours d'historique",
+        "Points en plus sur les gros paniers",
+        "Notifications automatiques personnalisées",
         "Styles de carte enregistrés illimités",
-        "Graphiques des statistiques, 90 jours d'historique",
-        "Membres d'équipe illimités",
-        "Voir qui a scanné quoi dans votre équipe",
-        "Offrez un cadeau et fixez sa date d'expiration"
+        "Membres d'équipe illimités"
       ],
-      "featuresLabel": "Tout le plan Starter, plus :"
+      "featuresLabel": "Tout le plan Starter, plus\u00a0:"
     },
     "pro": {
       "name": "Pro",
       "tagline": "Pour les commerces multi-établissements qui planifient à l'avance",
       "features": [
-        "Plusieurs établissements, avec les statistiques de chacun",
-        "Segmentation clients avancée (tampons ou points, dernière visite, récompenses, établissement)",
-        "Plusieurs paliers de panier, chacun avec son bonus",
-        "Programmez vos diffusions à l'avance (styles de carte bientôt)",
-        "Notifications quand vos clients sont à proximité (Apple Wallet, bientôt)",
-        "1 an d'historique, cohortes mensuelles, statistiques par établissement",
+        "Plusieurs établissements et leurs statistiques",
+        "Segmentation clients avancée",
+        "Programmez vos diffusions à l'avance",
+        "Notifications de proximité (Apple\u00a0Wallet, bientôt)",
+        "1\u00a0an d'historique, cohortes mensuelles",
         "Assistance prioritaire"
       ],
-      "featuresLabel": "Tout le plan Growth, plus :"
+      "featuresLabel": "Tout le plan Growth, plus\u00a0:"
     },
     "comparison": {
       "title": "Comparer toutes les fonctionnalités",
