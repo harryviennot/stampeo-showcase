@@ -190,6 +190,7 @@ describe("pricing page feature lists", () => {
       broadcast: RegExp;
       unlimited: RegExp;
       segmentation: RegExp;
+      stamps: RegExp;
       points: RegExp;
       nearby: RegExp;
       cardStyle: RegExp;
@@ -200,6 +201,7 @@ describe("pricing page feature lists", () => {
       broadcast: /broadcast/i,
       unlimited: /unlimited/i,
       segmentation: /segmentation|\btarget/i,
+      stamps: /stamps/i,
       points: /points/i,
       nearby: /nearby/i,
       cardStyle: /card styles?/i,
@@ -209,6 +211,7 @@ describe("pricing page feature lists", () => {
       broadcast: /diffusion/i,
       unlimited: /illimit/i,
       segmentation: /segmentation|\bcibl/i,
+      stamps: /tampons/i,
       points: /points/i,
       nearby: /proximité/i,
       cardStyle: /modèles? de carte|styles? de carte/i,
@@ -218,6 +221,7 @@ describe("pricing page feature lists", () => {
       broadcast: /difusi/i,
       unlimited: /ilimitad/i,
       segmentation: /segmentaci|\bsolo a\b/i,
+      stamps: /sellos/i,
       points: /puntos/i,
       nearby: /cerca/i,
       cardStyle: /estilos? de tarjeta/i,
@@ -227,6 +231,7 @@ describe("pricing page feature lists", () => {
       broadcast: /rozsył/i,
       unlimited: /bez limitu/i,
       segmentation: /segmentacj|\btylko do\b/i,
+      stamps: /pieczątk/i,
       points: /punkt/i,
       nearby: /pobliżu/i,
       cardStyle: /wz[oó]r\w* karty/i,
@@ -244,10 +249,11 @@ describe("pricing page feature lists", () => {
     for (const section of ["pricingPage", "pricing"] as const) {
       const features = (tier: string) => messages[section][tier].features as string[];
 
-      // Points are stated once, in the strip of what every plan includes above the cards.
-      it(`${locale} ${section}: Starter offers points as well as stamps`, () => {
-        const everyPlan = messages[section].included.items as string[];
-        expect(everyPlan.some((item) => vocab.points.test(item))).toBe(true);
+      it(`${locale} ${section}: a card that names stamps offers points with them`, () => {
+        for (const tier of TIERS) {
+          const stampsOnly = features(tier).filter((item) => vocab.stamps.test(item) && !vocab.points.test(item));
+          expect({ tier, stampsOnly }).toEqual({ tier, stampsOnly: [] });
+        }
       });
 
       // The bullets that quote a plan's broadcast allowance (the scheduling bullet is about timing, not volume).
@@ -273,10 +279,12 @@ describe("pricing page feature lists", () => {
         }
       });
 
-      it(`${locale} ${section}: geofencing reads as coming soon on Pro`, () => {
-        const nearby = features("pro").filter((item) => vocab.nearby.test(item));
-        expect(nearby).toHaveLength(1);
-        expect(nearby[0]).toMatch(new RegExp(page.comparison.soon, "i"));
+      it(`${locale} ${section}: a card that names geofencing sells it as coming soon, and only on Pro`, () => {
+        const nearby = (tier: string) => features(tier).filter((item) => vocab.nearby.test(item));
+        expect([...nearby("starter"), ...nearby("growth")]).toEqual([]);
+        for (const item of nearby("pro")) {
+          expect(item).toMatch(new RegExp(page.comparison.soon, "i"));
+        }
       });
 
       it(`${locale} ${section}: scheduling card styles reads as coming soon on Pro`, () => {
@@ -289,10 +297,11 @@ describe("pricing page feature lists", () => {
       });
     }
 
-    it(`${locale}: the comparison table agrees on loyalty types`, () => {
+    it(`${locale}: the comparison table agrees on loyalty types, points included`, () => {
       // Same loyalty types on every plan, so the row cannot differ between plans.
       const row = page.comparison.rows.loyaltyType;
       expect(new Set(TIERS.map((tier) => row[tier])).size).toBe(1);
+      expect(row.starter).toMatch(vocab.points);
     });
 
     it(`${locale}: the comparison table gives Starter its monthly broadcasts, Growth and Pro unlimited ones`, () => {
@@ -316,6 +325,12 @@ describe("pricing page feature lists", () => {
       (r) => r.key === "scheduledChanges"
     );
     expect(row).toEqual({ key: "scheduledChanges", starter: "cross", growth: "cross", pro: "soon" });
+  });
+
+  it("the comparison table marks geofencing as coming soon on Pro, as the plan facts do", () => {
+    const row = FEATURE_CATEGORIES.flatMap((category) => category.rows).find((r) => r.key === "geofencing");
+    expect(PLAN_FACTS.pro.geofencing).toBe("coming_soon");
+    expect(row?.pro).toBe("soon");
   });
 
   describe("the notifications rows of the comparison table", () => {
@@ -355,6 +370,13 @@ const VISITS_CHART: Record<string, RegExp> = {
   fr: /graphique des visites|visites en graphique/i,
   es: /gráfico de visitas|visitas en un gráfico/i,
   pl: /wykres wizyt|wizyty na wykresie/i,
+};
+// Any mention of a chart, to check that a Starter card only ever promises the visits chart.
+const CHART_WORD: Record<string, RegExp> = {
+  en: /\bcharts?\b/i,
+  fr: /graphiques?/i,
+  es: /gráficos?/i,
+  pl: /wykres/i,
 };
 // The phone list's value cell does not shrink, so the cell text stays short.
 const CELL_MAX_CHARS = 18;
@@ -425,20 +447,23 @@ describe("pricing page analytics rows", () => {
       expect(rows.monthlyCohorts.label).toBeTruthy();
     });
 
-    // The plan cards quote the history in a bullet; it must be the table's figure.
+    // The history and the charts live in the table; a card that mentions them must agree with it.
     for (const section of ["pricingPage", "pricing"] as const) {
-      it(`${locale} ${section}: Starter's bullet names the visits chart`, () => {
+      it(`${locale} ${section}: a Starter line about charts names the visits chart, the one Starter has`, () => {
         const messages = loadCatalog(locale, "pricing.json");
-        expect(messages[section].starter.features.filter((item: string) => VISITS_CHART[locale].test(item))).toHaveLength(1);
+        const charts = (messages[section].starter.features as string[]).filter((item) => CHART_WORD[locale].test(item));
+        for (const item of charts) {
+          expect(item).toMatch(VISITS_CHART[locale]);
+        }
       });
 
-      it(`${locale} ${section}: the cards quote each plan's history as the table does`, () => {
+      it(`${locale} ${section}: a card that quotes a history length quotes its plan's`, () => {
         const messages = loadCatalog(locale, "pricing.json");
         for (const tier of TIERS) {
           const quoted = (messages[section][tier].features as string[])
             .map((item) => daysIn(item, locale))
             .filter((days) => !Number.isNaN(days));
-          expect({ tier, quoted }).toEqual({ tier, quoted: [PLAN_FACTS[tier].analyticsHistoryDays] });
+          expect({ tier, quoted }).toEqual({ tier, quoted: quoted.map(() => PLAN_FACTS[tier].analyticsHistoryDays) });
         }
       });
     }
