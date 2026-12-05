@@ -23,50 +23,50 @@
     "included": {
       "title": "Included in every plan",
       "items": [
-        "Unlimited customers and scans",
+        "Unlimited customers, no per-customer fees",
         "Stamps, points or levels",
-        "Apple Wallet and Google Wallet",
-        "Automatic notifications",
-        "Customer list and stats",
-        "Free Scanner app"
+        "Apple Wallet and Google Wallet, no app needed",
+        "Customers notified on every visit",
+        "Your colors and logo on the card",
+        "Scan cards with just a phone"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "For solo operators and single-location businesses",
+      "tagline": "For launching your loyalty card without paper",
       "featuresLabel": "Starter includes:",
       "features": [
-        "8 broadcasts a month",
-        "1 active card style",
-        "2 team members (owner + 1)",
-        "Visits chart, 30 days of history",
-        "Email support"
+        "8 broadcasts a month for your offers",
+        "A visits chart going back 30 days",
+        "1 card style",
+        "2 people: you and one team member",
+        "We answer by email"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "For businesses that want customers coming back",
+      "tagline": "For turning first-time customers into regulars",
       "featuresLabel": "Everything in Starter, plus:",
       "features": [
-        "Unlimited broadcasts",
-        "Analytics charts, 90 days of history",
-        "Extra points on bigger baskets",
-        "Custom automatic notifications",
-        "Unlimited saved card styles",
-        "Unlimited team members"
+        "Unlimited broadcasts for your offers",
+        "A reminder when a reward is close",
+        "Write your own notifications",
+        "Bigger baskets earn more points",
+        "Your stats as charts, over 90 days",
+        "Unlimited card styles and team members"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "For multi-location businesses that plan ahead",
+      "tagline": "For running several locations and planning ahead",
       "featuresLabel": "Everything in Growth, plus:",
       "features": [
         "Multiple locations, with stats for each",
-        "Advanced customer segmentation",
+        "Target customers who stopped coming",
         "Schedule broadcasts in advance",
-        "Notifications when customers are nearby (Apple\u00a0Wallet, soon)",
-        "1 year of history, monthly cohorts",
-        "Priority support"
+        "1 year of history, loyalty month by month",
+        "Nearby reminders (Apple\u00a0Wallet, soon)",
+        "We answer you first"
       ]
     },
     "roi": {
@@ -113,49 +113,49 @@
     "included": {
       "title": "Included in every plan",
       "items": [
-        "Unlimited customers and scans",
+        "Unlimited customers, no per-customer fees",
         "Stamps, points or levels",
-        "Apple Wallet and Google Wallet",
-        "Automatic notifications",
-        "Customer list and stats",
-        "Free Scanner app"
+        "Apple Wallet and Google Wallet, no app needed",
+        "Customers notified on every visit",
+        "Your colors and logo on the card",
+        "Scan cards with just a phone"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "For solo operators and single-location businesses",
+      "tagline": "For launching your loyalty card without paper",
       "features": [
-        "8 broadcasts a month",
-        "1 active card style",
-        "2 team members (owner + 1)",
-        "Visits chart, 30 days of history",
-        "Email support"
+        "8 broadcasts a month for your offers",
+        "A visits chart going back 30 days",
+        "1 card style",
+        "2 people: you and one team member",
+        "We answer by email"
       ],
       "featuresLabel": "Starter includes:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "For businesses that want customers coming back",
+      "tagline": "For turning first-time customers into regulars",
       "features": [
-        "Unlimited broadcasts",
-        "Analytics charts, 90 days of history",
-        "Extra points on bigger baskets",
-        "Custom automatic notifications",
-        "Unlimited saved card styles",
-        "Unlimited team members"
+        "Unlimited broadcasts for your offers",
+        "A reminder when a reward is close",
+        "Write your own notifications",
+        "Bigger baskets earn more points",
+        "Your stats as charts, over 90 days",
+        "Unlimited card styles and team members"
       ],
       "featuresLabel": "Everything in Starter, plus:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "For multi-location businesses that plan ahead",
+      "tagline": "For running several locations and planning ahead",
       "features": [
         "Multiple locations, with stats for each",
-        "Advanced customer segmentation",
+        "Target customers who stopped coming",
         "Schedule broadcasts in advance",
-        "Notifications when customers are nearby (Apple\u00a0Wallet, soon)",
-        "1 year of history, monthly cohorts",
-        "Priority support"
+        "1 year of history, loyalty month by month",
+        "Nearby reminders (Apple\u00a0Wallet, soon)",
+        "We answer you first"
       ],
       "featuresLabel": "Everything in Growth, plus:"
     },

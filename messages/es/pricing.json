@@ -23,50 +23,50 @@
     "included": {
       "title": "Incluido en todos los planes",
       "items": [
-        "Clientes y escaneos ilimitados",
+        "Clientes ilimitados, sin coste por cliente",
         "Sellos, puntos o niveles",
-        "Apple Wallet y Google Wallet",
-        "Notificaciones automáticas",
-        "Estadísticas de clientes",
-        "App de escaneo gratuita"
+        "Apple Wallet y Google Wallet, sin app",
+        "Un aviso a tus clientes en cada visita",
+        "Tu tarjeta con tus colores y tu logo",
+        "Basta un teléfono para escanear"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "Para autónomos y comercios de un solo local",
+      "tagline": "Para lanzar tu tarjeta de fidelidad sin papel",
       "featuresLabel": "Starter incluye:",
       "features": [
-        "8\u00a0difusiones al mes",
-        "1 estilo de tarjeta activo",
-        "2 miembros del equipo (propietario + 1)",
-        "Gráfico de visitas, 30\u00a0días de historial",
-        "Asistencia por correo"
+        "8\u00a0difusiones al mes para tus ofertas",
+        "Tus visitas en un gráfico de 30\u00a0días",
+        "1 estilo de tarjeta",
+        "2\u00a0personas: tú y alguien de tu equipo",
+        "Te respondemos por correo"
       ]
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Para comercios que quieren que sus clientes vuelvan",
+      "tagline": "Para convertir a tus clientes en habituales",
       "featuresLabel": "Todo el plan Starter, y además:",
       "features": [
-        "Difusiones ilimitadas",
-        "Gráficos y 90\u00a0días de historial",
-        "Puntos extra en las compras grandes",
-        "Notificaciones automáticas personalizadas",
-        "Estilos de tarjeta guardados ilimitados",
-        "Miembros del equipo ilimitados"
+        "Difusiones ilimitadas para tus ofertas",
+        "Un aviso cuando la recompensa se acerca",
+        "Escribe tus propias notificaciones",
+        "Las compras grandes suman más puntos",
+        "Tus cifras en gráficos de 90\u00a0días",
+        "Estilos de tarjeta y equipo sin límite"
       ]
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Para comercios con varios locales que planifican con antelación",
+      "tagline": "Para gestionar varios locales y anticiparte",
       "featuresLabel": "Todo el plan Growth, y además:",
       "features": [
-        "Varios locales, con estadísticas de cada uno",
-        "Segmentación de clientes avanzada",
+        "Varios locales, cada uno con sus cifras",
+        "Escribe solo a quienes ya no vienen",
         "Programa tus difusiones con antelación",
-        "Notificaciones por cercanía (Apple\u00a0Wallet, pronto)",
-        "1\u00a0año de historial, cohortes mensuales",
-        "Asistencia prioritaria"
+        "1\u00a0año de historial, fidelidad mes a mes",
+        "Aviso a clientes cercanos (Apple\u00a0Wallet, pronto)",
+        "Te respondemos con prioridad"
       ]
     },
     "roi": {
@@ -113,49 +113,49 @@
     "included": {
       "title": "Incluido en todos los planes",
       "items": [
-        "Clientes y escaneos ilimitados",
+        "Clientes ilimitados, sin coste por cliente",
         "Sellos, puntos o niveles",
-        "Apple Wallet y Google Wallet",
-        "Notificaciones automáticas",
-        "Estadísticas de clientes",
-        "App de escaneo gratuita"
+        "Apple Wallet y Google Wallet, sin app",
+        "Un aviso a tus clientes en cada visita",
+        "Tu tarjeta con tus colores y tu logo",
+        "Basta un teléfono para escanear"
       ]
     },
     "starter": {
       "name": "Starter",
-      "tagline": "Para autónomos y comercios de un solo local",
+      "tagline": "Para lanzar tu tarjeta de fidelidad sin papel",
       "features": [
-        "8\u00a0difusiones al mes",
-        "1 estilo de tarjeta activo",
-        "2 miembros del equipo (propietario + 1)",
-        "Gráfico de visitas, 30\u00a0días de historial",
-        "Asistencia por correo"
+        "8\u00a0difusiones al mes para tus ofertas",
+        "Tus visitas en un gráfico de 30\u00a0días",
+        "1 estilo de tarjeta",
+        "2\u00a0personas: tú y alguien de tu equipo",
+        "Te respondemos por correo"
       ],
       "featuresLabel": "Starter incluye:"
     },
     "growth": {
       "name": "Growth",
-      "tagline": "Para comercios que quieren que sus clientes vuelvan",
+      "tagline": "Para convertir a tus clientes en habituales",
       "features": [
-        "Difusiones ilimitadas",
-        "Gráficos y 90\u00a0días de historial",
-        "Puntos extra en las compras grandes",
-        "Notificaciones automáticas personalizadas",
-        "Estilos de tarjeta guardados ilimitados",
-        "Miembros del equipo ilimitados"
+        "Difusiones ilimitadas para tus ofertas",
+        "Un aviso cuando la recompensa se acerca",
+        "Escribe tus propias notificaciones",
+        "Las compras grandes suman más puntos",
+        "Tus cifras en gráficos de 90\u00a0días",
+        "Estilos de tarjeta y equipo sin límite"
       ],
       "featuresLabel": "Todo el plan Starter, y además:"
     },
     "pro": {
       "name": "Pro",
-      "tagline": "Para comercios con varios locales que planifican con antelación",
+      "tagline": "Para gestionar varios locales y anticiparte",
       "features": [
-        "Varios locales, con estadísticas de cada uno",
-        "Segmentación de clientes avanzada",
+        "Varios locales, cada uno con sus cifras",
+        "Escribe solo a quienes ya no vienen",
         "Programa tus difusiones con antelación",
-        "Notificaciones por cercanía (Apple\u00a0Wallet, pronto)",
-        "1\u00a0año de historial, cohortes mensuales",
-        "Asistencia prioritaria"
+        "1\u00a0año de historial, fidelidad mes a mes",
+        "Aviso a clientes cercanos (Apple\u00a0Wallet, pronto)",
+        "Te respondemos con prioridad"
       ],
       "featuresLabel": "Todo el plan Growth, y además:"
     },
