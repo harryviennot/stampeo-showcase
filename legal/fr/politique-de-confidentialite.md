@@ -2,8 +2,6 @@
 
 **Dernière mise à jour : 5 décembre 2026**
 
-{/* COUNSEL: set the date at sign-off */}
-
 ## 1. Introduction
 
 La présente politique de confidentialité décrit comment Stampeo (ci-après « nous », « notre » ou « la Plateforme »), opéré par Harry Viennot, auto-entrepreneur immatriculé en France sous le numéro SIRET **10477625700016**, collecte, utilise, stocke et protège les données personnelles dans le cadre de son service de cartes de fidélité numériques.
@@ -81,7 +79,7 @@ Stampeo utilise aussi les données d'activité de l'équipe pour deux finalités
 
 Stampeo n'utilise pas les données d'activité de l'équipe pour évaluer les membres d'une équipe, et ne les communique à aucune autre entreprise.
 
-La mesure de l'utilisation du tableau de bord décrite au §3.4 est enregistrée pour l'entreprise, jamais pour un membre de l'équipe. {/* COUNSEL: STA-597, confirm that this sentence is enough next to the controller roles in 2.1: the visits hold no user, role, name or email address, only the business */}
+La mesure de l'utilisation du tableau de bord décrite au §3.4 est enregistrée pour l'entreprise, jamais pour un membre de l'équipe.
 
 ### 3.3 Clients finaux
 
@@ -118,7 +116,7 @@ Pour tous les utilisateurs, nous pouvons collecter :
 - Données d'utilisation envoyées à PostHog pour nos statistiques internes : nom de l'événement, horodatage, page consultée, adresse IP du visiteur et, une fois le compte Business créé, l'identifiant de l'entreprise concernée. Aucun cookie n'est déposé et aucun identifiant n'est conservé dans le stockage du navigateur (voir §5)
 - Contexte de supervision des erreurs envoyé à Sentry en cas d'exception : identifiant utilisateur, identifiant d'entreprise, chemin de la requête et pile d'exécution (pas d'adresse email, pas de mot de passe, pas de données de paiement)
 - Pour les emails que nous adressons aux utilisateurs Business, les événements d'engagement enregistrés par notre prestataire d'envoi (Resend) : remise, ouverture, clic (y compris le lien cliqué), rejet (bounce) et signalement comme spam, rattachés à l'identifiant de l'entreprise et de l'utilisateur destinataire. Ils servent uniquement à mesurer et améliorer nos propres communications et à maintenir la qualité de nos listes, jamais à des fins publicitaires
-- Mesure de l'utilisation du tableau de bord, enregistrée pour l'entreprise et jamais pour une personne, tant que le tableau de bord ou l'assistant de configuration est ouvert : le type d'appareil (téléphone, tablette ou ordinateur), la famille de système d'exploitation et celle de navigateur, une plage de largeur de fenêtre, les rubriques du tableau de bord ouvertes et si c'était pendant la configuration, le temps d'activité, ainsi que l'heure de début et de fin de la visite. Pour déterminer le type d'appareil et la plage de largeur, votre navigateur envoie la taille de sa fenêtre, celle de votre écran et son type de pointeur : nos serveurs s'en servent à cette seule fin et ne les conservent pas. Rien n'est stocké sur votre appareil, et rien n'est enregistré si vous avez refusé la mesure d'audience (voir 5.1). Nous nous servons de ces données pour comprendre sur quels appareils le tableau de bord et la configuration sont utilisés, et si l'appareil de configuration influe sur la façon dont les entreprises démarrent, afin de prioriser les améliorations de la Plateforme. Le personnel autorisé de Stampeo les consulte sous forme de totaux et, pour chaque entreprise, sous forme de jours et de durées de visite (jamais l'heure de la journée, jamais le nom ni l'adresse email d'une personne), et les rapproche du fait que l'entreprise ait ou non souscrit un abonnement payant. Elles ne servent jamais à évaluer les membres d'une équipe, ne sont jamais communiquées à des tiers et ne sont jamais utilisées à des fins publicitaires. Base légale : notre intérêt légitime à améliorer la Plateforme (article 6.1.f du RGPD). Elles sont conservées 13 mois (voir §8) {/* COUNSEL: STA-597, new bullet for the dashboard usage measurement. (1) Legal basis: legitimate interest (Art. 6(1)(f)). Please confirm it, and the balance against the people who use the dashboard: the visits hold no user, role, name or email address, but a business with a single owner still describes one person. (2) The browser sends its window size, screen size and pointer type, and our servers read them without storing them: please confirm whether reading them from the device needs consent (ePrivacy Art. 5(3), LCEN Art. 82). (3) The 5.4 consent exemption is deliberately not claimed: this measurement is compared with whether the business became a paying customer, so it does not qualify as strictly necessary audience measurement. */}
+- Mesure de l'utilisation du tableau de bord, enregistrée pour l'entreprise et jamais pour une personne, tant que le tableau de bord ou l'assistant de configuration est ouvert : le type d'appareil (téléphone, tablette ou ordinateur), la famille de système d'exploitation et celle de navigateur, une plage de largeur de fenêtre, les rubriques du tableau de bord ouvertes et si c'était pendant la configuration, le temps d'activité, ainsi que l'heure de début et de fin de la visite. Pour déterminer le type d'appareil et la plage de largeur, votre navigateur envoie la taille de sa fenêtre, celle de votre écran et son type de pointeur : nos serveurs s'en servent à cette seule fin et ne les conservent pas. Rien n'est stocké sur votre appareil, et rien n'est enregistré si vous avez refusé la mesure d'audience (voir 5.1). Nous nous servons de ces données pour comprendre sur quels appareils le tableau de bord et la configuration sont utilisés, et si l'appareil de configuration influe sur la façon dont les entreprises démarrent, afin de prioriser les améliorations de la Plateforme. Le personnel autorisé de Stampeo les consulte sous forme de totaux et, pour chaque entreprise, sous forme de jours et de durées de visite (jamais l'heure de la journée, jamais le nom ni l'adresse email d'une personne), et les rapproche du fait que l'entreprise ait ou non souscrit un abonnement payant. Elles ne servent jamais à évaluer les membres d'une équipe, ne sont jamais communiquées à des tiers et ne sont jamais utilisées à des fins publicitaires. Base légale : notre intérêt légitime à améliorer la Plateforme (article 6.1.f du RGPD). Elles sont conservées 13 mois (voir §8)
 
 ## 4. Services tiers
 
@@ -164,7 +162,7 @@ Les visiteurs situés aux États-Unis sont traités différemment, les lois des 
 
 Les règles qui s'appliquent à vous sont déterminées d'après le fuseau horaire de votre appareil. Lorsque les signaux divergent, les règles les plus strictes s'appliquent, et lorsque nous ne pouvons pas vous situer, ce sont les règles strictes (opt-in) qui s'appliquent. Nous n'utilisons pas votre adresse IP pour cela.
 
-La mesure de l'utilisation du tableau de bord (§3.4) ne fonctionne pas si vous avez refusé la mesure d'audience : rien n'est enregistré pour votre visite. {/* COUNSEL: STA-597, the refusal is honored, but the 5.4 consent exemption is not claimed for this measurement (it is combined with billing data, so it does not qualify). Only a recorded refusal stops it: a visitor who has not chosen yet (opt-in regions) is not counted as refusing, and is recorded. Confirm the wording and that outcome */}
+La mesure de l'utilisation du tableau de bord (§3.4) ne fonctionne pas si vous avez refusé la mesure d'audience : rien n'est enregistré pour votre visite.
 
 ### 5.2 Cookies présents quel que soit votre choix
 
@@ -337,8 +335,6 @@ Les entreprises utilisant les broadcasts doivent publier leur propre politique d
 | Messages de réponse des plateformes aux étapes signalées au titre du §5.5 | 90 jours |
 | Mesure de l'utilisation du tableau de bord (§3.4) | 13 mois, puis suppression |
 | Enregistrements de consentement — preuve de vos choix en matière de cookies (§5.6) | 3 ans à compter de la fin du consentement (remplacement ou retrait). **Non** supprimés avec le compte Business : le lien vers le compte est retiré et l'enregistrement est conservé, au titre de l'article 17.3 b) et e) du RGPD |
-
-{/* COUNSEL: STA-597, dashboard usage measurement is kept 13 months (395 days) and deleted with the business account it belongs to. Confirm the period is proportionate to the purpose */}
 
 La durée de conservation de 24 mois pour les journaux d'accès support est définie pour permettre l'instruction d'un éventuel incident de sécurité tout en restant proportionnée à sa finalité, conformément aux recommandations de la CNIL en matière de journalisation des accès.
 

@@ -2,8 +2,6 @@
 
 **Última actualización: 5 de diciembre de 2026**
 
-{/* COUNSEL: set the date at sign-off */}
-
 ## 1. Introducción
 
 Esta política de privacidad describe cómo Stampeo (en adelante «nosotros», «nuestro» o «la Plataforma»), gestionado por Harry Viennot, autónomo registrado en Francia con el número SIRET **10477625700016**, recoge, utiliza, almacena y protege los datos personales en el marco de su servicio de tarjetas de fidelidad digitales.
@@ -81,7 +79,7 @@ Stampeo también utiliza los datos de actividad del equipo para dos finalidades 
 
 Stampeo no utiliza los datos de actividad del equipo para evaluar a los miembros de un equipo, y no los comunica a ningún otro comercio.
 
-La medición del uso del panel descrita en el §3.4 se registra para el comercio, nunca para un miembro del equipo. {/* COUNSEL: STA-597, confirm that this sentence is enough next to the controller roles in 2.1: the visits hold no user, role, name or email address, only the business */}
+La medición del uso del panel descrita en el §3.4 se registra para el comercio, nunca para un miembro del equipo.
 
 ### 3.3 Clientes finales
 
@@ -118,7 +116,7 @@ Para todos los usuarios, podemos recoger:
 - Datos de uso enviados a PostHog para nuestras estadísticas internas: nombre del evento, marca de tiempo, página consultada, dirección IP del visitante y, una vez creada la cuenta Business, el identificador del comercio correspondiente. No se deposita ninguna cookie ni se conserva ningún identificador en el almacenamiento del navegador (véase el §5)
 - Contexto de supervisión de errores enviado a Sentry en caso de excepción: identificador de usuario, identificador de comercio, ruta de la solicitud y traza de ejecución (sin dirección de correo electrónico, sin contraseña, sin datos de pago)
 - Para los correos que enviamos a los usuarios Business, los eventos de interacción registrados por nuestro proveedor de envío (Resend): entrega, apertura, clic (incluido el enlace en el que se hace clic), rebote (bounce) y marca como spam, vinculados al identificador del comercio y del usuario destinatario. Se utilizan únicamente para medir y mejorar nuestras propias comunicaciones y mantener la calidad de nuestras listas, nunca con fines publicitarios
-- Medición del uso del panel, registrada para el comercio y nunca para una persona, mientras el panel o el asistente de configuración está abierto: el tipo de dispositivo (teléfono, tableta u ordenador), las familias de sistema operativo y de navegador, un intervalo para el ancho de la ventana, las secciones del panel que se abren y si fue durante la configuración, el tiempo de actividad y el momento en que empezó y terminó la visita. Para determinar el tipo de dispositivo y el intervalo de ancho, tu navegador envía el tamaño de su ventana, el de tu pantalla y su tipo de puntero: nuestros servidores los usan para eso y no los almacenan. No se guarda nada en tu dispositivo, y no se registra nada si has rechazado la medición de audiencia (véase el 5.1). Usamos estos datos para entender en qué dispositivos se utilizan el panel y la configuración, y si el dispositivo con el que se configura influye en cómo empiezan los comercios, para priorizar mejoras de la Plataforma. El personal autorizado de Stampeo los consulta en forma de totales y, para cada comercio, como los días y las duraciones de sus visitas (nunca la hora del día, nunca el nombre ni el correo electrónico de una persona), y los compara con si el comercio ha contratado o no una suscripción de pago. Nunca se utilizan para evaluar a los miembros de un equipo, nunca se comparten con terceros y nunca se usan con fines publicitarios. Base jurídica: nuestro interés legítimo en mejorar la Plataforma (artículo 6.1.f del RGPD). Se conservan 13 meses (véase el §8) {/* COUNSEL: STA-597, new bullet for the dashboard usage measurement. (1) Legal basis: legitimate interest (Art. 6(1)(f)). Please confirm it, and the balance against the people who use the dashboard: the visits hold no user, role, name or email address, but a business with a single owner still describes one person. (2) The browser sends its window size, screen size and pointer type, and our servers read them without storing them: please confirm whether reading them from the device needs consent (ePrivacy Art. 5(3), LCEN Art. 82). (3) The 5.4 consent exemption is deliberately not claimed: this measurement is compared with whether the business became a paying customer, so it does not qualify as strictly necessary audience measurement. */}
+- Medición del uso del panel, registrada para el comercio y nunca para una persona, mientras el panel o el asistente de configuración está abierto: el tipo de dispositivo (teléfono, tableta u ordenador), las familias de sistema operativo y de navegador, un intervalo para el ancho de la ventana, las secciones del panel que se abren y si fue durante la configuración, el tiempo de actividad y el momento en que empezó y terminó la visita. Para determinar el tipo de dispositivo y el intervalo de ancho, tu navegador envía el tamaño de su ventana, el de tu pantalla y su tipo de puntero: nuestros servidores los usan para eso y no los almacenan. No se guarda nada en tu dispositivo, y no se registra nada si has rechazado la medición de audiencia (véase el 5.1). Usamos estos datos para entender en qué dispositivos se utilizan el panel y la configuración, y si el dispositivo con el que se configura influye en cómo empiezan los comercios, para priorizar mejoras de la Plataforma. El personal autorizado de Stampeo los consulta en forma de totales y, para cada comercio, como los días y las duraciones de sus visitas (nunca la hora del día, nunca el nombre ni el correo electrónico de una persona), y los compara con si el comercio ha contratado o no una suscripción de pago. Nunca se utilizan para evaluar a los miembros de un equipo, nunca se comparten con terceros y nunca se usan con fines publicitarios. Base jurídica: nuestro interés legítimo en mejorar la Plataforma (artículo 6.1.f del RGPD). Se conservan 13 meses (véase el §8)
 
 ## 4. Servicios de terceros
 
@@ -164,7 +162,7 @@ Los visitantes situados en Estados Unidos reciben un trato distinto, porque las 
 
 Las reglas que se te aplican se determinan a partir de la zona horaria de tu dispositivo. Cuando las señales no coinciden, se aplican las reglas más estrictas, y cuando no podemos ubicarte, se aplican las reglas estrictas (opt-in). No usamos tu dirección IP para ello.
 
-La medición del uso del panel (§3.4) no se realiza si has rechazado la medición de audiencia: no se registra nada de tu visita. {/* COUNSEL: STA-597, the refusal is honored, but the 5.4 consent exemption is not claimed for this measurement (it is combined with billing data, so it does not qualify). Only a recorded refusal stops it: a visitor who has not chosen yet (opt-in regions) is not counted as refusing, and is recorded. Confirm the wording and that outcome */}
+La medición del uso del panel (§3.4) no se realiza si has rechazado la medición de audiencia: no se registra nada de tu visita.
 
 ### 5.2 Cookies presentes elijas lo que elijas
 
@@ -337,8 +335,6 @@ Los comercios que utilicen las difusiones deben publicar su propia política de 
 | Mensajes de respuesta de las plataformas a los pasos comunicados conforme al §5.5 | 90 días |
 | Medición del uso del panel (§3.4) | 13 meses, después se elimina |
 | Registros de consentimiento — prueba de tus decisiones sobre cookies (§5.6) | 3 años desde que finaliza el consentimiento (sustitución o retirada). **No** se eliminan con la cuenta Business: se retira el vínculo con la cuenta y el registro se conserva, al amparo del art. 17.3 b) y e) del RGPD |
-
-{/* COUNSEL: STA-597, dashboard usage measurement is kept 13 months (395 days) and deleted with the business account it belongs to. Confirm the period is proportionate to the purpose */}
 
 El plazo de conservación de 24 meses para los registros de acceso de soporte se establece para permitir la investigación de un posible incidente de seguridad, manteniéndose a la vez proporcionado a su finalidad, conforme a las recomendaciones de la CNIL en materia de registro de accesos.
 
