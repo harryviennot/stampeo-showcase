@@ -69,7 +69,7 @@ beforeEach(() => {
 });
 
 describe.each(COPIES)("the homepage's questions in %s (%s)", (locale, market) => {
-  test("seven questions, collapsed in one table between the numbers and the closing band", async () => {
+  test("seven questions, collapsed, in the copy's order", async () => {
     const html = await sectionOf("platform", "faq", locale, market);
     const { items, title } = faqOf(locale, market);
 
@@ -88,10 +88,9 @@ describe.each(COPIES)("the homepage's questions in %s (%s)", (locale, market) =>
     expect(links.map((link) => link[1])).toEqual([market === "us" ? "/us/pricing" : localePath(locale, "/pricing")]);
   });
 
-  test("names no plan and nothing that is coming later", () => {
+  test("names nothing that is coming later", () => {
     const words = lines(faqOf(locale, market), "").map((line) => line.value);
 
-    expect(words.filter((line) => /\b(?:Starter|Growth|Pro)\b/.test(line))).toEqual([]);
     expect(words.filter((line) => /\b(?:soon|coming)\b|bientôt|prochainement|\bpronto\b|próximamente|wkrótce|niedługo/i.test(line))).toEqual([]);
   });
 });

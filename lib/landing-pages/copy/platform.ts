@@ -170,9 +170,10 @@ export const PLATFORM = {
       { title: "Google Business Profile", body: "Your link where people find you" },
     ] satisfies Tile[],
   } satisfies EyebrowSection & { channels: Tile[] },
-  /** The last doubts before the closing band. The price answer quotes the yearly entry price per month and links `pricingLink`, words of it, to the pricing page. */
+  /** The last doubts before the closing band. */
   faq: {
     title: "Frequently asked questions",
+    /** The words of the price answer that link to the pricing page. */
     pricingLink: "the pricing page",
     items: [
       {
