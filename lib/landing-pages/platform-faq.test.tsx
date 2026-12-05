@@ -95,6 +95,15 @@ describe.each(COPIES)("the homepage's questions in %s (%s)", (locale, market) =>
   });
 });
 
+test("the US questions say punch card and register, as US shop owners do; the international ones never say punch", () => {
+  const us = lines(faqOf("en", "us"), "").map((line) => line.value).join(" ");
+  const int = lines(faqOf("en", "int"), "").map((line) => line.value).join(" ");
+
+  expect(us).toMatch(/punch card/i);
+  expect(us).toMatch(/\bregister\b/);
+  expect(int).not.toMatch(/punch/i);
+});
+
 describe.each(HOMES)("the FAQPage data of the %s homepage (%s)", (locale, market) => {
   test("states the questions and answers the page shows in that market, with every token filled", async () => {
     const data = await faqPage(locale, market);
