@@ -10,9 +10,8 @@ import {
   type BillingInterval,
   type TierId,
 } from "@/lib/pricing";
-import { CompareLink, type FeatureItem } from "@/components/pricing/PricingTierCard";
-import { PRICING_LAYOUTS, usePricingLayout } from "@/components/pricing/variants";
-import type { PricingCardView } from "@/components/pricing/variants/types";
+import { PricingTierCard, type FeatureItem, type PricingTierCardProps } from "@/components/pricing/PricingTierCard";
+import { CompareLink } from "@/components/pricing/CompareLink";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
 import { MarketSuggestion } from "@/components/market/MarketSuggestion";
 import { usePricingRegion } from "@/hooks/use-pricing-region";
@@ -41,12 +40,10 @@ export function PricingSection({
   // Yearly is the default here too, so the price on the homepage matches the
   // one on /pricing.
   const [interval, setInterval] = useState<BillingInterval>("year");
-  const Layout = PRICING_LAYOUTS[usePricingLayout()];
 
-  const cards: PricingCardView[] = TIERS.map(({ id, trackAs, highlighted }) => {
+  const cards: PricingTierCardProps[] = TIERS.map(({ id, trackAs, highlighted }) => {
     const view = yearlyCardView(pricing, id as TierId, interval, foundingOpen);
     return {
-      id,
       currency: pricing.currency,
       name: t(`${id}.name`),
       tagline: t(`${id}.tagline`),
@@ -97,7 +94,14 @@ export function PricingSection({
           <BillingIntervalToggle value={interval} onChange={setInterval} />
         </ScrollReveal>
 
-        <Layout cards={cards} />
+        <ScrollReveal
+          delay={200}
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-md lg:max-w-none mx-auto"
+        >
+          {cards.map((card) => (
+            <PricingTierCard key={card.trackAs} {...card} />
+          ))}
+        </ScrollReveal>
 
         <div className="mt-8 flex justify-center">
           <CompareLink label={t("compareLink")} href={`${marketPath(market, "/pricing")}#compare`} market={market} />

@@ -420,12 +420,12 @@ describe("components the pages extend: their other callers pass none of the new 
    */
   const ANNOTATED = join(ROOT, "components", "features", "design-de-carte", "AnnotatedWalletCard.tsx");
 
-  /** The homepage's pricing layouts under review: they render inside Platform, so they may use the pages' props. */
-  const HOMEPAGE_PRICING = join(ROOT, "components", "pricing", "variants");
+  /** The pricing card's recommended plan uses the pages' keycap button. */
+  const PRICING_CARD = join(ROOT, "components", "pricing", "PricingTierCard.tsx");
 
   test.each(EXTENDED)("%s", (name, file, props) => {
     const callers = otherCallers(name, file).filter(
-      ({ file: caller }) => !(name === "Segmented" && caller === ANNOTATED) && !caller.startsWith(HOMEPAGE_PRICING),
+      ({ file: caller }) => !(name === "Segmented" && caller === ANNOTATED) && !(name === "CTAButton" && caller === PRICING_CARD),
     );
 
     expect(callers.length).toBeGreaterThan(0);
