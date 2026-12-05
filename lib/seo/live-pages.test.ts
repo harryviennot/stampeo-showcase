@@ -194,11 +194,11 @@ describe("the homepage head", () => {
     for (const slug of Object.values(LOYALTY_SLUGS)) expect(existsSync(join(APP, slug, "opengraph-image.tsx"))).toBe(true);
   });
 
-  test.each(["int", "us", "uk"] as const)("%s: structured data is the organisation, the site and the software, and no FAQ the page does not show", async (market) => {
+  test.each(["int", "us", "uk"] as const)("%s: structured data is the organisation, the site, the software and the questions the page shows", async (market) => {
     current = "en";
     const types = elementsOf(await HomePage({ market }), JsonLd).map((block) => (block.props.data as { "@type": string })["@type"]);
 
-    expect(types.sort()).toEqual(["Organization", "SoftwareApplication", "WebSite"]);
+    expect(types.sort()).toEqual(["FAQPage", "Organization", "SoftwareApplication", "WebSite"]);
   });
 });
 

@@ -166,6 +166,47 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
       { title: "Fiche d'établissement Google", body: "Votre lien là où l'on vous trouve" },
     ],
   },
+  faq: {
+    title: "Questions fréquentes",
+    pricingLink: "la page des tarifs",
+    items: [
+      {
+        question: "Qu'est-ce qu'une carte de fidélité digitale ?",
+        answer:
+          "C'est votre carte de fidélité, rangée dans Apple Wallet ou Google Wallet sur le téléphone de vos clients. Elle compte des tampons, des points ou des niveaux, et se met à jour à chaque passage.",
+      },
+      {
+        question: "Mes clients doivent-ils télécharger une application ?",
+        answer:
+          "Non. Ils scannent votre QR code ou ouvrent votre lien, remplissent un court formulaire (nom et e-mail par défaut, c'est vous qui choisissez), et la carte s'ajoute à leur téléphone. Ni application, ni compte, ni mot de passe.",
+      },
+      {
+        question: "Ça marche sur iPhone et sur Android ?",
+        answer:
+          "Oui. Sur iPhone, la carte va dans Apple Wallet, et sur Android, dans Google Wallet. Vous gérez un seul programme, quel que soit le téléphone de vos clients.",
+      },
+      {
+        question: "Faut-il du matériel ou changer de caisse ?",
+        answer:
+          "Non. Votre équipe scanne les cartes avec l'application scanner gratuite, sur n'importe quel iPhone ou téléphone Android, et la carte se met à jour sur le téléphone du client en quelques secondes. Rien à brancher sur votre caisse.",
+      },
+      {
+        question: "Je peux reprendre mes clients de la carte papier ?",
+        answer:
+          "Oui. Le client ajoute votre carte à son téléphone, puis votre équipe la scanne et y ajoute d'un coup les tampons de sa carte papier. Il ne perd rien de ce qu'il avait gagné.",
+      },
+      {
+        question: "Combien coûte Stampeo ?",
+        answer:
+          "À partir de {starterYearlyMonthly} par mois en payant à l'année, avec des clients illimités et sans frais par client. Tout le détail est sur la page des tarifs.",
+      },
+      {
+        question: "Que se passe-t-il après l'essai gratuit ?",
+        answer:
+          "Vous profitez de {trialDays} jours gratuits, sans carte bancaire et sans engagement. À la fin, choisissez un plan pour continuer ; sinon, votre compte est mis en pause, rien n'est débité et vos données sont conservées.",
+      },
+    ],
+  },
   band: {
     title: "Lancez votre carte dès aujourd'hui.",
     accent: "dès aujourd'hui.",

@@ -162,6 +162,47 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
       { title: "Perfil de Empresa de Google", body: "Tu enlace donde te buscan" },
     ],
   },
+  faq: {
+    title: "Preguntas frecuentes",
+    pricingLink: "la página de precios",
+    items: [
+      {
+        question: "¿Qué es una tarjeta de fidelidad digital?",
+        answer:
+          "Es tu tarjeta de fidelidad, guardada en Apple Wallet o Google Wallet en el teléfono de tus clientes. Cuenta sellos, puntos o niveles, y se actualiza en cada visita.",
+      },
+      {
+        question: "¿Mis clientes tienen que descargar una aplicación?",
+        answer:
+          "No. Escanean tu código QR o abren tu enlace, rellenan un formulario breve (nombre y correo electrónico por defecto, y tú decides qué pedir) y la tarjeta se añade a su teléfono. Sin aplicación, sin cuenta y sin contraseña.",
+      },
+      {
+        question: "¿Funciona en iPhone y en Android?",
+        answer:
+          "Sí. En iPhone, la tarjeta se guarda en Apple Wallet, y en Android, en Google Wallet. Gestionas un solo programa, tengan el teléfono que tengan tus clientes.",
+      },
+      {
+        question: "¿Hace falta algún aparato o cambiar de caja?",
+        answer:
+          "No. Tu equipo escanea las tarjetas con la app de escaneo gratuita, en cualquier iPhone o teléfono Android, y la tarjeta se actualiza en el teléfono del cliente en segundos. No hay nada que conectar a tu caja.",
+      },
+      {
+        question: "¿Puedo pasar a mis clientes de la tarjeta de papel?",
+        answer:
+          "Sí. Tu cliente añade tu tarjeta a su teléfono, y tu equipo la escanea y le suma de una vez los sellos de su tarjeta de papel. No pierde nada de lo que ya había ganado.",
+      },
+      {
+        question: "¿Cuánto cuesta Stampeo?",
+        answer:
+          "Desde {starterYearlyMonthly} al mes pagando al año, con clientes ilimitados y sin coste por cliente. Tienes todos los detalles en la página de precios.",
+      },
+      {
+        question: "¿Qué pasa después de la prueba gratuita?",
+        answer:
+          "Tienes {trialDays} días gratis, sin tarjeta bancaria y sin compromiso. Al terminar, eliges un plan para seguir; si no, tu cuenta queda en pausa, no se cobra nada y tus datos se conservan.",
+      },
+    ],
+  },
   band: {
     title: "Lanza tu tarjeta de fidelidad hoy.",
     accent: "hoy.",

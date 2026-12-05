@@ -36,16 +36,15 @@ describe("the registry", () => {
     for (const slug of ALL_LANDING_SLUGS) expect(LANDING_PAGES[slug].slug).toBe(slug);
   });
 
-  test.each(ALL_LANDING_SLUGS)("%s lists no section twice, and never more than its cap (15 for Platform, 13 for a preview)", (slug) => {
+  test.each(ALL_LANDING_SLUGS)("%s lists no section twice, and never more than its cap (16 for Platform, 13 for a preview)", (slug) => {
     const { sections } = LANDING_PAGES[slug];
 
     expect(new Set(sections).size).toBe(sections.length);
-    expect(sections.length).toBeLessThanOrEqual(slug === "platform" ? 15 : 13);
+    expect(sections.length).toBeLessThanOrEqual(slug === "platform" ? 16 : 13);
   });
 
-  test("Platform closes with pricing, the numbers, the accent band and the blog, and has no FAQ", () => {
-    expect(LANDING_PAGES.platform.sections.slice(-4)).toEqual(["pricing", "numbers", "final_cta", "blog"]);
-    expect(LANDING_PAGES.platform.sections).not.toContain("faq");
+  test("Platform closes with pricing, the numbers, the questions, the accent band and the blog", () => {
+    expect(LANDING_PAGES.platform.sections.slice(-5)).toEqual(["pricing", "numbers", "faq", "final_cta", "blog"]);
   });
 
   test("Platform opens with the hero, the business types, the proof and the problem, then what is delivered; the sectors sit right before the pricing and the numbers right after it", () => {

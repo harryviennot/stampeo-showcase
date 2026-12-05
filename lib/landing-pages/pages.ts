@@ -102,6 +102,7 @@ export const LANDING_PAGES: Record<LandingSlug, LandingPage> = {
       "sectors",
       "pricing",
       "numbers",
+      "faq",
       "final_cta",
       "blog",
     ],

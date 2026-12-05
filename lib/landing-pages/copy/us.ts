@@ -20,6 +20,27 @@ export const US_WORDS = {
         sub: "Digital punch cards in Apple Wallet and Google Wallet, with no app to download.",
       },
       pain: { tiles: [{ title: "Paper punch cards get lost." }], art: { loyaltyCard: { name: "Punch card" } } },
+      faq: {
+        items: [
+          {
+            question: "What is a digital punch card?",
+            answer:
+              "It's your punch card, kept in Apple Wallet or Google Wallet on your customers' phones. It counts stamps, points or levels, and updates on every visit.",
+          },
+          undefined,
+          undefined,
+          {
+            question: "Do I need any equipment or a new POS?",
+            answer:
+              "No. Your team scans cards with the free Scanner app on any iPhone or Android phone, and the card updates on the customer's phone within seconds. Nothing plugs into your register.",
+          },
+          {
+            question: "Can I move my customers over from a paper punch card?",
+            answer:
+              "Yes. A customer adds your card to their phone, then your team scans it and adds the stamps from their paper punch card in one go. They keep everything they've earned.",
+          },
+        ],
+      },
     },
   },
   previews: {
