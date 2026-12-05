@@ -304,8 +304,6 @@ describe("cards from the sector brands", () => {
 
 describe("the Platform page's cards", () => {
   const SEASONS = Object.keys(FAN_CARDS) as FanSeason[];
-  const places = (slots: typeof FAN_SLOTS) => slots.map((s) => ({ ...s, cardId: "" }));
-
   /** A slot's place on a phone and a tablet, where Platform shows the homepage fan's arch unchanged. */
   const belowLg = (slots: typeof FAN_SLOTS) =>
     slots.map(({ x, y, r, width, ...rest }) => ({ ...rest, cardId: "", x: [x.sm, x.md], y: [y.sm, y.md], r: [r.sm, r.md], width: [width.sm, width.md] }));
