@@ -27,7 +27,7 @@ export function getDiscountedPrice(price: number, discount: Discount): number {
   return Math.round(price * (1 - discount.percentage / 100) * 100) / 100;
 }
 
-type PricingTierCardProps = {
+export type PricingTierCardProps = {
   name: string;
   tagline: string;
   features: FeatureItem[];

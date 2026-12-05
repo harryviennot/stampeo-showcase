@@ -10,7 +10,9 @@ import {
   type BillingInterval,
   type TierId,
 } from "@/lib/pricing";
-import { PricingTierCard, type FeatureItem } from "@/components/pricing/PricingTierCard";
+import type { FeatureItem } from "@/components/pricing/PricingTierCard";
+import { PRICING_LAYOUTS, usePricingLayout } from "@/components/pricing/variants";
+import type { PricingCardView } from "@/components/pricing/variants/types";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
 import { PricingIncludedStrip } from "@/components/pricing/PricingIncludedStrip";
 import { MarketSuggestion } from "@/components/market/MarketSuggestion";
@@ -40,6 +42,38 @@ export function PricingSection({
   // Yearly is the default here too, so the price on the homepage matches the
   // one on /pricing.
   const [interval, setInterval] = useState<BillingInterval>("year");
+  const Layout = PRICING_LAYOUTS[usePricingLayout()];
+
+  const cards: PricingCardView[] = TIERS.map(({ id, trackAs, highlighted }) => {
+    const view = yearlyCardView(pricing, id as TierId, interval, foundingOpen);
+    return {
+      id,
+      currency: pricing.currency,
+      name: t(`${id}.name`),
+      tagline: t(`${id}.tagline`),
+      features: t.raw(`${id}.features`) as FeatureItem[],
+      featuresLabel: t(`${id}.featuresLabel`),
+      price: view.price,
+      discount: view.discount,
+      // Both cadences quote a per-month figure so they compare directly; the yearly total sits in the sub-label.
+      perMonthLabel: t("perMonth"),
+      forLifeLabel: view.isYearly ? t("perMonth") : t("forLife"),
+      subLabel: view.isYearly
+        ? t("billedYearlyTotal", {
+            price: formatMoney(view.yearlyTotal, pricing.currency, locale),
+            saving: formatMoney(view.yearlySaving, pricing.currency, locale),
+          })
+        : t("billedMonthly"),
+      cta: t("cta"),
+      ctaHref: "/onboarding",
+      ctaSubtext: t("ctaSubtext", { trialDays }),
+      highlighted,
+      badgeLabel: highlighted ? t("bestValue") : undefined,
+      annotationLabel: highlighted ? t("annotation") : undefined,
+      compare: { label: t("compareLink"), href: `${marketPath(market, "/pricing")}#compare`, market },
+      trackAs,
+    };
+  });
 
   return (
     <section id="pricing" className="relative py-16 lg:py-24">
@@ -72,52 +106,7 @@ export function PricingSection({
           <BillingIntervalToggle value={interval} onChange={setInterval} />
         </ScrollReveal>
 
-        <ScrollReveal
-          delay={200}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-md lg:max-w-none mx-auto"
-        >
-          {TIERS.map(({ id, trackAs, highlighted }) => {
-            const view = yearlyCardView(pricing, id as TierId, interval, foundingOpen);
-            return (
-              <PricingTierCard
-                key={id}
-                // Cheap-to-expensive at every width: the stacked mobile order
-                // matches the desktop one.
-                currency={pricing.currency}
-                name={t(`${id}.name`)}
-                tagline={t(`${id}.tagline`)}
-                features={t.raw(`${id}.features`) as FeatureItem[]}
-                featuresLabel={t(`${id}.featuresLabel`)}
-                price={view.price}
-                discount={view.discount}
-                // Both cadences quote a per-month figure so they compare
-                // directly; the yearly total sits in the sub-label.
-                perMonthLabel={t("perMonth")}
-                forLifeLabel={view.isYearly ? t("perMonth") : t("forLife")}
-                subLabel={
-                  view.isYearly
-                    ? t("billedYearlyTotal", {
-                        price: formatMoney(view.yearlyTotal, pricing.currency, locale),
-                        saving: formatMoney(view.yearlySaving, pricing.currency, locale),
-                      })
-                    : t("billedMonthly")
-                }
-                cta={t("cta")}
-                ctaHref="/onboarding"
-                ctaSubtext={t("ctaSubtext", { trialDays })}
-                highlighted={highlighted}
-                badgeLabel={highlighted ? t("bestValue") : undefined}
-                annotationLabel={highlighted ? t("annotation") : undefined}
-                compare={{
-                  label: t("compareLink"),
-                  href: `${marketPath(market, "/pricing")}#compare`,
-                  market,
-                }}
-                trackAs={trackAs}
-              />
-            );
-          })}
-        </ScrollReveal>
+        <Layout cards={cards} />
 
         {foundingOpen && (
           <ScrollReveal delay={300} className="mt-8 text-center">
