@@ -3,20 +3,12 @@
 import { useSyncExternalStore } from "react";
 import { CurrentLayout } from "./CurrentLayout";
 import { LayoutA } from "./LayoutA";
-import { LayoutB } from "./LayoutB";
-import { LayoutC } from "./LayoutC";
-import { LayoutD } from "./LayoutD";
-import { LayoutE } from "./LayoutE";
 import type { PricingLayout } from "./types";
 
-/** The pricing layouts under review, by the letter `?pricing=` names; no letter shows the current cards. */
+/** The pricing layouts under review: `?pricing=a` shows Growth in ink, no letter shows the current cards. */
 export const PRICING_LAYOUTS = {
   current: CurrentLayout,
   a: LayoutA,
-  b: LayoutB,
-  c: LayoutC,
-  d: LayoutD,
-  e: LayoutE,
 } satisfies Record<string, PricingLayout>;
 
 export type PricingLayoutKey = keyof typeof PRICING_LAYOUTS;

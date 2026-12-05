@@ -10,11 +10,10 @@ import {
   type BillingInterval,
   type TierId,
 } from "@/lib/pricing";
-import type { FeatureItem } from "@/components/pricing/PricingTierCard";
+import { CompareLink, type FeatureItem } from "@/components/pricing/PricingTierCard";
 import { PRICING_LAYOUTS, usePricingLayout } from "@/components/pricing/variants";
 import type { PricingCardView } from "@/components/pricing/variants/types";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
-import { PricingIncludedStrip } from "@/components/pricing/PricingIncludedStrip";
 import { MarketSuggestion } from "@/components/market/MarketSuggestion";
 import { usePricingRegion } from "@/hooks/use-pricing-region";
 import { marketPath, type Market } from "@/lib/markets";
@@ -70,7 +69,6 @@ export function PricingSection({
       highlighted,
       badgeLabel: highlighted ? t("bestValue") : undefined,
       annotationLabel: highlighted ? t("annotation") : undefined,
-      compare: { label: t("compareLink"), href: `${marketPath(market, "/pricing")}#compare`, market },
       trackAs,
     };
   });
@@ -92,13 +90,6 @@ export function PricingSection({
           </p>
         </ScrollReveal>
 
-        <ScrollReveal delay={100} className="mb-8">
-          <PricingIncludedStrip
-            title={t("included.title")}
-            items={t.raw("included.items") as string[]}
-          />
-        </ScrollReveal>
-
         {/* lg:mb-[88px]: the margin note above the recommended card, which
             stands 16px above its neighbours, needs the headroom or it collides
             with this toggle. */}
@@ -107,6 +98,10 @@ export function PricingSection({
         </ScrollReveal>
 
         <Layout cards={cards} />
+
+        <div className="mt-8 flex justify-center">
+          <CompareLink label={t("compareLink")} href={`${marketPath(market, "/pricing")}#compare`} market={market} />
+        </div>
 
         {foundingOpen && (
           <ScrollReveal delay={300} className="mt-8 text-center">

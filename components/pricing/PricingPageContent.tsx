@@ -14,7 +14,6 @@ import {
 } from "@/lib/pricing";
 import { PricingTierCard } from "@/components/pricing/PricingTierCard";
 import { BillingIntervalToggle } from "@/components/pricing/BillingIntervalToggle";
-import { PricingIncludedStrip } from "@/components/pricing/PricingIncludedStrip";
 import { ROICalculator } from "@/components/pricing/ROICalculator";
 import { FEATURE_CATEGORIES, type CellType } from "@/lib/pricing-features";
 import { MarketSuggestion } from "@/components/market/MarketSuggestion";
@@ -69,7 +68,6 @@ function PricingCard({
       highlighted={highlighted}
       badgeLabel={t("bestValue")}
       annotationLabel={t("annotation")}
-      compare={{ label: t("compareLink"), href: "#compare" }}
       trackAs={`pricing_${tier}`}
     />
   );
@@ -393,14 +391,6 @@ export function PricingPageContent({
       <div className="mt-6 flex justify-center">
         <MarketSuggestion market={market} />
       </div>
-
-      {/* What every plan includes, so the cards below list only their own. */}
-      <ScrollReveal delay={100} className="mt-8">
-        <PricingIncludedStrip
-          title={t("included.title")}
-          items={t.raw("included.items") as string[]}
-        />
-      </ScrollReveal>
 
       {/* Billing cycle switcher */}
       <ScrollReveal delay={150} className="mt-8">

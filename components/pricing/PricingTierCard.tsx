@@ -101,7 +101,8 @@ function FeatureListItem({ feature, highlighted }: { feature: FeatureItem; highl
 const HIGHLIGHT_SURFACE =
   "[background:radial-gradient(90%_55%_at_50%_0%,rgb(249_115_22/0.14),transparent_72%),linear-gradient(180deg,rgb(249_115_22/0.05),transparent_65%),var(--cream)]";
 
-function CompareLink({ label, href, market = "int" }: NonNullable<PricingTierCardProps["compare"]>) {
+/** The link to the full comparison of the plans. */
+export function CompareLink({ label, href, market = "int" }: NonNullable<PricingTierCardProps["compare"]>) {
   const className =
     "group inline-flex min-h-11 items-center text-sm font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--accent)]";
   // The arrow sits in the text flow so it follows the last word when the label wraps.
