@@ -112,9 +112,9 @@ export function faqPageJsonLd(
 }
 
 /**
- * The pricing page FAQ for one market, price and trial tokens resolved with
- * that market's ladder. Structured data is read per URL, so it never follows
- * the visitor's region the way the visible FAQ does.
+ * A FAQ for one market (the pricing page's, the homepage's), price and trial
+ * tokens resolved with that market's ladder. Structured data is read per URL,
+ * so it never follows the visitor's region the way the visible FAQ does.
  */
 export function pricingFaqJsonLd(
   items: Array<{ question: string; answer: string }>,

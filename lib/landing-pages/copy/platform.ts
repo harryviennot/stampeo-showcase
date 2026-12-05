@@ -1,4 +1,4 @@
-import type { EyebrowSection, Fact, FinalCtaCopy, PageMeta, PainTile, Tile } from "./types";
+import type { EyebrowSection, Fact, FaqItem, FinalCtaCopy, PageMeta, PainTile, Tile } from "./types";
 
 /** The platform page: a tour of the product. Every section header is an eyebrow, a centred h2 and a lead. */
 export const PLATFORM = {
@@ -170,6 +170,48 @@ export const PLATFORM = {
       { title: "Google Business Profile", body: "Your link where people find you" },
     ] satisfies Tile[],
   } satisfies EyebrowSection & { channels: Tile[] },
+  /** The last doubts before the closing band. The price answer quotes the yearly entry price per month and links `pricingLink`, words of it, to the pricing page. */
+  faq: {
+    title: "Frequently asked questions",
+    pricingLink: "the pricing page",
+    items: [
+      {
+        question: "What is a digital loyalty card?",
+        answer:
+          "It's your loyalty card, kept in Apple Wallet or Google Wallet on your customers' phones. It counts stamps, points or levels, and updates on every visit.",
+      },
+      {
+        question: "Do my customers need to download an app?",
+        answer:
+          "No. They scan your QR code or open your link, fill in a short form (name and email by default, and you choose what to ask), and the card goes straight onto their phone. No app, no account, no password.",
+      },
+      {
+        question: "Does it work on iPhone and Android?",
+        answer:
+          "Yes. On iPhone the card goes into Apple Wallet, and on Android into Google Wallet. You run one program, whatever phone your customers have.",
+      },
+      {
+        question: "Do I need any equipment or a new till?",
+        answer:
+          "No. Your team scans cards with the free Scanner app on any iPhone or Android phone, and the card updates on the customer's phone within seconds. Nothing plugs into your till.",
+      },
+      {
+        question: "Can I move my customers over from a paper card?",
+        answer:
+          "Yes. A customer adds your card to their phone, then your team scans it and adds the stamps from their paper card in one go. They keep everything they've earned.",
+      },
+      {
+        question: "How much does Stampeo cost?",
+        answer:
+          "From {starterYearlyMonthly} a month, paid yearly, with unlimited customers and no fee per customer. See the pricing page for the details.",
+      },
+      {
+        question: "What happens after the free trial?",
+        answer:
+          "You get {trialDays} days free, with no card required and no commitment. At the end, choose a plan to keep going; if you don't, your account is paused, nothing is charged and your data is kept.",
+      },
+    ] satisfies FaqItem[],
+  },
   band: {
     title: "Launch your loyalty card today.",
     accent: "today.",

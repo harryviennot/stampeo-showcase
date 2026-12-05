@@ -14,6 +14,7 @@ import { ShareTree } from "@/components/landing-pages/platform/ShareTree";
 import { TypeMarquee } from "@/components/landing-pages/platform/TypeMarquee";
 import { LandingPageShell } from "@/components/landing-pages/shared/LandingPageShell";
 import { LpDemo } from "@/components/landing-pages/shared/LpDemo";
+import { LpFaq } from "@/components/landing-pages/shared/LpFaq";
 import { LpSection } from "@/components/landing-pages/shared/LpSection";
 import { LpSectors } from "@/components/landing-pages/shared/LpSectors";
 import { LpTrialCta } from "@/components/landing-pages/shared/LpTrialCta";
@@ -24,6 +25,7 @@ import type { Market } from "@/lib/markets";
 /** The Platform page, a tour of the product: the homepage of every language (`int`), of the US (`us`) and of the UK (`uk`). */
 export async function PlatformPage({ market }: Readonly<{ market: Market }>) {
   const { platform, shared } = landingCopy(await getLocale(), market);
+  const { faq } = platform.PLATFORM;
 
   return (
     <LandingPageShell slug="platform" market={market}>
@@ -45,6 +47,7 @@ export async function PlatformPage({ market }: Readonly<{ market: Market }>) {
         <PricingSection market={market} />
       </LpSection>
       <NumbersBlock cta={false} />
+      <LpFaq faq={faq} answerLink={{ words: faq.pricingLink, href: "/pricing", market }} />
       <LpAccentBand />
       <BlogPostsSection />
     </LandingPageShell>

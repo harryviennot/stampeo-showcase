@@ -165,6 +165,47 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
       { title: "Profil Firmy w Google", body: "Twój link tam, gdzie ludzie cię szukają" },
     ],
   },
+  faq: {
+    title: "Najczęstsze pytania",
+    pricingLink: "w cenniku",
+    items: [
+      {
+        question: "Czym jest cyfrowa karta lojalnościowa?",
+        answer:
+          "To twoja karta lojalnościowa w Apple Wallet lub Google Wallet, w telefonie klienta. Liczy pieczątki, punkty albo poziomy i aktualizuje się przy każdej wizycie.",
+      },
+      {
+        question: "Czy klienci muszą pobierać aplikację?",
+        answer:
+          "Nie. Skanują twój kod QR albo otwierają twój link, wypełniają krótki formularz (domyślnie imię i e-mail, a ty decydujesz, o co pytać) i karta trafia do ich telefonu. Bez aplikacji, konta i hasła.",
+      },
+      {
+        question: "Czy to działa na iPhonie i na Androidzie?",
+        answer:
+          "Tak. Na iPhonie karta trafia do Apple Wallet, a na Androidzie do Google Wallet. Prowadzisz jeden program, bez względu na to, jaki telefon ma klient.",
+      },
+      {
+        question: "Czy potrzebuję sprzętu albo nowej kasy?",
+        answer:
+          "Nie. Twój zespół skanuje karty w darmowej aplikacji do skanowania na dowolnym iPhonie lub telefonie z Androidem, a karta w telefonie klienta aktualizuje się w kilka sekund. Niczego nie podłączasz do kasy.",
+      },
+      {
+        question: "Czy mogę przenieść klientów z papierowej karty?",
+        answer:
+          "Tak. Klient dodaje twoją kartę do telefonu, a twój zespół skanuje ją i za jednym razem dodaje pieczątki z papierowej karty. Klient zachowuje wszystkie zebrane pieczątki.",
+      },
+      {
+        question: "Ile kosztuje Stampeo?",
+        answer:
+          "Od {starterYearlyMonthly} miesięcznie przy płatności rocznej, bez limitu klientów i bez opłat za każdego klienta. Szczegóły znajdziesz w cenniku.",
+      },
+      {
+        question: "Co się dzieje po okresie próbnym?",
+        answer:
+          "Masz {trialDays} dni za darmo, bez karty płatniczej i bez zobowiązań. Na koniec wybierasz plan, żeby korzystać dalej; jeśli nie, konto zostaje wstrzymane, nic nie pobieramy, a twoje dane są zachowane.",
+      },
+    ],
+  },
   band: {
     title: "Uruchom swoją kartę jeszcze dziś.",
     accent: "jeszcze dziś.",
