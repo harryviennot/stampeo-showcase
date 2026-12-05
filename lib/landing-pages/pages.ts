@@ -90,6 +90,7 @@ export const LANDING_PAGES: Record<LandingSlug, LandingPage> = {
     variant: "lp_platform",
     sections: [
       "hero",
+      "marquee",
       "proof",
       "pain",
       "deliver",
@@ -98,7 +99,6 @@ export const LANDING_PAGES: Record<LandingSlug, LandingPage> = {
       "program_types",
       "platform",
       "share",
-      "marquee",
       "sectors",
       "pricing",
       "numbers",

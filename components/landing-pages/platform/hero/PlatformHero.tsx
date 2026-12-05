@@ -11,9 +11,9 @@ import { LpCtaPair } from "../LpCtaPair";
 import { HeroWords } from "./HeroWords";
 import { PhoneWalletStack } from "./PhoneWalletStack";
 
-/** The fan's strip is as tall as the apex card and the pair beside it, so the actions sit right under them; the outer
- *  cards hang lower, off to the sides of the actions. */
-const FAN_HEIGHT = "lg:h-[clamp(260px,20vw,370px)]";
+/** The fan's strip runs a little below the apex card and the pair beside it, so the actions sit clear under them; the
+ *  outer cards hang lower, off to the sides of the actions. */
+const FAN_HEIGHT = "lg:h-[clamp(300px,24vw,430px)]";
 
 /**
  * Platform's hero: the headline and its sub, one picture of real wallet cards, then the trial and the demo link.
@@ -48,7 +48,7 @@ export function PlatformHero({
           </FanParallax>
         </div>
 
-        <Container className="relative z-10 mt-5 lg:mt-2">
+        <Container className="relative z-10 mt-5 lg:mt-4">
           <div className="flex flex-col items-center gap-3">
             <LpCtaPair location="hero" />
             <p className="text-sm font-medium text-[var(--muted-foreground)]">

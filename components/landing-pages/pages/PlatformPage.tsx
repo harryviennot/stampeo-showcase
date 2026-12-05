@@ -28,6 +28,7 @@ export async function PlatformPage({ market }: Readonly<{ market: Market }>) {
   return (
     <LandingPageShell slug="platform" market={market}>
       <PlatformHero market={market} />
+      <TypeMarquee />
       <ProofStrip />
       <PainSection market={market} />
       <DeliverComposition />
@@ -39,7 +40,6 @@ export async function PlatformPage({ market }: Readonly<{ market: Market }>) {
       <PlatformSection />
       <LpTrialCta location="platform_apps" />
       <ShareTree />
-      <TypeMarquee />
       <LpSectors eyebrow={shared.SHARED.sectorsEyebrow} market={market} />
       <LpSection section="pricing" bare>
         <PricingSection market={market} />
