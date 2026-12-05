@@ -27,8 +27,10 @@
       "features": [
         "Votre carte dans Apple\u00a0Wallet et Google\u00a0Wallet",
         "Tampons, points ou niveaux",
+        "L'appli gratuite pour scanner les cartes",
         "8\u00a0diffusions par mois",
-        "Vous et un employé"
+        "Vous et un employé",
+        "Vos visites en graphique, sur 30\u00a0jours"
       ]
     },
     "growth": {
@@ -39,7 +41,10 @@
         "Diffusions illimitées",
         "Vos notifications, aux étapes de votre choix",
         "Toute votre équipe, sans limite",
-        "Statistiques détaillées"
+        "Statistiques détaillées sur 90\u00a0jours",
+        "Les gros paniers rapportent plus de points",
+        "Date limite sur vos cadeaux et récompenses",
+        "Modèles de carte illimités"
       ]
     },
     "pro": {
@@ -50,6 +55,8 @@
         "Plusieurs établissements et leurs chiffres",
         "Ciblez les clients qui ne viennent plus",
         "Programmez vos diffusions",
+        "Plusieurs paliers pour les gros paniers",
+        "1\u00a0an d'historique, mois par mois",
         "Assistance prioritaire"
       ]
     },
@@ -100,8 +107,10 @@
       "features": [
         "Votre carte dans Apple\u00a0Wallet et Google\u00a0Wallet",
         "Tampons, points ou niveaux",
+        "L'appli gratuite pour scanner les cartes",
         "8\u00a0diffusions par mois",
-        "Vous et un employé"
+        "Vous et un employé",
+        "Vos visites en graphique, sur 30\u00a0jours"
       ],
       "featuresLabel": "Pour démarrer\u00a0:"
     },
@@ -112,7 +121,10 @@
         "Diffusions illimitées",
         "Vos notifications, aux étapes de votre choix",
         "Toute votre équipe, sans limite",
-        "Statistiques détaillées"
+        "Statistiques détaillées sur 90\u00a0jours",
+        "Les gros paniers rapportent plus de points",
+        "Date limite sur vos cadeaux et récompenses",
+        "Modèles de carte illimités"
       ],
       "featuresLabel": "Tout Starter, plus\u00a0:"
     },
@@ -123,6 +135,8 @@
         "Plusieurs établissements et leurs chiffres",
         "Ciblez les clients qui ne viennent plus",
         "Programmez vos diffusions",
+        "Plusieurs paliers pour les gros paniers",
+        "1\u00a0an d'historique, mois par mois",
         "Assistance prioritaire"
       ],
       "featuresLabel": "Tout Growth, plus\u00a0:"

@@ -27,8 +27,10 @@
       "features": [
         "Tu tarjeta en Apple\u00a0Wallet y Google\u00a0Wallet",
         "Sellos, puntos o niveles",
+        "App gratuita para escanear las tarjetas",
         "8\u00a0difusiones al mes",
-        "Tú y una persona de tu equipo"
+        "Tú y una persona de tu equipo",
+        "Tus visitas en un gráfico de 30\u00a0días"
       ]
     },
     "growth": {
@@ -39,7 +41,10 @@
         "Difusiones ilimitadas",
         "Tus notificaciones, en las etapas que elijas",
         "Todo tu equipo, sin límite",
-        "Estadísticas detalladas"
+        "Estadísticas detalladas de 90\u00a0días",
+        "Las compras grandes suman más puntos",
+        "Fecha límite en tus regalos y recompensas",
+        "Estilos de tarjeta ilimitados"
       ]
     },
     "pro": {
@@ -50,6 +55,8 @@
         "Varios locales, con sus cifras",
         "Escribe solo a quienes ya no vienen",
         "Programa tus difusiones",
+        "Más bonificación cuanto mayor es la compra",
+        "1\u00a0año de historial, mes a mes",
         "Asistencia prioritaria"
       ]
     },
@@ -100,8 +107,10 @@
       "features": [
         "Tu tarjeta en Apple\u00a0Wallet y Google\u00a0Wallet",
         "Sellos, puntos o niveles",
+        "App gratuita para escanear las tarjetas",
         "8\u00a0difusiones al mes",
-        "Tú y una persona de tu equipo"
+        "Tú y una persona de tu equipo",
+        "Tus visitas en un gráfico de 30\u00a0días"
       ],
       "featuresLabel": "Para empezar:"
     },
@@ -112,7 +121,10 @@
         "Difusiones ilimitadas",
         "Tus notificaciones, en las etapas que elijas",
         "Todo tu equipo, sin límite",
-        "Estadísticas detalladas"
+        "Estadísticas detalladas de 90\u00a0días",
+        "Las compras grandes suman más puntos",
+        "Fecha límite en tus regalos y recompensas",
+        "Estilos de tarjeta ilimitados"
       ],
       "featuresLabel": "Todo Starter, y además:"
     },
@@ -123,6 +135,8 @@
         "Varios locales, con sus cifras",
         "Escribe solo a quienes ya no vienen",
         "Programa tus difusiones",
+        "Más bonificación cuanto mayor es la compra",
+        "1\u00a0año de historial, mes a mes",
         "Asistencia prioritaria"
       ],
       "featuresLabel": "Todo Growth, y además:"

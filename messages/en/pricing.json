@@ -27,8 +27,10 @@
       "features": [
         "Your card in Apple\u00a0Wallet and Google\u00a0Wallet",
         "Stamps, points or levels",
+        "A free app to scan cards",
         "8 broadcasts a month",
-        "You and one team member"
+        "You and one team member",
+        "A visits chart going back 30 days"
       ]
     },
     "growth": {
@@ -39,7 +41,10 @@
         "Unlimited broadcasts",
         "Your notifications, at the steps you choose",
         "Your whole team, no limit",
-        "Detailed analytics"
+        "Detailed analytics over 90 days",
+        "Bigger baskets earn more points",
+        "Expiry dates on your gifts and rewards",
+        "Unlimited card styles"
       ]
     },
     "pro": {
@@ -50,6 +55,8 @@
         "Multiple locations, with stats for each",
         "Target customers who stopped coming",
         "Schedule your broadcasts",
+        "Bigger bonuses for bigger baskets",
+        "1 year of history, month by month",
         "Priority support"
       ]
     },
@@ -100,8 +107,10 @@
       "features": [
         "Your card in Apple\u00a0Wallet and Google\u00a0Wallet",
         "Stamps, points or levels",
+        "A free app to scan cards",
         "8 broadcasts a month",
-        "You and one team member"
+        "You and one team member",
+        "A visits chart going back 30 days"
       ],
       "featuresLabel": "To get started:"
     },
@@ -112,7 +121,10 @@
         "Unlimited broadcasts",
         "Your notifications, at the steps you choose",
         "Your whole team, no limit",
-        "Detailed analytics"
+        "Detailed analytics over 90 days",
+        "Bigger baskets earn more points",
+        "Expiry dates on your gifts and rewards",
+        "Unlimited card styles"
       ],
       "featuresLabel": "Everything in Starter, plus:"
     },
@@ -123,6 +135,8 @@
         "Multiple locations, with stats for each",
         "Target customers who stopped coming",
         "Schedule your broadcasts",
+        "Bigger bonuses for bigger baskets",
+        "1 year of history, month by month",
         "Priority support"
       ],
       "featuresLabel": "Everything in Growth, plus:"

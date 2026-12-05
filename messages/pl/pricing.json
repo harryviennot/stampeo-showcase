@@ -27,8 +27,10 @@
       "features": [
         "Twoja karta w Apple\u00a0Wallet i Google\u00a0Wallet",
         "Pieczątki, punkty lub poziomy",
+        "Darmowa aplikacja do skanowania kart",
         "8\u00a0rozsyłek miesięcznie",
-        "Ty i jedna osoba z zespołu"
+        "Ty i jedna osoba z zespołu",
+        "Wykres wizyt z ostatnich 30\u00a0dni"
       ]
     },
     "growth": {
@@ -39,7 +41,10 @@
         "Rozsyłki bez limitu",
         "Twoje powiadomienia na wybranych etapach",
         "Cały zespół, bez limitu",
-        "Szczegółowe statystyki"
+        "Szczegółowe statystyki z 90\u00a0dni",
+        "Większe zakupy, więcej punktów",
+        "Termin ważności prezentów i nagród",
+        "Wzory karty bez limitu"
       ]
     },
     "pro": {
@@ -50,6 +55,8 @@
         "Wiele lokali i ich statystyki",
         "Pisz tylko do klientów, którzy nie wracają",
         "Zaplanuj rozsyłki",
+        "Im większe zakupy, tym większa premia",
+        "1\u00a0rok historii, miesiąc po miesiącu",
         "Wsparcie priorytetowe"
       ]
     },
@@ -100,8 +107,10 @@
       "features": [
         "Twoja karta w Apple\u00a0Wallet i Google\u00a0Wallet",
         "Pieczątki, punkty lub poziomy",
+        "Darmowa aplikacja do skanowania kart",
         "8\u00a0rozsyłek miesięcznie",
-        "Ty i jedna osoba z zespołu"
+        "Ty i jedna osoba z zespołu",
+        "Wykres wizyt z ostatnich 30\u00a0dni"
       ],
       "featuresLabel": "Na start:"
     },
@@ -112,7 +121,10 @@
         "Rozsyłki bez limitu",
         "Twoje powiadomienia na wybranych etapach",
         "Cały zespół, bez limitu",
-        "Szczegółowe statystyki"
+        "Szczegółowe statystyki z 90\u00a0dni",
+        "Większe zakupy, więcej punktów",
+        "Termin ważności prezentów i nagród",
+        "Wzory karty bez limitu"
       ],
       "featuresLabel": "Cały Starter, a do tego:"
     },
@@ -123,6 +135,8 @@
         "Wiele lokali i ich statystyki",
         "Pisz tylko do klientów, którzy nie wracają",
         "Zaplanuj rozsyłki",
+        "Im większe zakupy, tym większa premia",
+        "1\u00a0rok historii, miesiąc po miesiącu",
         "Wsparcie priorytetowe"
       ],
       "featuresLabel": "Cały Growth, a do tego:"
