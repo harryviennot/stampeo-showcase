@@ -8,9 +8,9 @@ import { LpSection } from "../shared/LpSection";
 /**
  * "Where Stampeo stands today": the businesses and countries counts of the site's own
  * metrics (one source, shared with the proof line elsewhere), the measured card retention
- * rate, then the pair of actions.
+ * rate, then the pair of actions unless `cta` is off (a page that goes on to its own closing call).
  */
-export async function NumbersBlock() {
+export async function NumbersBlock({ cta = true }: Readonly<{ cta?: boolean }>) {
   const t = await getTranslations("variant.metrics");
   const { PLATFORM } = landingCopy(await getLocale()).platform;
   const counts = t.raw("items") as Array<{ value: string; label: string }>;
@@ -24,9 +24,11 @@ export async function NumbersBlock() {
       align="center"
     >
       <NumberFigures items={items} />
-      <div className="mt-12 flex justify-center lg:mt-14">
-        <LpCtaPair location="feature_cta" />
-      </div>
+      {cta && (
+        <div className="mt-12 flex justify-center lg:mt-14">
+          <LpCtaPair location="feature_cta" />
+        </div>
+      )}
     </LpSection>
   );
 }

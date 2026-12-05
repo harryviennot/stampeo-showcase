@@ -35,6 +35,8 @@ export type LandingSlug = (typeof ALL_LANDING_SLUGS)[number];
 
 export type LandingSectionId =
   | "hero"
+  | "proof"
+  | "pain"
   | "marquee"
   | "deliver"
   | "numbers"
@@ -88,17 +90,19 @@ export const LANDING_PAGES: Record<LandingSlug, LandingPage> = {
     variant: "lp_platform",
     sections: [
       "hero",
-      "marquee",
+      "proof",
+      "pain",
       "deliver",
-      "numbers",
       "how",
       "demo",
       "program_types",
       "platform",
       "share",
-      "pricing",
-      "final_cta",
+      "marquee",
       "sectors",
+      "pricing",
+      "numbers",
+      "final_cta",
       "blog",
     ],
   },

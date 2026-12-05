@@ -19,6 +19,7 @@ export const US_WORDS = {
         accent: "Sales go up.",
         sub: "Digital punch cards in Apple Wallet and Google Wallet, with no app to download.",
       },
+      pain: { tiles: [{ title: "Paper punch cards get lost." }] },
     },
   },
   previews: {

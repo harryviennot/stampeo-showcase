@@ -42,6 +42,7 @@ const PLATFORM_FILES = () => [pageFile("platform"), ...sourceFiles(PLATFORM_DIR)
 describe("every section header is an eyebrow, a centred title and a lead", () => {
   /** Where each header's small label comes from; the blog block is the one left-aligned header. */
   const EYEBROWS: Record<string, string> = {
+    pain: "PLATFORM.pain.eyebrow",
     deliver: "PLATFORM.deliver.eyebrow",
     numbers: "PLATFORM.numbers.eyebrow",
     how: "PLATFORM.how.eyebrow",

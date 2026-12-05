@@ -16,6 +16,42 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
     stackAlt:
       "Tarjetas de fidelidad apiladas como en la cartera de un teléfono: delante, la tarjeta de sellos de una cafetería, y detrás, la parte superior de la tarjeta de puntos de un salón, la tarjeta de niveles de una peluquería canina y la tarjeta de sellos de una panadería.",
   },
+  proof: {
+    label: "Stampeo hoy",
+  },
+  pain: {
+    eyebrow: "El problema",
+    title: "Por qué tus clientes no vuelven.",
+    lead: "Un cliente contento no siempre vuelve. Esto es lo que se lo impide.",
+    tiles: [
+      {
+        title: "La tarjeta de papel se pierde.",
+        body: "Se queda en casa, en otro abrigo o al fondo de un bolso: el cliente paga sin sello y la tarjeta nunca se completa.",
+        fix: "Con Stampeo, la tarjeta vive en su teléfono y siempre va con él.",
+      },
+      {
+        title: "No sabes quién vuelve.",
+        body: "Sin un fichero de clientes, no puedes saber quiénes son tus habituales ni quién ha dejado de venir.",
+        fix: "Con Stampeo, cada visita queda registrada: ves a tus habituales y su última visita.",
+      },
+      {
+        title: "No tienes forma de avisarles.",
+        body: "Una novedad, una oferta, un día de cierre: solo te queda esperar que vean tu publicación.",
+        fix: "Con Stampeo, tu mensaje llega a su pantalla de bloqueo.",
+      },
+      {
+        title: "Nadie quiere otra aplicación más.",
+        body: "Una aplicación por comercio, una cuenta, una contraseña: muchos clientes lo dejan ahí.",
+        fix: "Con Stampeo, sin aplicación ni cuenta: la tarjeta se añade directamente a su Wallet.",
+      },
+    ],
+    art: {
+      punchCardNote: "¡Otra vez olvidada!",
+      receipt: { heading: "Ticket", item: "2 cafés", total: "Total", customer: "Cliente: ???" },
+      lockScreen: { empty: "Sin notificaciones" },
+      store: { name: "Mi Panadería", subtitle: "La aplicación", get: "Obtener" },
+    },
+  },
   marquee: {
     label: "Pensado para",
     types: [

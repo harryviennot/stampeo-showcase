@@ -36,15 +36,15 @@ describe("the registry", () => {
     for (const slug of ALL_LANDING_SLUGS) expect(LANDING_PAGES[slug].slug).toBe(slug);
   });
 
-  test.each(ALL_LANDING_SLUGS)("%s lists no section twice, and never more than 13", (slug) => {
+  test.each(ALL_LANDING_SLUGS)("%s lists no section twice, and never more than its cap (15 for Platform, 13 for a preview)", (slug) => {
     const { sections } = LANDING_PAGES[slug];
 
     expect(new Set(sections).size).toBe(sections.length);
-    expect(sections.length).toBeLessThanOrEqual(13);
+    expect(sections.length).toBeLessThanOrEqual(slug === "platform" ? 15 : 13);
   });
 
-  test("Platform closes with pricing, the accent band, the sectors and the blog, and has no FAQ", () => {
-    expect(LANDING_PAGES.platform.sections.slice(-4)).toEqual(["pricing", "final_cta", "sectors", "blog"]);
+  test("Platform closes with pricing, the numbers, the accent band and the blog, and has no FAQ", () => {
+    expect(LANDING_PAGES.platform.sections.slice(-4)).toEqual(["pricing", "numbers", "final_cta", "blog"]);
     expect(LANDING_PAGES.platform.sections).not.toContain("faq");
   });
 

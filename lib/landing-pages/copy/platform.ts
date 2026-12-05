@@ -1,4 +1,4 @@
-import type { EyebrowSection, Fact, FinalCtaCopy, PageMeta, Tile } from "./types";
+import type { EyebrowSection, Fact, FinalCtaCopy, PageMeta, PainTile, Tile } from "./types";
 
 /** The platform page: a tour of the product. Every section header is an eyebrow, a centred h2 and a lead. */
 export const PLATFORM = {
@@ -17,6 +17,44 @@ export const PLATFORM = {
     stackAlt:
       "Loyalty cards stacked like a phone's wallet: a café's stamp card in front, and the tops of a salon's points card, a pet groomer's level card and a bakery's stamp card behind it.",
   },
+  /** The strip of figures under the hero: its name for a screen reader. */
+  proof: {
+    label: "Stampeo today",
+  },
+  /** The problem: four tiles, each a reason customers don't come back, with the words its drawing carries. */
+  pain: {
+    eyebrow: "The problem",
+    title: "Why customers don't come back.",
+    lead: "A happy customer doesn't always come back. Here's what gets in the way.",
+    tiles: [
+      {
+        title: "Paper cards get lost.",
+        body: "Left at home, in another coat or at the bottom of a bag: the customer pays without a stamp and the card never gets finished.",
+        fix: "With Stampeo, the card lives in their phone, always on them.",
+      },
+      {
+        title: "You can't tell who comes back.",
+        body: "Without a customer list, you can't see who your regulars are, or who has stopped coming.",
+        fix: "With Stampeo, every visit is recorded: you see your regulars and their last visit.",
+      },
+      {
+        title: "You have no way to reach them.",
+        body: "A new product, an offer, a day you're closed: you can only hope they see your post.",
+        fix: "With Stampeo, your message lands on their lock screen.",
+      },
+      {
+        title: "Nobody wants another app.",
+        body: "One app per shop, an account, a password: many customers stop right there.",
+        fix: "With Stampeo, no app and no account: the card goes straight into their Wallet.",
+      },
+    ],
+    art: {
+      punchCardNote: "Forgot it again!",
+      receipt: { heading: "Receipt", item: "2 coffees", total: "Total", customer: "Customer: ???" },
+      lockScreen: { empty: "No notifications" },
+      store: { name: "My Bakery", subtitle: "The app", get: "Get" },
+    },
+  } satisfies EyebrowSection & { tiles: PainTile[]; art: object },
   marquee: {
     label: "Built for",
     types: [

@@ -16,6 +16,42 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
     stackAlt:
       "Karty lojalnościowe ułożone jak w portfelu telefonu: z przodu karta na pieczątki kawiarni, a za nią górne krawędzie karty punktowej salonu, karty z poziomami groomera i karty na pieczątki piekarni.",
   },
+  proof: {
+    label: "Stampeo dziś",
+  },
+  pain: {
+    eyebrow: "Problem",
+    title: "Dlaczego klienci nie wracają.",
+    lead: "Zadowolony klient nie zawsze wraca. Oto, co mu w tym przeszkadza.",
+    tiles: [
+      {
+        title: "Papierowa karta się gubi.",
+        body: "Zostaje w domu, w innej kurtce albo na dnie torby: klient płaci bez pieczątki, a karta nigdy się nie zapełnia.",
+        fix: "Ze Stampeo karta jest w telefonie, zawsze przy kliencie.",
+      },
+      {
+        title: "Nie wiesz, kto wraca.",
+        body: "Bez bazy klientów nie sprawdzisz, kto jest stałym klientem, a kto przestał przychodzić.",
+        fix: "Ze Stampeo każda wizyta jest zapisana: widzisz stałych klientów i ich ostatnią wizytę.",
+      },
+      {
+        title: "Nie masz jak ich powiadomić.",
+        body: "Nowość, promocja, dzień, w którym masz zamknięte: możesz tylko liczyć, że zobaczą twój post.",
+        fix: "Ze Stampeo twoja wiadomość trafia na ekran blokady.",
+      },
+      {
+        title: "Nikt nie chce kolejnej aplikacji.",
+        body: "Osobna aplikacja do każdego sklepu, konto, hasło: wielu klientów rezygnuje już na tym etapie.",
+        fix: "Ze Stampeo bez aplikacji i konta: karta trafia prosto do Wallet.",
+      },
+    ],
+    art: {
+      punchCardNote: "Znowu zapomniana!",
+      receipt: { heading: "Paragon", item: "2 kawy", total: "Razem", customer: "Klient: ???" },
+      lockScreen: { empty: "Brak powiadomień" },
+      store: { name: "Moja Piekarnia", subtitle: "Aplikacja", get: "Pobierz" },
+    },
+  },
   marquee: {
     label: "Stworzone dla",
     types: [

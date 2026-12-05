@@ -17,6 +17,42 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
     stackAlt:
       "Des cartes de fidélité empilées comme dans un téléphone\u00a0: la carte à tampons d'un café devant, et derrière, le haut de la carte à points d'un salon, de la carte à niveaux d'un toiletteur et de la carte à tampons d'une boulangerie.",
   },
+  proof: {
+    label: "Stampeo aujourd'hui",
+  },
+  pain: {
+    eyebrow: "Le problème",
+    title: "Pourquoi vos clients ne reviennent pas.",
+    lead: "Un client content ne revient pas toujours. Voici ce qui l'en empêche.",
+    tiles: [
+      {
+        title: "La carte papier se perd.",
+        body: "Oubliée à la maison, dans une autre veste ou au fond d'un sac\u00a0: le client paie sans tampon et la carte n'est jamais finie.",
+        fix: "Avec Stampeo, la carte est dans son téléphone, toujours sur lui.",
+      },
+      {
+        title: "Vous ne savez pas qui revient.",
+        body: "Sans fichier client, impossible de savoir qui sont vos habitués, ni qui a arrêté de venir.",
+        fix: "Avec Stampeo, chaque passage est enregistré\u00a0: vous voyez vos habitués et leur dernière visite.",
+      },
+      {
+        title: "Vous ne pouvez pas les prévenir.",
+        body: "Une nouveauté, une offre, un jour de fermeture\u00a0: vous ne pouvez qu'espérer qu'ils voient votre post.",
+        fix: "Avec Stampeo, votre message arrive sur leur écran de verrouillage.",
+      },
+      {
+        title: "Personne ne veut d'une appli de plus.",
+        body: "Une appli par commerce, un compte, un mot de passe\u00a0: beaucoup de clients s'arrêtent là.",
+        fix: "Avec Stampeo, ni appli ni compte\u00a0: la carte s'ajoute directement à leur Wallet.",
+      },
+    ],
+    art: {
+      punchCardNote: "Encore oubliée\u00a0!",
+      receipt: { heading: "Ticket de caisse", item: "2 cafés", total: "Total", customer: "Client\u00a0: ???" },
+      lockScreen: { empty: "Aucune notification" },
+      store: { name: "Ma Boulangerie", subtitle: "L'appli", get: "Obtenir" },
+    },
+  },
   marquee: {
     label: "Pensé pour",
     types: [
