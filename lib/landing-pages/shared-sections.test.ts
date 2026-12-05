@@ -197,8 +197,10 @@ describe("the wallet badges and the dashboard duo", () => {
     expect(duo().indexOf("<figcaption")).toBeGreaterThan(duo().indexOf("<PhoneScreenshot"));
   });
 
-  test("Platform's hero is a headline alone: its numbers come lower down", () => {
-    expect(pageWords("platform", "en", "us").hero.sub).toBeUndefined();
+  test("Platform's hero says the outcome, and its sub says what the product is: the keyword stays above the fold", () => {
+    for (const market of ["int", "us"] as const) {
+      expect(pageWords("platform", "en", market).hero.sub).toMatch(/Apple Wallet and Google Wallet/);
+    }
   });
 });
 

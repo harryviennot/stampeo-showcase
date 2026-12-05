@@ -113,12 +113,12 @@ describe("the hero: the headline, the cards, then the pair of actions", () => {
     expect(findTag(page, "LpAccentBand")?.attrs).toMatch(/^\s*\/?\s*$/);
   });
 
-  test("is a headline alone: no label above it, and no sub or proof line between it and the cards", async () => {
+  test("is a headline and its one sub line: no label above it, and nothing else between it and the cards", async () => {
     const html = await renderEnAsync(<PlatformHero market="us" />);
     const title = html.indexOf("<h1");
 
     expect(html.slice(0, title)).not.toContain("<p");
-    expect(html.slice(html.indexOf("</h1>"), html.indexOf('role="img"'))).not.toContain("<p");
+    expect(html.slice(html.indexOf("</h1>"), html.indexOf('role="img"')).match(/<p/g)).toHaveLength(1);
   });
 });
 

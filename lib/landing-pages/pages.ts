@@ -162,7 +162,7 @@ export const LANDING_PAGES: Record<LandingSlug, LandingPage> = {
   },
 };
 
-/** What a page says in its head, its hero and its closing ask. Platform's hero is a headline alone, so its `sub` is optional. */
+/** What a page says in its head, its hero and its closing ask. A hero's `sub` is optional. */
 export interface PageWords {
   meta: PageMeta;
   hero: Omit<HeroCopy, "sub"> & { sub?: string };
