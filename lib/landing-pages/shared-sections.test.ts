@@ -363,8 +363,8 @@ describe("prices and the trial length are printed through RegionText (AC13)", ()
   const tokenPaths = ALL.filter((line) => line.value.includes("{trialDays}")).map((line) => line.path);
 
   // A new token string fails here until its print is added below.
-  test("the only copy string with the {trialDays} token is the reassurance", () => {
-    expect(tokenPaths.sort()).toEqual(["SHARED.reassurance"]);
+  test("the only copy strings with the {trialDays} token are the reassurance and Platform's trial answer", () => {
+    expect(tokenPaths.sort()).toEqual(["PLATFORM.faq.items[6].answer", "SHARED.reassurance"]);
   });
 
   test.each([
