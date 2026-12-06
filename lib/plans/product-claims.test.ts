@@ -18,6 +18,8 @@ import { CARD_NEEDED, MONTH_TRIAL, type ClaimLocale } from "../testing/copy-clai
  *   marks offline scanning as coming soon;
  * - scheduled card styles: not in the dashboard yet, so only ever "coming soon";
  * - broadcast open rates: we have no figure we can source;
+ * - broadcasts that need the customer's email: they reach every installed
+ *   card, and the email only lets a customer recover the card alone;
  * - a notification when a customer walks past the shop: wallet passes carry
  *   no locations. Checked on the landing only, because the geolocation
  *   feature page and some posts still describe it as live.
@@ -67,12 +69,24 @@ interface Wording {
   offlineScan: RegExp;
   scheduledStyle: RegExp;
   openRate: RegExp;
+  broadcastNeedsEmail: RegExp;
   locationNotify: RegExp;
 }
 
 /** A scan word and an offline phrase close together, or a named offline mode. */
 const offlineScan = (scan: string, offline: string, mode: string) =>
   new RegExp(`(?:${scan})[\\s\\S]{0,60}?(?:${offline})|(?:${offline})[\\s\\S]{0,60}?(?:${scan})|${mode}`, "i");
+
+/**
+ * A missing email followed by "you can't send" a campaign, or an email
+ * followed by "you can send" one: either way the email is made the key to
+ * broadcasts.
+ */
+const broadcastNeedsEmail = (missing: string, cannotSend: string, email: string, canSend: string, campaign: string) =>
+  new RegExp(
+    `(?:${missing})[^.]{0,160}(?:${cannotSend})[^.]{0,40}(?:${campaign})|(?:${email})[\\s\\S]{0,160}(?:${canSend})[^.]{0,40}(?:${campaign})`,
+    "i"
+  );
 
 /** A percentage next to the locale's word for an open rate, or a "read N× more than email" multiplier. */
 const openRate = (term: string, email: string) =>
@@ -92,6 +106,13 @@ const WORDING: Record<string, Wording> = {
     scheduledStyle:
       /schedul\w*[^.]{0,40}(?:card styles?|designs?)\b|\b(?:card styles?|designs?)\b[^.]{0,40}schedul/i,
     openRate: openRate("open rate", "e-?mails?"),
+    broadcastNeedsEmail: broadcastNeedsEmail(
+      "without (?:an? |their )?e-?mail|no e-?mail|anonymous cards?",
+      "\\b(?:can't|cannot|can not|won't be able to|never)\\b[^.]{0,30}\\bsend",
+      "e-?mail",
+      "\\byou can (?:also )?send\\b",
+      "broadcast|campaign|promotion"
+    ),
     locationNotify: /\bwalks?\s+(?:past|by)\b/i,
   },
   fr: {
@@ -104,6 +125,13 @@ const WORDING: Record<string, Wording> = {
     scheduledStyle:
       /(?:programm(?:ez|er|é|ation)|planifi)[^.]{0,40}(?:modèles? de carte|styles? de carte|design)|(?:modèles? de carte|styles? de carte|design)[^.]{0,40}(?:programm(?:ez|er|é|ation)|planifi)/i,
     openRate: openRate("d['’]ouverture", "e-?mails?"),
+    broadcastNeedsEmail: broadcastNeedsEmail(
+      "sans (?:son |leur |l['’])?e-?mail|carte anonyme",
+      "(?:ne pourrez|ne pouvez|impossible)[^.]{0,30}envoyer",
+      "e-?mail",
+      "\\bvous pourrez (?:aussi )?(?:lui |leur )?envoyer\\b",
+      "campagne|diffusion"
+    ),
     locationNotify: /\bpass(?:e|ent)\s+(?:devant\b|à côté)/i,
   },
   es: {
@@ -116,6 +144,13 @@ const WORDING: Record<string, Wording> = {
     scheduledStyle:
       /(?:programar|programad[oa]s?|programación|programa tus)[^.]{0,40}estilos? de tarjeta|estilos? de tarjeta[^.]{0,40}(?:programad|con antelación)/i,
     openRate: openRate("apertura", "correos?|e-?mails?"),
+    broadcastNeedsEmail: broadcastNeedsEmail(
+      "sin (?:su |el )?(?:correo|e-?mail)|tarjeta anónima",
+      "(?:no podrás|no puedes|nunca podrás)[^.]{0,30}enviar",
+      "correo|e-?mail",
+      "\\bpodrás (?:también )?(?:le |les )?enviar\\b",
+      "campaña|difusi|promoci"
+    ),
     locationNotify: /\bpasan?\s+(?:por delante|al lado)\b/i,
   },
   pl: {
@@ -127,6 +162,13 @@ const WORDING: Record<string, Wording> = {
     ),
     scheduledStyle: /(?:zaplan|planow)\w*[^.]{0,40}wz[oó]r\w* karty|wz[oó]r\w* karty[^.]{0,40}(?:zaplan|planow)/i,
     openRate: openRate("otwarć|otwieraln", "e-?mail"),
+    broadcastNeedsEmail: broadcastNeedsEmail(
+      "bez (?:adresu )?e-?maila?|anonimow\\w* kart\\w*",
+      "nie (?:możesz|będziesz m[oó]g\\w*|wyślesz)",
+      "e-?mail\\w*",
+      "\\bmożesz (?:też )?wysyłać\\b",
+      "kampani|rozsył|promoc"
+    ),
     locationNotify: /\bprzechodz(?:i|ą)\s+obok\b/i,
   },
 };
@@ -160,6 +202,10 @@ describe("product claims", () => {
 
     it(`${locale}: quotes no broadcast open rate`, () => {
       expect(offenders(wording.openRate)).toEqual([]);
+    });
+
+    it(`${locale}: never makes the customer's email the key to broadcasts`, () => {
+      expect(offenders(wording.broadcastNeedsEmail)).toEqual([]);
     });
 
     it(`${locale}: the landing promises no notification when a customer walks by`, () => {
@@ -222,6 +268,24 @@ describe("product claim wording", () => {
     ["fr", "openRate", "sont lus 5 à 10× plus que les emails"],
     ["es", "openRate", "se leen de 5 a 10 veces más que los correos"],
     ["pl", "openRate", "są czytane 5 do 10× częściej niż e-maile"],
+    [
+      "fr",
+      "broadcastNeedsEmail",
+      "Sans e-mail, votre client ne peut pas récupérer sa carte seul et vous ne pourrez jamais lui envoyer de campagne promotionnelle.",
+    ],
+    [
+      "fr",
+      "broadcastNeedsEmail",
+      "Mais une carte anonyme, c'est un client qui ne peut pas récupérer sa carte tout seul s'il change de téléphone, et à qui vous ne pourrez jamais envoyer une campagne.",
+    ],
+    [
+      "en",
+      "broadcastNeedsEmail",
+      "- **Email only.** The sensible default. Recovery becomes something the customer does themselves, and you can send promotional broadcasts to their card later.",
+    ],
+    ["en", "broadcastNeedsEmail", "Without an email you can never send them a campaign."],
+    ["es", "broadcastNeedsEmail", "Sin correo, no podrás enviarle ninguna campaña."],
+    ["pl", "broadcastNeedsEmail", "Bez e-maila nie wyślesz mu żadnej kampanii."],
     ["en", "locationNotify", "A notification when he walks past the shop"],
     ["en", "locationNotify", "Remind them you exist when they walk by."],
     ["fr", "locationNotify", "Une notification quand il passe devant la boutique"],
@@ -246,6 +310,15 @@ describe("product claim wording", () => {
     ["en", "scheduledStyle", "Unlimited saved card styles"],
     ["es", "scheduledStyle", "Tu programa de fidelidad, con tu estilo de tarjeta."],
     ["pl", "openRate", "wiadomość wyjdzie dokładnie wtedy, kiedy pasuje do godzin otwarcia"],
+    ["en", "broadcastNeedsEmail", "Broadcasts reach every installed card, no email needed."],
+    ["en", "broadcastNeedsEmail", "Without an email, they can't recover the card on their own; broadcasts still reach it."],
+    [
+      "fr",
+      "broadcastNeedsEmail",
+      "Sans e-mail, il ne peut pas récupérer sa carte seul, mais vos campagnes l'atteignent quand même.",
+    ],
+    ["fr", "broadcastNeedsEmail", "Vos campagnes atteignent toutes les cartes installées, avec ou sans e-mail."],
+    ["es", "broadcastNeedsEmail", "Tus campañas llegan a todas las tarjetas instaladas, con o sin correo."],
     ["en", "locationNotify", "Card added in one scan, no app to download"],
     ["en", "locationNotify", "Walk-ins welcome"],
     ["fr", "locationNotify", "Carte ajoutée en un scan, aucune appli à télécharger"],
