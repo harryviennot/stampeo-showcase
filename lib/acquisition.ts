@@ -106,6 +106,8 @@ export interface CardDesignPublicResponse {
   initial_points?: number;
   /** Free items a new customer is handed on sign-up, names only (STA-264). */
   signup_items?: string[];
+  /** The birthday gift's name while the gift is active, otherwise null; absent on older backends. */
+  birthday_gift?: string | null;
   /** The business's level ladder. Null while levels are off; absent on older backends. */
   levels?: PublicLevel[] | null;
   stamp_icon?: string | null;

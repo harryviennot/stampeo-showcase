@@ -14,7 +14,9 @@ import {
 import { PhoneInput } from "@/components/ui/PhoneInput";
 import { isValidPhone } from "@/lib/phone-utils";
 import { isValidBirthday, type SubmissionFieldError } from "@/lib/signup-validation";
+import { birthdayGiftToShow } from "@/lib/birthday-gift";
 import { useDetectedCountry } from "@/hooks/use-detected-country";
+import { BirthdayGiftLine } from "./BirthdayGiftLine";
 
 type FieldCollectionMode = "off" | "required" | "optional";
 
@@ -82,6 +84,8 @@ interface AcquisitionFormProps {
   businessName: string;
   /** The language the merchant authored their wording in. */
   primaryLocale?: string;
+  /** The active birthday gift's name, shown by the birthday field; null when there is none. */
+  birthdayGift?: string | null;
   onSubmit: (data: CustomerCreatePublic) => void;
   /** A rejection the server pinned to one field, so it shows on that input
    *  rather than throwing the visitor back to a blank form. */
@@ -92,6 +96,7 @@ export function AcquisitionForm({
   dataCollection,
   businessName,
   primaryLocale = "fr",
+  birthdayGift = null,
   onSubmit,
   serverFieldError = null,
 }: AcquisitionFormProps) {
@@ -113,6 +118,7 @@ export function AcquisitionForm({
   const emailRequired = emailMode === "required";
   const phoneRequired = phoneMode === "required";
   const birthdayRequired = birthdayMode === "required";
+  const birthdayGiftName = birthdayGiftToShow(birthdayGift, showBirthday);
 
   // Fields the business defined itself. A retired ("off") field leaves the form
   // even though its stored answers keep rendering on existing cards.
@@ -441,6 +447,7 @@ export function AcquisitionForm({
           <label className="block text-sm font-medium text-[var(--primary)] mb-1.5">
             {labelFor("birthday", t("birthday"))} {!birthdayRequired && optionalTag}
           </label>
+          {birthdayGiftName && <BirthdayGiftLine gift={birthdayGiftName} />}
           <div className="flex gap-2">
             <select
               aria-label={t("birthdayDay")}
