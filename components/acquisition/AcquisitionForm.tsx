@@ -14,7 +14,7 @@ import {
 import { PhoneInput } from "@/components/ui/PhoneInput";
 import { isValidPhone } from "@/lib/phone-utils";
 import { isValidBirthday, type SubmissionFieldError } from "@/lib/signup-validation";
-import { birthdayGiftToShow } from "@/lib/birthday-gift";
+import { birthdayGiftToShow } from "@/lib/signup/birthday-gift";
 import { useDetectedCountry } from "@/hooks/use-detected-country";
 import { BirthdayGiftLine } from "./BirthdayGiftLine";
 
