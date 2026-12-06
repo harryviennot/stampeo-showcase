@@ -142,7 +142,7 @@ From STAMPEO.md §8:
 - No adding customers by hand; customers join through the sign-up page (Fidelatoo enrols by phone number at the till).
 - No cross-business profile or shared network card.
 - No multi-location below Pro.
-- No birthday automation; no review prompts (Fidelatoo offers a Google review booster).
+- No birthday targeting for broadcasts and no birthday SMS or email; no review prompts (Fidelatoo offers a Google review booster). Stampeo does give an automatic birthday gift on Growth and Pro: one item, on the birthday, with a lock-screen notification (STAMPEO.md §6).
 - No import of an existing customer base is listed in STAMPEO.md; do not claim one.
 - No permanent free tier (Fidelatoo's cancelled account returns to a free plan, per its CGV).
 

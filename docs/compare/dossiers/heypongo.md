@@ -82,7 +82,7 @@ None found. The homepage shows no comparison link, and a search for "Pongo vs" r
 ## Where they're stronger than Stampeo
 - Till integration: tills, kiosks, card terminals and click-and-collect tools are connected so enrolment can happen at payment (pos.integration, customer.signup). Stampeo has no POS integration (STAMPEO.md §8).
 - Several enrolment channels: counter tablet, kiosk, card terminal, table QR code, wallet, app (card.where). Stampeo customers join from a QR code or link to the sign-up page and add the card to their wallet (§4).
-- Marketing breadth: SMS and email as well as push, automated triggers (birthday, inactivity, points threshold) (push.automatic, push.broadcasts). Stampeo sends no SMS or email to customers and has no birthday automation (§8).
+- Marketing breadth: SMS and email as well as push, automated triggers (birthday, inactivity, points threshold) (push.automatic, push.broadcasts). Stampeo sends no SMS or email to customers (§8); it gives an automatic birthday gift on Growth and Pro (one item, on the birthday, with a lock-screen notification; STAMPEO.md §6).
 - Google reviews and local listings in the same tool: automatic review requests, replies, listings synced on 20+ platforms (extra.google_reviews, extra.local_listings). Stampeo has no review prompts (§8).
 - Chains and franchises: a multi-site offer with a consolidated dashboard (locations.multiple). Stampeo has no enterprise tier and is not built for chains or franchises (§1, §8).
 - Reward variety: experiential rewards, free products, a points-per-euro ratio, points for interactions beyond purchases (program.types).
@@ -101,7 +101,7 @@ None found. The homepage shows no comparison link, and a search for "Pongo vs" r
 From STAMPEO.md §8:
 - No POS integration: staff add stamps or points by hand in the Scanner app.
 - No marketing SMS or email to customers: wallet notifications only.
-- No review prompts, no birthday automation, no gift cards.
+- No review prompts, no gift cards, no birthday targeting for broadcasts and no birthday SMS or email. Stampeo does give an automatic birthday gift on Growth and Pro: one item, on the birthday, with a lock-screen notification (STAMPEO.md §6).
 - No offline scanning yet (the Scanner needs a connection); no geofencing yet.
 - No enterprise tier and no public API; not built for chains or franchises.
 - No permanent free tier (logiciels.pro marks no free version for Hey Pongo either; its Shopify app is free).
