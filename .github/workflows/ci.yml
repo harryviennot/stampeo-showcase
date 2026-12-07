@@ -85,6 +85,24 @@ jobs:
             exit 1
           fi
 
+  content-scope:
+    # A content/* branch (the blog bot's pull requests) may change nothing but
+    # content/blog/**. --no-renames lists both sides of a rename, so moving a
+    # file in or out of the blog shows up as a path outside it.
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'content/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - name: Only content/blog/ changed
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -o pipefail
+          git diff --name-only --no-renames "origin/${BASE_REF}...HEAD" | bun scripts/content-scope.ts
+
   audit:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
