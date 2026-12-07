@@ -6,6 +6,11 @@ import { HowTable } from "@/components/landing-pages/platform/HowTable";
 import { LpAccentBand } from "@/components/landing-pages/platform/LpAccentBand";
 import { NumbersBlock } from "@/components/landing-pages/platform/NumbersBlock";
 import { PainSection } from "@/components/landing-pages/platform/PainSection";
+import { PainA } from "@/components/landing-pages/platform/pain/variants/PainA";
+import { PainB } from "@/components/landing-pages/platform/pain/variants/PainB";
+import { PainC } from "@/components/landing-pages/platform/pain/variants/PainC";
+import { PainD } from "@/components/landing-pages/platform/pain/variants/PainD";
+import { PainVariantSwitch } from "@/components/landing-pages/platform/pain/variants/PainVariantSwitch";
 import { PlatformHero } from "@/components/landing-pages/platform/hero/PlatformHero";
 import { PlatformSection } from "@/components/landing-pages/platform/PlatformSection";
 import { ProgramTypeRowsSection } from "@/components/landing-pages/platform/ProgramTypeRowsSection";
@@ -32,7 +37,15 @@ export async function PlatformPage({ market }: Readonly<{ market: Market }>) {
       <PlatformHero market={market} />
       <TypeMarquee />
       <ProofStrip />
-      <PainSection market={market} />
+      <PainVariantSwitch
+        variants={{
+          current: <PainSection market={market} />,
+          a: <PainA market={market} />,
+          b: <PainB market={market} />,
+          c: <PainC market={market} />,
+          d: <PainD market={market} />,
+        }}
+      />
       <DeliverComposition />
       <Hairline />
       <HowTable />
