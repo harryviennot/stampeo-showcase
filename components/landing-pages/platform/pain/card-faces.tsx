@@ -1,4 +1,4 @@
-/** The faces of the paper cards in the stack, drawn in one SVG (85 x 55 mm at 4 units to the millimetre). */
+/** The café's paper loyalty card and its ink filters, drawn in SVG (85 x 55 mm at 4 units to the millimetre). */
 
 export const CARD = { width: 340, height: 220, radius: 7 } as const;
 

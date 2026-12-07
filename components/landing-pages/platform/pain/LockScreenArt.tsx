@@ -1,6 +1,8 @@
 import { BellIcon } from "@/components/icons";
 import { IPhone } from "@/components/ui/IPhone";
-import { STAGE_HEIGHT } from "./stage";
+
+/** The height of the drawing: the phone below it is cut by its edge. */
+const HEIGHT = "h-[240px] lg:h-[272px]";
 
 /** A dull, dim wallpaper: nothing on this lock screen is lit. */
 const WALLPAPER = "linear-gradient(180deg, #43474f 0%, #2f3238 52%, #1f2227 100%)";
@@ -11,7 +13,7 @@ const WALLPAPER = "linear-gradient(180deg, #43474f 0%, #2f3238 52%, #1f2227 100%
  */
 export function LockScreenArt({ date, empty }: Readonly<{ date: string; empty: string }>) {
   return (
-    <div className={`flex items-start justify-center overflow-hidden pt-6 [mask-image:linear-gradient(to_bottom,#000_90%,transparent)] lg:pt-7 ${STAGE_HEIGHT}`}>
+    <div className={`flex items-start justify-center overflow-hidden pt-6 [mask-image:linear-gradient(to_bottom,#000_90%,transparent)] lg:pt-7 ${HEIGHT}`}>
       <IPhone statusBar="lock" width={214}>
         <div className="absolute inset-0" style={{ background: WALLPAPER }} />
         <div className="relative z-10 flex flex-col items-center pt-[calc(var(--iphone-safe-top)+0.5rem)]">
