@@ -24,7 +24,7 @@ export async function LandingPageShell({
   const [eur, usd] = await Promise.all([getPlanCatalog("eur"), getPlanCatalog("usd")]);
 
   return (
-    <div className="paper-grain min-h-screen bg-[var(--cream)] overflow-x-hidden relative">
+    <div className="paper-grain min-h-screen bg-[var(--cream)] overflow-x-clip relative">
       {/* Outside the provider: AttributionCapture snapshots this variant, so nothing may delay it. */}
       <LandingTracker locale={locale} variant={page.variant} />
       <RegionPricingProvider
