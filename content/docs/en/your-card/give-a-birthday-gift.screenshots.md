@@ -1,7 +1,7 @@
 # Screenshot specs: give-a-birthday-gift
 
 None captured yet. Birthday gifts are on feature branches (web, backend, scanner app) and the deployed dev dashboard does not have the Birthday gift card, so these screens cannot be shot today. The page has no image references until they are.
-Common setup: Aurevo (Growth, stamps), the lowest plan with the feature and a stamps program with a dashboard login. Phone 402x874 at 2x (saved at 804x1748), English.
+Common setup: Aurevo (Growth, stamps). The gift is on every plan, but the Starter demo businesses have no dashboard login, so Aurevo is the lowest plan with one, on a stamps program. Phone 402x874 at 2x (saved at 804x1748), English.
 Overlays: owner view from a fixture admin session (`asOwner`), profile shown in English, a fictional customer name. Nothing is written.
 
 SHOT: give-a-birthday-gift-01.png

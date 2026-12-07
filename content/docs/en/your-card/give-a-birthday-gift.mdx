@@ -3,7 +3,6 @@ title: Give customers a gift on their birthday
 description: Choose a gift that lands on each customer's card on their birthday, with a lock-screen message. They redeem it at the counter like any reward.
 type: how-to
 audience: [owner]
-plans: [growth, pro]
 keywords: [birthday, birthday reward, birthday treat, birthday offer, birthday discount, birthday coupon, birthday voucher, birthday present, birthday surprise, anniversary, happy birthday, birthday message, birthday notification, birthday push, birthday campaign, date of birth, free gift]
 screens: [/program/settings, /program/notifications]
 sources:
@@ -18,7 +17,7 @@ sources:
   - scanner-app/src/locales/en/stamp.json
   - showcase/components/acquisition/BirthdayGiftLine.tsx
 related: [set-your-time-zone, plans-and-limits, export-your-customer-list, roles]
-updated: 2026-12-06
+updated: 2026-12-07
 draft: true
 ---
 
@@ -56,12 +55,11 @@ In the dashboard, the customer's page shows it as **Birthday gift**, and **Activ
 
 ## Change the birthday message
 
-The message is on by default. To change it, select **Edit the message** on the **Birthday gift** card, or open **Notifications** and select **Birthday**. Both appear once a gift is saved. Add `{{birthday_gift}}` to the text to show the gift's name. If you turn the message off, the gift still lands on the card, without a message.
+The message is on by default. To change it, select **Edit the message** on the **Birthday gift** card, or open **Notifications** and select **Birthday**. Both appear once a gift is saved. On Starter, the message keeps Stampeo's wording. Growth and Pro can rewrite it. Add `{{birthday_gift}}` to the text to show the gift's name. If you turn the message off, the gift still lands on the card, without a message.
 
 <Details summary="If you change or turn off the gift">
 - A new name or number of days applies to the next gifts only. Gifts already given keep theirs.
 - If you turn off **Give a gift on their birthday**, no new gifts are given. Gifts already given stay valid until they expire.
-- If your plan changes to Starter, new gifts stop the same way. See [What each plan includes](/help/plans-and-limits).
 - If you set the **Birthday** field to **Off**, no gifts are given.
 </Details>
 
