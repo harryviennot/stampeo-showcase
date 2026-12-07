@@ -26,4 +26,17 @@ describe("content-scope CLI", () => {
     expect(`${out}${err}`).toContain(".github/workflows/ci.yml");
     expect(`${out}${err}`).not.toContain("content/blog/en/a.mdx");
   });
+
+  it("reads `git diff --raw` lines: passes posts, fails a symlink in the blog", () => {
+    const line = (oldMode: string, newMode: string, status: string, path: string) =>
+      `:${oldMode} ${newMode} 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222 ${status}\t${path}\n`;
+
+    expect(run(line("100644", "100644", "M", "content/blog/en/a.mdx")).code).toBe(0);
+
+    const { code, out, err } = run(line("000000", "120000", "A", "content/blog/en/b.mdx"));
+
+    expect(code).toBe(1);
+    expect(`${out}${err}`).toContain("content/blog/en/b.mdx");
+    expect(`${out}${err}`).toContain("120000");
+  });
 });
