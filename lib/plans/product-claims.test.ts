@@ -509,18 +509,22 @@ describe("blog prices", () => {
   const OTHER_VENDOR = /\b(?:Loopy|Stamp Me|Square|Toast|Clover|Fivestars|Belly|Antavo|PassKit|WinStamp|Loyverse)\b/;
   const OPENS_ON_VENDOR = new RegExp(`^[\\s\\-]*\\*\\*\\[?${OTHER_VENDOR.source}`);
 
-  const PRICE_WORDING: Record<string, { money: RegExp; ownedPlan: RegExp }> = {
+  /** `ours`: the posts speak as Stampeo, so "our plans" is Stampeo's even when the sentence never says the name. */
+  const PRICE_WORDING: Record<string, { money: RegExp; ownedPlan: RegExp; ours: RegExp }> = {
     en: {
       money: money("euros?|dollars?|pounds?"),
       ownedPlan: /\b(?:its|their)\s+(?:Starter|Growth|Pro)\b|['’]s\s+(?:Starter|Growth|Pro)\b/,
+      ours: /\bour\s+(?:[\w-]+\s+){0,2}(?:plans?|pricing|prices?|tiers?|subscriptions?)\b/i,
     },
     fr: {
       money: money("euros?|dollars?|livres sterling"),
       ownedPlan: /\b(?:son|sa|ses|leurs?)\s+(?:(?:plan|offre|formule|forfait|abonnement)\s+)?(?:Starter|Growth|Pro)\b/,
+      ours: /\b(?:notre|nos)\s+(?:[\p{L}'’-]+\s+){0,2}(?:plans?|tarifs?|prix|formules?|abonnements?|offres?)\b/iu,
     },
     es: {
       money: money("euros?|d[oó]lares|libras"),
       ownedPlan: /\b(?:su|sus)\s+(?:(?:plan|oferta|tarifa|nivel)\s+)?(?:Starter|Growth|Pro)\b/,
+      ours: /\bnuestr[oa]s?\s+(?:[\p{L}'’-]+\s+){0,2}(?:planes|plan|precios?|tarifas?|ofertas?)\b/iu,
     },
   };
 
@@ -543,13 +547,14 @@ describe("blog prices", () => {
 
   /** The sentences of one line that type a price for Stampeo or one of its plans. */
   function stampeoPrices(locale: string, line: string): string[] {
-    const { money, ownedPlan } = PRICE_WORDING[locale];
+    const { money, ownedPlan, ours } = PRICE_WORDING[locale];
     const vendorLine = OPENS_ON_VENDOR.test(line);
     const text = line.replace(/\*/g, "");
     return sentencesOf(text).filter(
       (sentence) =>
         money.test(sentence) &&
         (STAMPEO.test(sentence) ||
+          ours.test(sentence) ||
           (PLAN.test(sentence) && !vendorLine && !OTHER_VENDOR.test(sentence) && !ownedPlan.test(sentence)))
     );
   }
@@ -584,7 +589,10 @@ describe("blog prices", () => {
     ["fr", "Chez Stampeo, comptez 20 euros par mois."],
     ["fr", "Le plan Growth est à 40 € au mois, avec des messages personnalisés."],
     ["fr", "Trois formules : Starter 20 €, Growth 40 € et Pro 60 €."],
-    ["fr", "Stampeo, c'est 20 €/mois."],
+    ["fr", "Stampeo, c'est 20\u202f€/mois."],
+    ["en", "Our plans start at $20 a month."],
+    ["fr", "Dans nos plans, le prix démarre à 20 € par mois."],
+    ["es", "En [nuestros planes](/es/pricing) el precio arranca en 20 € al mes, con una prueba gratis de 14 días."],
     ["es", "Sobre el precio, en Stampeo el plan Starter son 20 € al mes, con una prueba gratis de 14 días."],
     ["es", "**Stampeo.** Tres planes: Starter 20 € al mes, Growth 40 € y Pro 60 €. Precio plano, sin comisión por cliente."],
     ["es", "Después son 20 €/mes en Starter, sin comisiones por cliente ni por visita."],
@@ -630,6 +638,9 @@ describe("blog prices", () => {
     ["es", "Stampeo ofrece 14 días gratis, sin tarjeta bancaria, y después eliges Starter, Growth o Pro."],
     ["es", "En Stampeo no hay comisión por cliente. Una tanda de cartón cuesta 50 €."],
     ["es", "Los precios actuales están en la [página de precios](/es/pricing): Starter, Growth y Pro."],
+    ["en", "Our plans are flat. Our paper cards cost $50 a batch at the printer."],
+    ["fr", "Nos plans sont à prix fixe : voir la [page des tarifs](/pricing). Nos cartes papier coûtent 50 € chez l'imprimeur."],
+    ["es", "Nuestros planes tienen precio plano: mira la [página de precios](/es/pricing). Nuestras tarjetas de cartón cuestan 50 €."],
   ])("%s: leaves %p alone", (locale, text) => {
     expect(stampeoPrices(locale, text)).toEqual([]);
   });
