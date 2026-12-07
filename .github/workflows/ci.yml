@@ -87,8 +87,9 @@ jobs:
 
   content-scope:
     # A content/* branch (the blog bot's pull requests) may change nothing but
-    # content/blog/**. --no-renames lists both sides of a rename, so moving a
-    # file in or out of the blog shows up as a path outside it.
+    # regular files under content/blog/**. --raw carries the file modes, so a
+    # symlink or a mode change fails; --no-renames lists both sides of a rename,
+    # so moving a file in or out of the blog shows up as a path outside it.
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'content/')
     runs-on: ubuntu-latest
     steps:
@@ -101,7 +102,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           set -o pipefail
-          git diff --name-only --no-renames "origin/${BASE_REF}...HEAD" | bun scripts/content-scope.ts
+          git diff --raw --no-renames "origin/${BASE_REF}...HEAD" | bun scripts/content-scope.ts
 
   audit:
     if: github.event_name == 'pull_request'
