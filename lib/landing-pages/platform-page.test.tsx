@@ -298,7 +298,7 @@ describe.each(["en", "fr", "es", "pl"])("the strip of figures under the hero, in
 
 describe("the problem section: why customers do not come back", () => {
   const FREE_OF = { int: "$", us: "€" } as const;
-  /** The receipt's total as each language and market writes the money (spaces read as one). */
+  /** What the terminal says was just paid, as each language and market writes the money (spaces read as one). */
   const TOTAL = { "en/int": "€4.80", "en/us": "$4.80", "fr/int": "4,80 €", "es/int": "4,80 €", "pl/int": "4,80 €" } as const;
   const plainSpaces = (text: string) => text.replace(/[\u00a0\u202f]/g, " ");
 
@@ -310,29 +310,29 @@ describe("the problem section: why customers do not come back", () => {
     expectInOrder(html, [pain.eyebrow, pain.title, pain.lead, ...pain.tiles.flatMap((tile) => [tile.title, tile.body, tile.fix])]);
   });
 
-  test.each(COPIES)("%s (%s): the receipt's total is in the market's money", async (locale, market) => {
+  test.each(COPIES)("%s (%s): the terminal's amount is in the market's money", async (locale, market) => {
     const text = plainSpaces(textOf(await sectionOf("platform", "pain", locale, market)));
 
     expect(text).toContain(TOTAL[`${locale}/${market}`]);
     expect(text).not.toContain(FREE_OF[market]);
   });
 
-  test.each(COPIES)("%s (%s): every drawing prints the language's own words, and the card is the café's", async (locale, market) => {
+  test.each(COPIES)("%s (%s): every drawing prints the language's own words, the card is the café's, and the terminal knows the customer by four digits", async (locale, market) => {
     const html = await sectionOf("platform", "pain", locale, market);
-    const text = textOf(html);
-    const { name, tagline, free, bakery, barber } = landingCopy(locale, market).platform.PLATFORM.pain.art.loyaltyCard;
-    const { receipt, lockScreen, store } = landingCopy(locale, market).platform.PLATFORM.pain.art;
+    const text = plainSpaces(textOf(html));
+    const { loyaltyCard, terminal, lockScreen, store } = landingCopy(locale, market).platform.PLATFORM.pain.art;
 
-    for (const words of [name.toUpperCase(), tagline, free.toUpperCase(), bakery.toUpperCase(), barber.toUpperCase()]) expect(text).toContain(words);
-    for (const words of [receipt.heading, receipt.item, receipt.total, receipt.customer, lockScreen.empty, store.name, store.subtitle, store.get]) {
-      expect(text).toContain(words);
-    }
+    const printed = [loyaltyCard.name.toUpperCase(), loyaltyCard.tagline, loyaltyCard.free.toUpperCase(), terminal.status, terminal.card];
+    for (const words of [...printed, lockScreen.empty, store.name, store.subtitle, store.get]) expect(text).toContain(plainSpaces(words));
     expect(html).toContain("/themes/cafe/logo.png");
     expect(existsSync(join(ROOT, "public", "themes", "cafe", "logo.png"))).toBe(true);
+    expect(text).toMatch(/•{4}\s*4821/);
   });
 
-  test("the US card is a punch card, and no other market's drawing says punch", async () => {
-    expect(textOf(await sectionOf("platform", "pain", "en", "us"))).toContain("PUNCH CARD");
+  test("the US card and its tile say punch card, and no other market's section says punch", async () => {
+    const us = textOf(await sectionOf("platform", "pain", "en", "us"));
+    expect(us).toContain("PUNCH CARD");
+    expect(us).toContain("Paper punch cards get lost.");
     for (const [locale, market] of COPIES.filter(([, market]) => market === "int")) {
       expect(textOf(await sectionOf("platform", "pain", locale, market))).not.toMatch(/punch/i);
     }
