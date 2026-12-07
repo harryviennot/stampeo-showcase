@@ -6,14 +6,15 @@ import type { ReactNode } from "react";
  * the table; on a phone they huddle together across the screen.
  */
 const SLOTS = [
-  // The paper cards.
-  "z-20 left-[23%] top-[118px] scale-[0.58] -rotate-6 md:left-[12.5%] md:top-[46px] md:scale-[0.66] md:-rotate-3 lg:top-[40px] lg:scale-[0.7] xl:top-[44px] xl:scale-[0.82]",
-  // The receipt: only its torn edge goes behind the table, so the unknown customer stays in sight.
-  "z-10 left-[27%] top-[22px] scale-[0.6] md:left-[37.5%] md:top-[52px] md:scale-[0.8] lg:top-[62px] lg:scale-[0.79] xl:top-[60px] xl:scale-[0.92]",
-  // The lock screen: low and large enough that the phone runs on behind the table.
-  "z-30 left-[63%] top-[60px] scale-[0.75] rotate-3 md:left-[62.5%] md:top-[10px] md:scale-[0.8] md:rotate-2 lg:top-0 xl:scale-[0.92]",
+  // The loyalty card.
+  "z-20 left-[27%] top-[136px] scale-[0.62] -rotate-6 md:left-[14%] md:top-[64px] md:scale-[0.68] md:-rotate-3 lg:top-[26px] lg:scale-[0.7] xl:top-[20px] xl:scale-[0.84]",
+  // Who comes back (the receipt by default): only its foot goes behind the table, so its last line stays in sight.
+  "z-10 left-[27%] top-[22px] scale-[0.6] md:left-[38.5%] md:top-[52px] md:scale-[0.8] lg:top-[44px] lg:scale-[0.68] xl:top-[30px] xl:scale-[0.8]",
+  // The lock screen, standing a little taller than the rest: its empty notification clears the table, and the
+  // phone runs on behind it.
+  "z-30 left-[63%] top-[60px] scale-[0.75] rotate-3 md:left-[62.5%] md:top-[10px] md:scale-[0.8] md:rotate-2 lg:-top-[14px] lg:scale-[0.76] xl:-top-[16px] xl:scale-[0.86]",
   // The app store row.
-  "z-10 left-[76%] top-[34px] scale-[0.5] md:left-[87.5%] md:top-[112px] md:scale-[0.6] lg:top-[130px] lg:scale-[0.69] xl:scale-[0.8]",
+  "z-10 left-[76%] top-[34px] scale-[0.5] md:left-[87.5%] md:top-[112px] md:scale-[0.6] lg:top-[81px] lg:scale-[0.68] xl:top-[77px] xl:scale-[0.82]",
 ] as const;
 
 /**
@@ -25,7 +26,7 @@ export function ObjectsStage({ objects }: Readonly<{ objects: readonly [ReactNod
   return (
     <div
       aria-hidden
-      className="relative left-1/2 h-[270px] w-screen -translate-x-1/2 overflow-y-clip md:static md:h-[236px] md:w-auto md:translate-x-0 lg:h-[280px] xl:h-[312px]"
+      className="relative left-1/2 h-[270px] w-screen -translate-x-1/2 overflow-y-clip md:static md:h-[236px] md:w-auto md:translate-x-0 lg:-mt-4 lg:h-[224px] xl:h-[244px]"
     >
       {objects.map((object, index) => (
         <div key={index} className={`absolute origin-top -translate-x-1/2 ${SLOTS[index]}`}>

@@ -15,9 +15,9 @@ import { StoreStack } from "./c/StoreStack";
 const RECEIPT_TOTAL = 4.8;
 
 /**
- * "Why customers don't come back", as objects behind a table: the paper cards, the till receipt, the silent lock
- * screen and the app store row stand on the page, each over its column, and sink behind a frosted table of the
- * four problems with Stampeo's answer at the foot of each cell.
+ * "Why customers don't come back", as objects behind a table: the paper card, the picture of who comes back, the
+ * silent lock screen and the app store row stand on the page, each over its column, and sink behind a frosted
+ * table of the four problems with Stampeo's answer at the foot of each cell.
  */
 export async function PainC({ market }: Readonly<{ market: Market }>) {
   const locale = await getLocale();
@@ -27,7 +27,7 @@ export async function PainC({ market }: Readonly<{ market: Market }>) {
 
   return (
     <LpSection section="pain" eyebrow={pain.eyebrow} title={pain.title} lead={pain.lead} align="center">
-      <div className="mx-auto max-w-[560px] md:max-w-[760px] lg:max-w-[1120px]">
+      <div className="mx-auto max-w-[560px] md:max-w-[760px] lg:max-w-[1120px] xl:max-w-[1200px]">
         <ObjectsStage
           objects={[
             <PunchCardArt key="card" {...pain.art.loyaltyCard} />,

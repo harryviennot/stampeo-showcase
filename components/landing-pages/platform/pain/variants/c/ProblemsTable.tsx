@@ -19,15 +19,15 @@ const TITLE = "text-[1.3125rem] leading-[1.2] font-bold tracking-[-0.015em] text
  */
 export function ProblemsTable({ tiles }: Readonly<{ tiles: readonly PainTile[] }>) {
   return (
-    <ul className="relative -mt-10 grid overflow-hidden rounded-2xl border border-[var(--border)] bg-white/80 backdrop-blur-xl md:-mt-14 md:grid-cols-2 lg:-mt-20 lg:grid-cols-4 xl:-mt-[88px]">
+    <ul className="relative -mt-10 grid overflow-hidden rounded-2xl border border-[var(--border)] bg-white/80 backdrop-blur-xl md:-mt-14 md:grid-cols-2 lg:-mt-16 lg:grid-cols-4 xl:-mt-[72px]">
       {tiles.map((tile, index) => (
         <li
           key={tile.title}
-          className={`row-span-3 grid grid-rows-subgrid border-[var(--border)] p-6 xl:p-8 ${EDGES[index] ?? ""}`}
+          className={`row-span-3 grid grid-rows-subgrid border-[var(--border)] p-6 ${EDGES[index] ?? ""}`}
         >
           <h3 className={TITLE}>{tile.title}</h3>
           <p className="mt-3 text-base text-pretty text-[var(--muted-foreground)]">{tile.body}</p>
-          <p className="mt-6 flex items-start gap-2.5 text-[15px] leading-[1.45] font-medium text-pretty text-[var(--foreground)]">
+          <p className="mt-5 flex items-start gap-2.5 text-[15px] leading-[1.45] font-medium text-pretty text-[var(--foreground)]">
             <CheckIcon size={16} weight="bold" className="mt-[3px] shrink-0 text-[var(--accent)]" aria-hidden />
             {tile.fix}
           </p>

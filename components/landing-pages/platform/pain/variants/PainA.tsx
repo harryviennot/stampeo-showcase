@@ -16,19 +16,20 @@ const RECEIPT_TOTAL = 4.8;
 
 /**
  * The zoom that brings each drawing to its row's box. The drawings grow by their own CSS scale from `lg`
- * (the card stack 304 → 348px, the receipt x1.22, the store row x1.1), which `zoomLg` already allows for.
+ * (the card 304 → 348px, the receipt's slot x1.22, the store row x1.1), which `zoomLg` already allows for.
+ * The receipt's slot is sized for its tallest candidate (the terminal, about 196 x 265 before that scale).
  */
 const FIT = {
   card: { zoom: 0.39, zoomLg: 0.5 },
-  receipt: { zoom: 0.52, zoomLg: 0.64 },
-  lock: { zoom: 0.5, zoomLg: 0.7, crop: true },
-  store: { zoom: 0.39, zoomLg: 0.52 },
+  receipt: { zoom: 0.47, zoomLg: 0.45 },
+  lock: { zoom: 0.5, zoomLg: 0.62, crop: true },
+  store: { zoom: 0.39, zoomLg: 0.53 },
 } satisfies Record<string, ObjectFit>;
 
 /**
  * "Why customers don't come back" as an editorial split: the heading holds still on the left from `lg` while the
  * four reasons pass by on the right as hairline rows, each with its real object standing small beside it (the
- * paper card stack, the till receipt, the empty lock screen, the app store row). On a phone the heading comes
+ * paper loyalty card, the till receipt, the empty lock screen, the app store row). On a phone the heading comes
  * first and each row carries its object as a thumbnail beside the title.
  */
 export async function PainA({ market }: Readonly<{ market: Market }>) {
@@ -54,8 +55,8 @@ export async function PainA({ market }: Readonly<{ market: Market }>) {
 
   return (
     <LpSection section="pain">
-      <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start lg:pt-6">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start lg:pt-[34px]">
           <ScrollReveal>
             <LpHeading eyebrow={pain.eyebrow} title={pain.title} lead={pain.lead} />
           </ScrollReveal>
