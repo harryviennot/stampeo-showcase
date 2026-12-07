@@ -138,32 +138,3 @@ export function CafeCard({ name, tagline, free }: Readonly<{ name: string; tagli
     </>
   );
 }
-
-/** A kraft card behind the café's: black print on brown stock, the shop's name along the top. */
-export function BakeryCard({ name }: Readonly<{ name: string }>) {
-  const { width, height } = CARD;
-  return (
-    <>
-      <Stock fill="#c8a673" edge="#b08d5a" grain={1} />
-      <text x="26" y="24" fontSize="12.5" fontWeight="700" letterSpacing="3.4" fill="#2b2016" style={SERIF}>
-        {name.toUpperCase()}
-      </text>
-      <rect x="22" y="98" width={width - 44} height={height - 130} rx="3" stroke="#2b2016" strokeOpacity="0.35" fill="none" />
-    </>
-  );
-}
-
-/** A white card behind the café's: navy print inside a double rule, the shop's name set wide. */
-export function BarberCard({ name }: Readonly<{ name: string }>) {
-  const { width, height } = CARD;
-  return (
-    <>
-      <Stock fill="#f1f3f5" edge="#d4d9de" />
-      <rect x="7" y="7" width={width - 14} height={height - 14} rx="4" stroke="#1f2f4a" strokeOpacity="0.55" fill="none" />
-      <rect x="10.5" y="10.5" width={width - 21} height={height - 21} rx="3" stroke="#1f2f4a" strokeOpacity="0.3" fill="none" />
-      <text x={width - 24} y={height - 12} textAnchor="end" fontSize="10.5" fontWeight="700" letterSpacing="5" fill="#1f2f4a" style={SANS}>
-        {name.toUpperCase()}
-      </text>
-    </>
-  );
-}

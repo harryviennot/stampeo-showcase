@@ -6,7 +6,7 @@ import { LpSection } from "../../../shared/LpSection";
 import { AppStoreArt } from "../AppStoreArt";
 import { LockScreenArt } from "../LockScreenArt";
 import { PunchCardArt } from "../PunchCardArt";
-import { ReceiptArt } from "../ReceiptArt";
+import { WhoArt } from "../who/WhoArt";
 import { ObjectsStage } from "./c/ObjectsStage";
 import { ProblemsTable } from "./c/ProblemsTable";
 import { StoreStack } from "./c/StoreStack";
@@ -31,7 +31,7 @@ export async function PainC({ market }: Readonly<{ market: Market }>) {
         <ObjectsStage
           objects={[
             <PunchCardArt key="card" {...pain.art.loyaltyCard} />,
-            <ReceiptArt key="receipt" {...pain.art.receipt} amount={total} />,
+            <WhoArt key="receipt" {...pain.art.receipt} amount={total} market={market} />,
             <LockScreenArt key="lock" date={lockScreen("lockScreenDate")} empty={pain.art.lockScreen.empty} />,
             <StoreStack key="store">
               <AppStoreArt {...pain.art.store} />

@@ -7,7 +7,7 @@ import { LpHeading, LpSection } from "../../../shared/LpSection";
 import { AppStoreArt } from "../AppStoreArt";
 import { LockScreenArt } from "../LockScreenArt";
 import { PunchCardArt } from "../PunchCardArt";
-import { ReceiptArt } from "../ReceiptArt";
+import { WhoArt } from "../who/WhoArt";
 import { type ObjectFit, PainObject } from "./a/PainObject";
 import { PainRow } from "./a/PainRow";
 
@@ -42,7 +42,7 @@ export async function PainA({ market }: Readonly<{ market: Market }>) {
       <PunchCardArt {...pain.art.loyaltyCard} />
     </PainObject>,
     <PainObject key="receipt" fit={FIT.receipt}>
-      <ReceiptArt {...pain.art.receipt} amount={total} />
+      <WhoArt {...pain.art.receipt} amount={total} market={market} />
     </PainObject>,
     <PainObject key="lock" fit={FIT.lock}>
       <LockScreenArt date={lockScreen("lockScreenDate")} empty={pain.art.lockScreen.empty} />

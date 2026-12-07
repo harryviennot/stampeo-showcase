@@ -57,6 +57,12 @@ export const PLATFORM = {
         barber: "Barber",
       },
       receipt: { heading: "Receipt", item: "2 coffees", total: "Total", customer: "Customer: ???" },
+      who: {
+        terminal: { status: "Payment approved", card: "Card" },
+        list: { title: "Your customers", name: "Name", visits: "Visits", last: "Last visit" },
+        notebook: { title: "My regulars", lines: ["The man with the dog", "Cappuccino, no sugar", "Tuesday lady\u2026 still coming?"] },
+        faces: { label: "Your regulars" },
+      },
       lockScreen: { empty: "No notifications" },
       store: { name: "My Bakery", subtitle: "The app", get: "Get" },
     },

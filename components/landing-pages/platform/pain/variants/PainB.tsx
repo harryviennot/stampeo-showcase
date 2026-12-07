@@ -38,7 +38,7 @@ export async function PainB({ market }: Readonly<{ market: Market }>) {
       <div className="relative mx-auto flex max-w-[480px] flex-col gap-4 lg:mx-[calc(50%-500px)] lg:block lg:h-[730px] lg:w-[1000px] lg:max-w-none">
         <StillLife
           card={pain.art.loyaltyCard}
-          receipt={{ ...pain.art.receipt, amount }}
+          receipt={{ ...pain.art.receipt, amount, market }}
           lock={{ date: lockScreen("lockScreenDate"), empty: pain.art.lockScreen.empty }}
           store={pain.art.store}
         />

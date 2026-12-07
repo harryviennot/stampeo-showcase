@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { AppStoreArt } from "../../AppStoreArt";
 import { PunchCardArt } from "../../PunchCardArt";
-import { ReceiptArt } from "../../ReceiptArt";
+import { WhoArt } from "../../who/WhoArt";
 import { LockPhone } from "./LockPhone";
 
 /**
@@ -30,7 +30,7 @@ export function StillLife({
   store,
 }: Readonly<{
   card: ComponentProps<typeof PunchCardArt>;
-  receipt: ComponentProps<typeof ReceiptArt>;
+  receipt: ComponentProps<typeof WhoArt>;
   lock: ComponentProps<typeof LockPhone>;
   store: ComponentProps<typeof AppStoreArt>;
 }>) {
@@ -41,7 +41,7 @@ export function StillLife({
           <PunchCardArt {...card} />
         </div>
         <div className={`absolute z-10 ${SPOT.receipt}`}>
-          <ReceiptArt {...receipt} />
+          <WhoArt {...receipt} />
         </div>
         <div className={`absolute z-20 ${SPOT.phone}`}>
           <LockPhone {...lock} />
