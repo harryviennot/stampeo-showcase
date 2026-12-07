@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 const SLOTS = [
   // The loyalty card.
   "z-20 left-[27%] top-[136px] scale-[0.62] -rotate-6 md:left-[14%] md:top-[64px] md:scale-[0.68] md:-rotate-3 lg:top-[26px] lg:scale-[0.7] xl:top-[20px] xl:scale-[0.84]",
-  // Who comes back (the receipt by default): only its foot goes behind the table, so its last line stays in sight.
+  // The card terminal: only its keypad goes behind the table, so the masked card number stays in sight.
   "z-10 left-[27%] top-[22px] scale-[0.6] md:left-[38.5%] md:top-[52px] md:scale-[0.8] lg:top-[44px] lg:scale-[0.68] xl:top-[30px] xl:scale-[0.8]",
   // The lock screen, standing a little taller than the rest: its empty notification clears the table, and the
   // phone runs on behind it.

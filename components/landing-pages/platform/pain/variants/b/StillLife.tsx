@@ -1,37 +1,37 @@
 import type { ComponentProps } from "react";
 import { AppStoreArt } from "../../AppStoreArt";
 import { PunchCardArt } from "../../PunchCardArt";
-import { WhoArt } from "../../who/WhoArt";
+import { TerminalArt } from "../../TerminalArt";
 import { LockPhone } from "./LockPhone";
 
 /**
  * Where each object lies on the board, written out so Tailwind sees the classes. Below `lg` the board is 572 x 600
  * shrunk to 0.625; from `lg` it is 680 x 548 shrunk to 0.66 (0.82 from `xl`) and centred on the stage, between the
- * cards. The receipt's slot and the store row grow below `lg` to the size they take on their own from `lg`; from `lg`
- * the receipt's slot shrinks a little to fit between the phone and the cards. The store row floats over the phone's
+ * cards. The terminal and the store row grow below `lg` to the size they take on their own from `lg`; from `lg`
+ * the terminal shrinks a little to fit between the phone and the cards. The store row floats over the phone's
  * empty lower half without the neighbouring apps' rows, which would grey the screen.
  */
 const SPOT = {
   card: "top-[56px] left-[10px] rotate-[-9deg] [&>svg]:w-[330px] lg:top-[64px] lg:left-[-8px] lg:rotate-[-7deg] lg:[&>svg]:w-[260px]",
   phone: "top-0 left-[262px] rotate-[3deg] lg:top-[12px] lg:left-[210px] lg:rotate-[-2deg]",
-  who: "top-[318px] left-[24px] rotate-[-4deg] scale-[1.22] lg:top-[44px] lg:left-[459px] lg:rotate-[4deg] lg:scale-[0.85]",
+  terminal: "top-[318px] left-[24px] rotate-[-4deg] scale-[1.22] lg:top-[44px] lg:left-[459px] lg:rotate-[4deg] lg:scale-[0.85]",
   store: "top-[500px] left-[150px] rotate-[1deg] scale-110 lg:top-[436px] lg:left-[300px] lg:rotate-[-1deg] lg:scale-100",
 } as const;
 
 /**
- * Things lying on a shop counter with nothing lit among them: the shop's paper card, a till receipt that names no
- * one (or what `?who=` puts in its slot), a phone on its empty lock screen and the shop's own app, struck out.
+ * Things lying on a shop counter with nothing lit among them: the shop's paper card, the card terminal that knows
+ * the customer by four digits, a phone on its empty lock screen and the shop's own app, struck out.
  * Decorative: each problem is said in words beside it. On a phone it centres itself even on screens narrower than
  * it; `lg:self-auto` undoes that from `lg`, since `align-self` also places an absolute box.
  */
 export function StillLife({
   card,
-  receipt,
+  terminal,
   lock,
   store,
 }: Readonly<{
   card: ComponentProps<typeof PunchCardArt>;
-  receipt: ComponentProps<typeof WhoArt>;
+  terminal: ComponentProps<typeof TerminalArt>;
   lock: ComponentProps<typeof LockPhone>;
   store: ComponentProps<typeof AppStoreArt>;
 }>) {
@@ -44,8 +44,8 @@ export function StillLife({
         <div className={`absolute z-10 ${SPOT.card}`}>
           <PunchCardArt {...card} />
         </div>
-        <div className={`absolute z-10 ${SPOT.who}`}>
-          <WhoArt {...receipt} />
+        <div className={`absolute z-10 ${SPOT.terminal}`}>
+          <TerminalArt {...terminal} />
         </div>
         <div className={`absolute z-20 ${SPOT.phone}`}>
           <LockPhone {...lock} />

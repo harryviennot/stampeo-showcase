@@ -54,12 +54,7 @@ export const PLATFORM: LandingCopy["platform"]["PLATFORM"] = {
         barber: "Barbería",
       },
       receipt: { heading: "Ticket", item: "2 cafés", total: "Total", customer: "Cliente: ???" },
-      who: {
-        terminal: { status: "Pago aceptado", card: "Tarjeta" },
-        list: { title: "Tus clientes", name: "Nombre", visits: "Visitas", last: "Última visita" },
-        notebook: { title: "Mis habituales", lines: ["El señor del perro", "Capuchino sin azúcar", "La señora del martes\u2026 ¿ha vuelto?"] },
-        faces: { label: "Tus habituales" },
-      },
+      terminal: { status: "Pago aceptado", card: "Tarjeta" },
       lockScreen: { empty: "Sin notificaciones" },
       store: { name: "Mi Panadería", subtitle: "La aplicación", get: "Obtener" },
     },
