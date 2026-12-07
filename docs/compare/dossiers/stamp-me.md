@@ -104,7 +104,7 @@ Sources read 2026-11-04. Sample is small, so no shares are stated.
 
 ## Where they're stronger than Stampeo
 - Stamping options beyond a phone: StampPod and StampTag tap devices, OneStamps codes on products or packaging, a Stamp Code, and the web Loyalty Portal (`staff.scanning`, `staff.pod`). Stampeo stamps by scanning in its Scanner app, or by hand from a customer's profile in the dashboard (STAMPEO.md §5, §6).
-- Messaging tools: SMS on Pro and Elite at a per-message charge (`sms`), Scratch & Win games, Birthday Club and Lapsed Customers (`games`), and reward-expiry reminders (`push.automatic`). Stampeo sends no SMS, has no games, and sends no reward-expiry reminders (STAMPEO.md §8); it gives an automatic birthday gift on Growth and Pro (one item, on the birthday, with a lock-screen notification; STAMPEO.md §6).
+- Messaging tools: SMS on Pro and Elite at a per-message charge (`sms`), Scratch & Win games, Birthday Club and Lapsed Customers (`games`), and reward-expiry reminders (`push.automatic`). Stampeo sends no SMS, has no games, and sends no reward-expiry reminders (STAMPEO.md §8); it gives an automatic birthday gift on every plan (one item, on the birthday, with a lock-screen notification; STAMPEO.md §6).
 - Push to a single member, or to members filtered by location and Stamp Card (`push.targeting`). Stampeo's broadcasts start on Growth and target groups, never a single customer (STAMPEO.md §6 Broadcasts; the production broadcast filters in `app/services/notifications/segmentation.py` have no per-customer key).
 - A browser option for customers (`customer.web_app`) and in-app discovery within 100 km (`discovery.in_app`).
 - Zapier integrations to mailing and CRM tools (`integrations`; per-plan inclusion unreadable). Stampeo has no integrations or public API (STAMPEO.md §8).
@@ -128,7 +128,7 @@ From STAMPEO.md §8:
 - No POS or integration of any kind, and no public API (Stamp Me offers Zapier).
 - No offline scanning yet (coming soon): the Scanner needs a connection.
 - No SMS or email marketing to customers; wallet notifications only.
-- No gift cards, review prompts or referrals; no birthday targeting for broadcasts and no birthday SMS or email. Stampeo does give an automatic birthday gift on Growth and Pro: one item, on the birthday, with a lock-screen notification (STAMPEO.md §6).
+- No gift cards, review prompts or referrals; no birthday targeting for broadcasts and no birthday SMS or email. Stampeo does give an automatic birthday gift on every plan: one item, on the birthday, with a lock-screen notification (STAMPEO.md §6).
 - No reward-expiry reminders.
 - No adding customers by hand or bulk import.
 - No tap hardware: stamping is the Scanner app reading the wallet QR, or a manual add from the dashboard.
