@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { BreadIcon } from "@/components/icons";
 
 /** A neighbouring app's row, only its shape: the store holds one per shop. */
-function GhostRow({ className }: Readonly<{ className: string }>) {
+export function GhostRow({ className }: Readonly<{ className: string }>) {
   return (
     <div
       aria-hidden

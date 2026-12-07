@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 /**
  * Where each object stands, as Tailwind classes per breakpoint (written out so Tailwind sees them): its centre
- * across the stage, its top, its scale and its tilt. From `md` the four stand in a row, one over each column of
- * the table; on a phone they huddle together across the screen.
+ * across the stage, its top, its scale and its tilt. From `md` the four stand in a row, and from `lg` each stands
+ * over its column of the table; on a phone they huddle together across the screen.
  */
 const SLOTS = [
   // The loyalty card.

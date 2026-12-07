@@ -9,7 +9,7 @@ const EDGES = [
   "border-t md:border-l lg:border-t-0",
 ] as const;
 
-/** A cell's title: bold and tight, smaller than a three-column cell's so four fit across. */
+/** A cell's title: bold and tight, smaller than `CELL_TITLE` so four fit across. */
 const TITLE = "text-[1.3125rem] leading-[1.2] font-bold tracking-[-0.015em] text-balance text-[var(--foreground)]";
 
 /**

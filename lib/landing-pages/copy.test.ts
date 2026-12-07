@@ -225,7 +225,7 @@ describe.each(COPIES)("the proof strip and the problem section in %s (%s)", (loc
     }
   });
 
-  test("the only number they print is a drawing's own: the card's tenth (a language may spell it out)", () => {
+  test("the only number in their copy is a drawing's own: the card's tenth (a language may spell it out)", () => {
     const drawn = [".pain.art.loyaltyCard.tagline"];
     const numbered = lines({ proof, pain }, "").filter((line) => /\d/.test(line.value));
 

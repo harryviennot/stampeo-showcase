@@ -16,7 +16,7 @@ const AMOUNT = 4.8;
 
 /**
  * "Why customers don't come back", as objects behind a table: the paper card, the card terminal, the
- * silent lock screen and the app store row stand on the page, each over its column, and sink behind a frosted
+ * silent lock screen and the app store row stand on the page, each over its column from `lg`, and sink behind a frosted
  * table of the four problems with Stampeo's answer at the foot of each cell.
  */
 export async function PainSection({ market }: Readonly<{ market: Market }>) {

@@ -317,25 +317,22 @@ describe("the problem section: why customers do not come back", () => {
     expect(text).not.toContain(FREE_OF[market]);
   });
 
-  test.each(COPIES)("%s (%s): every drawing prints the language's own words, and the card is the café's", async (locale, market) => {
+  test.each(COPIES)("%s (%s): every drawing prints the language's own words, the card is the café's, and the terminal knows the customer by four digits", async (locale, market) => {
     const html = await sectionOf("platform", "pain", locale, market);
     const text = plainSpaces(textOf(html));
     const { loyaltyCard, terminal, lockScreen, store } = landingCopy(locale, market).platform.PLATFORM.pain.art;
 
-    for (const words of [loyaltyCard.name.toUpperCase(), loyaltyCard.tagline, loyaltyCard.free.toUpperCase()]) expect(text).toContain(words);
-    for (const words of [terminal.status, terminal.card, lockScreen.empty, store.name, store.subtitle, store.get]) expect(text).toContain(words);
+    const printed = [loyaltyCard.name.toUpperCase(), loyaltyCard.tagline, loyaltyCard.free.toUpperCase(), terminal.status, terminal.card];
+    for (const words of [...printed, lockScreen.empty, store.name, store.subtitle, store.get]) expect(text).toContain(plainSpaces(words));
     expect(html).toContain("/themes/cafe/logo.png");
     expect(existsSync(join(ROOT, "public", "themes", "cafe", "logo.png"))).toBe(true);
-  });
-
-  test.each(COPIES)("%s (%s): all the terminal knows of the customer is the card's last four digits", async (locale, market) => {
-    const text = plainSpaces(textOf(await sectionOf("platform", "pain", locale, market)));
-
     expect(text).toMatch(/•{4}\s*4821/);
   });
 
-  test("the US card is a punch card, and no other market's drawing says punch", async () => {
-    expect(textOf(await sectionOf("platform", "pain", "en", "us"))).toContain("PUNCH CARD");
+  test("the US card and its tile say punch card, and no other market's section says punch", async () => {
+    const us = textOf(await sectionOf("platform", "pain", "en", "us"));
+    expect(us).toContain("PUNCH CARD");
+    expect(us).toContain("Paper punch cards get lost.");
     for (const [locale, market] of COPIES.filter(([, market]) => market === "int")) {
       expect(textOf(await sectionOf("platform", "pain", locale, market))).not.toMatch(/punch/i);
     }

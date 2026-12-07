@@ -23,7 +23,7 @@ const STAMPS = [
   { box: 2, dx: 0.5, dy: 2.5, angle: -3 },
 ];
 
-/** Filters shared by the faces: paper grain, a card's shadow, the logo in one ink and the stamp's uneven ink. */
+/** Filters for the card: paper grain, its shadow, the logo in one ink and the stamp's uneven ink. */
 export function CardDefs() {
   return (
     <defs>
@@ -55,12 +55,12 @@ export function CardDefs() {
 }
 
 /** A card's stock: its colour, a faint grain and a hairline edge. */
-function Stock({ fill, edge, grain = 0.6 }: Readonly<{ fill: string; edge: string; grain?: number }>) {
+function Stock({ fill, edge }: Readonly<{ fill: string; edge: string }>) {
   const { width, height, radius } = CARD;
   return (
     <>
       <rect width={width} height={height} rx={radius} fill={fill} />
-      <rect width={width} height={height} rx={radius} filter="url(#card-grain)" opacity={grain} />
+      <rect width={width} height={height} rx={radius} filter="url(#card-grain)" opacity={0.6} />
       <rect x="0.5" y="0.5" width={width - 1} height={height - 1} rx={radius} stroke={edge} fill="none" />
     </>
   );
@@ -77,7 +77,7 @@ function CupOutline({ x, y }: Readonly<{ x: number; y: number }>) {
   );
 }
 
-/** The front card: the café's own, as a small shop has it printed in one ink, with three boxes stamped. */
+/** The café's card, printed in one ink as a small shop has it, with three boxes stamped. */
 export function CafeCard({ name, tagline, free }: Readonly<{ name: string; tagline: string; free: string }>) {
   const { width } = CARD;
   return (
