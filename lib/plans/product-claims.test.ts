@@ -486,3 +486,91 @@ describe("blog percentages", () => {
     }
   });
 });
+
+describe("blog prices", () => {
+  const CURRENCY =
+    /[$€£]\s?\d|\d\s?[€£]|\d[\d.,]*\s?(?:euros?|dollars?|pounds?|USD|EUR|GBP)\b|\b(?:USD|EUR|GBP)\s?\d/;
+  const STAMPEO = /\bStampeo\b/;
+  const PLAN = /\b(?:Starter|Growth|Pro)\b/;
+  /**
+   * Starter, Growth and Pro are also what other vendors call their tiers
+   * ("Loopy Loyalty lists its Starter plan at $25 a month", "Stamp Me. $79/month
+   * Pro"). A bare plan name counts as Stampeo's only when the sentence names no
+   * other vendor and makes no "its / their / 's" claim on the plan. A sentence that
+   * says "Stampeo" counts whatever else it names, and so does one that mixes a
+   * competitor's price with Stampeo's: split it in two. A vendor this list does not
+   * know is flagged too: write its plan as "its Starter plan", or say "entry plan".
+   */
+  const OTHER_VENDOR = /\b(?:Loopy|Stamp Me|Square|Toast|Clover|Fivestars|Belly|Antavo|PassKit|WinStamp)\b/;
+  const OWNED_PLAN = /\b(?:its|their)\s+(?:Starter|Growth|Pro)\b|['’]s\s+(?:Starter|Growth|Pro)\b/;
+
+  /** A sentence ends at ". ", "! " or "? ", closing quotes and brackets included. */
+  const SENTENCE_END = /(?<=[.!?]["”’)\]]*)\s+/;
+  /** A lead-in label: one to three capitalized words and a period ("Stamp Me.", "Stampeo."). */
+  const LEAD_IN = /^(?:[A-Z][\w'’-]*\s?){1,3}\.$/;
+
+  /**
+   * The sentences of one line, bold markers dropped. A lead-in label
+   * ("**Stamp Me.**", "**Stampeo.**") stays with the sentence it introduces.
+   */
+  function sentencesOf(line: string): string[] {
+    const parts = line
+      .replace(/\*/g, "")
+      .split(SENTENCE_END)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    return parts.length > 1 && LEAD_IN.test(parts[0]) ? [`${parts[0]} ${parts[1]}`, ...parts.slice(2)] : parts;
+  }
+
+  /** The sentences of one line that type a price for Stampeo or one of its plans. */
+  function stampeoPrices(line: string): string[] {
+    return sentencesOf(line).filter(
+      (sentence) =>
+        CURRENCY.test(sentence) &&
+        (STAMPEO.test(sentence) || (PLAN.test(sentence) && !OTHER_VENDOR.test(sentence) && !OWNED_PLAN.test(sentence)))
+    );
+  }
+
+  it("en: never types a Stampeo price (name the plans and link /us/pricing)", () => {
+    const offenders = postFiles("en").flatMap(({ file, lines }) =>
+      lines.flatMap((text, i) => stampeoPrices(text).map((sentence) => `en/${file}:${i + 1}: ${sentence.slice(0, 140)}`))
+    );
+    expect(offenders).toEqual([]);
+  });
+
+  it.each([
+    "**Stampeo.** Three tiers — Starter €20/month, Growth €40/month, Pro €60/month. Flat pricing, no per-visit fees.",
+    "Stampeo. Three tiers — Starter €20/month",
+    "Stampeo plans are flat, on every Stampeo plan, from €20 a month.",
+    "On every Stampeo plan, from €20 a month.",
+    "After that it's €20/month on Starter, with no per-customer or per-visit fees.",
+    "€20/month on Starter",
+    "The Growth plan is $40 a month and adds custom notification text.",
+    "Stampeo starts at 20 euros a month.",
+    "Starter, Growth and Pro start at £20, £40 and £60.",
+    "Pro is priced at 60 USD, billed monthly.",
+    "answer: \"Stampeo charges $20 a month after a 14-day free trial.\"",
+  ])("flags a Stampeo price in %p", (text) => {
+    expect(stampeoPrices(text)).not.toEqual([]);
+  });
+
+  it.each([
+    // A competitor's tiers are named after the competitor, as a lead-in label or with "its".
+    "**Stamp Me.** $49/month Lite, $79/month Pro, $199/month Elite. Single location included.",
+    "Stamp Me. $49/month Lite, $79/month Pro, $199/month Elite.",
+    "Loopy Loyalty lists its Starter plan at $25 a month",
+    "[Loopy Loyalty](/us/vs/loopy-loyalty) lists its Starter plan at $25 a month, billed monthly.",
+    "Square Loyalty's Pro tier is $75 a month.",
+    // No Stampeo and no Stampeo plan name.
+    "Avery lists 500 cards at $55",
+    "Paper costs $30–50 for a print run, and £30 in the UK.",
+    "A free coffee is worth $5, and 10% off a $3 coffee is 30 cents.",
+    // Stampeo without a price, or a price in a sentence of its own.
+    "Stampeo gives every new business a 14-day free trial, with no card required.",
+    "Stampeo charges no per-customer or per-visit fees. Loopy Loyalty lists $25 a month.",
+    "Pricing: see the [pricing page](/us/pricing) for what each Starter, Growth and Pro plan costs today.",
+    "Pro adds scheduled broadcasts and one year of analytics history.",
+  ])("leaves %p alone", (text) => {
+    expect(stampeoPrices(text)).toEqual([]);
+  });
+});
