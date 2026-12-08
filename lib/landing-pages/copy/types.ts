@@ -74,7 +74,7 @@ export interface Tile {
   body: string;
 }
 
-/** A tile of the problem section: what goes wrong, in a sentence, and what Stampeo does about it. */
+/** A cell of the problem section's table: what goes wrong, in a sentence, and what Stampeo does about it. */
 export interface PainTile extends Tile {
   fix: string;
 }

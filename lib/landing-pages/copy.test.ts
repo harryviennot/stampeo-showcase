@@ -225,12 +225,11 @@ describe.each(COPIES)("the proof strip and the problem section in %s (%s)", (loc
     }
   });
 
-  test("the only numbers they print are their drawings' own: the receipt's two coffees and the card's tenth (a language may spell it out)", () => {
-    const drawn = [".pain.art.loyaltyCard.tagline", ".pain.art.receipt.item"];
+  test("the only number in their copy is a drawing's own: the card's tenth (a language may spell it out)", () => {
+    const drawn = [".pain.art.loyaltyCard.tagline"];
     const numbered = lines({ proof, pain }, "").filter((line) => /\d/.test(line.value));
 
     expect(numbered.filter((line) => !drawn.includes(line.path))).toEqual([]);
-    expect(numbered.map((line) => line.path)).toContain(".pain.art.receipt.item");
   });
 });
 
