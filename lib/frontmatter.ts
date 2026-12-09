@@ -34,7 +34,7 @@ const matterOptions = {
  * where the body starts.
  */
 function assertFences(source: string) {
-  const lines = source.replace(/^﻿/, "").split("\n");
+  const lines = source.replace(/^\uFEFF/, "").split("\n");
   if (!lines[0].startsWith("---")) return;
   if (lines[0] !== "---") throw new Error("front matter must be YAML: the opening --- line carries more than the dashes");
 

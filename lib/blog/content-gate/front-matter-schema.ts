@@ -15,19 +15,24 @@ const PATH = /^\/(?![/\\])[^\s\\\u0000-\u001f]*$/;
 
 const isText = (value: unknown): value is string => typeof value === "string" && value.trim() !== "";
 const isTexts = (value: unknown): value is string[] => Array.isArray(value) && value.every(isText);
-const isDate = (value: unknown) =>
-  typeof value === "string" && DATE.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+const isDate = (value: unknown): value is string => {
+  if (typeof value !== "string" || !DATE.test(value)) return false;
+  const time = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(time.getTime()) && time.toISOString().slice(0, 10) === value;
+};
 
 /**
  * What is wrong with a post's front matter: a key the blog does not know, a
  * value of the wrong kind, an author or a category that is not the blog's, a
- * cover image that is not a path. `featured` may only keep the value the base
- * branch gives it (`base` is the header of the post there, when it has one).
+ * cover image that is not a path. Dates are real and not after `today` (the
+ * gate's run date, YYYY-MM-DD). `base` is the header of the post on the base
+ * branch, when it has one: `featured` and `publishedAt` must keep its values.
  */
 export function frontMatterProblems(
   data: Record<string, unknown>,
   locale: string,
-  base?: Record<string, unknown>
+  base: Record<string, unknown> | undefined,
+  today: string
 ): string[] {
   const problems: string[] = [];
   for (const key of Object.keys(data)) {
@@ -37,7 +42,15 @@ export function frontMatterProblems(
   if (!isText(data.title)) problems.push("title must be text");
   if (!isText(data.description)) problems.push("description must be text");
   if (!isDate(data.publishedAt)) problems.push("publishedAt must be a date written YYYY-MM-DD, in quotes");
-  if (data.updatedAt !== undefined && !isDate(data.updatedAt)) problems.push("updatedAt must be a date written YYYY-MM-DD, in quotes");
+  else if (data.publishedAt > today) problems.push(`publishedAt ${data.publishedAt} is after today (${today})`);
+  if (base?.publishedAt !== undefined && data.publishedAt !== base.publishedAt) {
+    problems.push("publishedAt is history: it must keep the value the base branch has");
+  }
+  if (data.updatedAt !== undefined) {
+    if (!isDate(data.updatedAt)) problems.push("updatedAt must be a date written YYYY-MM-DD, in quotes");
+    else if (data.updatedAt > today) problems.push(`updatedAt ${data.updatedAt} is after today (${today})`);
+    else if (isDate(data.publishedAt) && data.updatedAt < data.publishedAt) problems.push("updatedAt is before publishedAt");
+  }
   if (data.author !== AUTHOR) problems.push(`author must be "${AUTHOR}"`);
   if (typeof data.category !== "string" || !(CATEGORIES[locale] ?? []).includes(data.category)) {
     problems.push(`category must be one of ${(CATEGORIES[locale] ?? []).join(", ")}`);

@@ -16,7 +16,7 @@ export function readFrontMatter(source: string): FrontMatter {
   } catch (error) {
     return { problem: (error as Error).message.split("\n")[0] };
   }
-  if (!parsed.matter.trim() || typeof parsed.data !== "object" || Array.isArray(parsed.data)) {
+  if (!parsed.matter.trim() || typeof parsed.data !== "object" || parsed.data === null || Array.isArray(parsed.data)) {
     return { problem: "the header must be a YAML mapping of keys to values" };
   }
   const bodyLine = source.slice(0, source.length - parsed.content.length).split("\n").length;

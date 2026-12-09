@@ -15,13 +15,13 @@ export type Triage = { action: "pass"; message: string } | { action: "check" } |
 
 /**
  * What the gate does with a pull request before it reads a file. The bot's pull
- * requests, and any from a `content/*` branch whoever opens it, must target main
+ * requests, and any from a `content/*` branch (any case, like GitHub's startsWith) whoever opens it, must target main
  * and are checked; the bot's back-merge of this repository's main into dev
  * (never a fork's branch of that name) passes; everything else passes untouched.
  */
 export function triage(pr: PullRequest): Triage {
   const fromBot = pr.author === BOT_LOGIN;
-  if (!fromBot && !pr.headRef.startsWith("content/")) return { action: "pass", message: "not a bot PR: nothing to check" };
+  if (!fromBot && !pr.headRef.toLowerCase().startsWith("content/")) return { action: "pass", message: "not a bot PR: nothing to check" };
 
   const backMerge = fromBot && pr.base === "dev" && pr.headRef === "main" && pr.headRepo.toLowerCase() === pr.baseRepo.toLowerCase();
   if (backMerge) return { action: "pass", message: "back-merge of main into dev: nothing to check" };

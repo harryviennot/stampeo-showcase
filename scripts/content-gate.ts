@@ -48,7 +48,7 @@ function main(argv: string[]): number {
   }
 
   const problems =
-    verdict.action === "fail" ? [verdict.problem] : checkContentChange(flags["--base-ref"], flags["--head"], gitReader);
+    verdict.action === "fail" ? [verdict.problem] : checkContentChange(flags["--base-ref"], flags["--head"], gitReader, new Date().toISOString().slice(0, 10));
 
   if (problems.length > 0) {
     const lines = problems.map(printable);

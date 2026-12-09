@@ -222,16 +222,13 @@ function blocksOf(lines: string[], isTableRow: (index: number) => boolean): Bloc
   return blocks;
 }
 
-/** Every sentence of a post that types a Stampeo price, in the post's own words. */
-export function stampeoPrices(locale: string, postLines: string[]): PriceFinding[] {
-  const wording = wordingFor(locale);
-  const lines = joinTags(postLines);
+/** The table rows of a post, and those among them that are about Stampeo or hold an amount under a Stampeo column. */
+function tableFindings(lines: string[], wording: Wording): { rows: Set<number>; findings: PriceFinding[] } {
+  const rows = new Set<number>();
   const findings: PriceFinding[] = [];
-
-  // Table rows: a row about Stampeo, or an amount under a Stampeo column.
-  const tableRows = new Map<number, string>();
   let stampeoColumns: number[] = [];
   let inTable = false;
+
   lines.forEach((raw, index) => {
     const text = raw.replace(/\*/g, "");
     const startsTable = text.includes("|") && isSeparator(lines[index + 1]);
@@ -239,39 +236,49 @@ export function stampeoPrices(locale: string, postLines: string[]): PriceFinding
       inTable = false;
       return;
     }
+    rows.add(index);
     const cells = cellsOf(text);
     if (startsTable) {
       inTable = true;
       stampeoColumns = cells.flatMap((cell, column) => (namesStampeo(cell, wording) ? [column] : []));
     } else if (!isSeparator(text)) {
       const underStampeo = stampeoColumns.some((column) => wording.money.test(cells[column] ?? ""));
-      const aboutStampeo = wording.money.test(text) && (namesStampeo(text, wording) || (wording.recurring.test(text) && !THIRD_PARTY.test(text)));
+      const aboutStampeo =
+        wording.money.test(text) && (namesStampeo(text, wording) || (wording.recurring.test(text) && !THIRD_PARTY.test(text)));
       if (underStampeo || aboutStampeo) findings.push({ line: index + 1, sentence: text.trim() });
     }
-    tableRows.set(index, text);
   });
+  return { rows, findings };
+}
 
-  // Everything else, a block at a time: whether the block speaks as Stampeo decides how strictly a clause is read.
+/** Every sentence of a post that types a Stampeo price, in the post's own words. */
+export function stampeoPrices(locale: string, postLines: string[]): PriceFinding[] {
+  const wording = wordingFor(locale);
+  const lines = joinTags(postLines);
+  const { rows, findings } = tableFindings(lines, wording);
+
+  // The rest, a block at a time: whether a block speaks as Stampeo decides how strictly its clauses are read.
   let headingSpeaks = false;
-  let previousSentenceNamedStampeo = false;
-  for (const block of blocksOf(lines, (index) => tableRows.has(index))) {
-    const speaks = block.heading ? speaksAsStampeo(block.lines[0].text, wording) : headingSpeaks || speaksAsStampeo(block.lines.map((l) => l.text).join(" "), wording);
+  let previousNamedStampeo = false;
+  for (const block of blocksOf(lines, (index) => rows.has(index))) {
+    const blockText = block.lines.map((l) => l.text).join(" ");
+    const speaks: boolean = block.heading ? speaksAsStampeo(blockText, wording) : headingSpeaks || speaksAsStampeo(blockText, wording);
     const paragraph: Paragraph = { speaking: speaks, competitorSeen: false };
 
-    // A heading starts a section without ending the paragraph before it.
-    const carriedIn = previousSentenceNamedStampeo;
+    // A heading starts a section without ending the paragraph before it: what came before it still carries.
+    const carriedIn: boolean = previousNamedStampeo;
     let first = true;
     for (const { line, text } of block.lines) {
       for (const sentence of sentencesOf(text)) {
-        paragraph.speaking = speaks || (first && previousSentenceNamedStampeo);
+        paragraph.speaking = speaks || (first && previousNamedStampeo);
         if (sentenceTypesPrice(sentence, wording, paragraph)) findings.push({ line, sentence });
-        previousSentenceNamedStampeo = namesStampeo(sentence, wording);
+        previousNamedStampeo = namesStampeo(sentence, wording);
         first = false;
       }
     }
     if (block.heading) {
       headingSpeaks = speaks;
-      previousSentenceNamedStampeo = carriedIn || speaks;
+      previousNamedStampeo = carriedIn || speaks;
     }
   }
   return findings.sort((a, b) => a.line - b.line);

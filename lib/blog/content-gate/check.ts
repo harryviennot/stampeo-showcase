@@ -43,7 +43,7 @@ function baseHeader(base: string, path: string, reader: GitReader): Record<strin
 }
 
 /** What is wrong inside one post, as lines that start with the post's path. */
-function postProblems(change: Change, base: string, head: string, reader: GitReader): string[] {
+function postProblems(change: Change, base: string, head: string, reader: GitReader, today: string): string[] {
   const path = change.paths[0];
   const bytes = reader.readFile(head, path);
   if (bytes.length > MAX_FILE_BYTES) return [`${path}: ${bytes.length} bytes, the limit is ${MAX_FILE_BYTES}`];
@@ -62,14 +62,14 @@ function postProblems(change: Change, base: string, head: string, reader: GitRea
   const locale = post.split("/")[0];
   const previous = change.status === "M" ? baseHeader(base, path, reader) : undefined;
   return [
-    ...frontMatterProblems(header.data, locale, previous).map((problem) => `${path}: front matter: ${problem}`),
+    ...frontMatterProblems(header.data, locale, previous, today).map((problem) => `${path}: front matter: ${problem}`),
     ...mdxProblems(header.body, header.bodyLine).map((problem) => `${path}: ${problem}`),
     ...priceProblems(post, text.split("\n")),
   ];
 }
 
-/** Everything wrong with a bot's pull request, as lines; none means it may merge. */
-export function checkContentChange(base: string, head: string, reader: GitReader): string[] {
+/** Everything wrong with a bot's pull request, as lines; none means it may merge. `today` is the run date, YYYY-MM-DD. */
+export function checkContentChange(base: string, head: string, reader: GitReader, today: string): string[] {
   let changes: Change[];
   try {
     changes = parseRawDiff(reader.diffRaw(base, head));
@@ -81,6 +81,11 @@ export function checkContentChange(base: string, head: string, reader: GitReader
 
   return changes.flatMap((change) => {
     const problem = changeProblem(change);
-    return problem ? [problem] : postProblems(change, base, head, reader);
+    if (problem) return [problem];
+    try {
+      return postProblems(change, base, head, reader, today);
+    } catch (error) {
+      return [`${change.paths[0]}: could not be checked (${(error as Error).message.split("\n")[0]})`];
+    }
   });
 }
