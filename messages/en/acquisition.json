@@ -23,6 +23,7 @@
       "birthdayDay": "Day",
       "birthdayMonth": "Month",
       "birthdayHint": "Day and month only. We never ask for the year.",
+      "birthdayGift": "A gift on your birthday: <b>{gift}</b>",
       "birthdayIncomplete": "Pick both a day and a month",
       "fieldRequired": "This one is required",
       "numberInvalid": "Enter a number",

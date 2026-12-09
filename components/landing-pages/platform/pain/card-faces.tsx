@@ -1,4 +1,4 @@
-/** The faces of the paper cards in the stack, drawn in one SVG (85 x 55 mm at 4 units to the millimetre). */
+/** The café's paper loyalty card and its ink filters, drawn in SVG (85 x 55 mm at 4 units to the millimetre). */
 
 export const CARD = { width: 340, height: 220, radius: 7 } as const;
 
@@ -23,7 +23,7 @@ const STAMPS = [
   { box: 2, dx: 0.5, dy: 2.5, angle: -3 },
 ];
 
-/** Filters shared by the faces: paper grain, a card's shadow, the logo in one ink and the stamp's uneven ink. */
+/** Filters for the card: paper grain, its shadow, the logo in one ink and the stamp's uneven ink. */
 export function CardDefs() {
   return (
     <defs>
@@ -55,12 +55,12 @@ export function CardDefs() {
 }
 
 /** A card's stock: its colour, a faint grain and a hairline edge. */
-function Stock({ fill, edge, grain = 0.6 }: Readonly<{ fill: string; edge: string; grain?: number }>) {
+function Stock({ fill, edge }: Readonly<{ fill: string; edge: string }>) {
   const { width, height, radius } = CARD;
   return (
     <>
       <rect width={width} height={height} rx={radius} fill={fill} />
-      <rect width={width} height={height} rx={radius} filter="url(#card-grain)" opacity={grain} />
+      <rect width={width} height={height} rx={radius} filter="url(#card-grain)" opacity={0.6} />
       <rect x="0.5" y="0.5" width={width - 1} height={height - 1} rx={radius} stroke={edge} fill="none" />
     </>
   );
@@ -77,7 +77,7 @@ function CupOutline({ x, y }: Readonly<{ x: number; y: number }>) {
   );
 }
 
-/** The front card: the café's own, as a small shop has it printed in one ink, with three boxes stamped. */
+/** The café's card, printed in one ink as a small shop has it, with three boxes stamped. */
 export function CafeCard({ name, tagline, free }: Readonly<{ name: string; tagline: string; free: string }>) {
   const { width } = CARD;
   return (
@@ -135,35 +135,6 @@ export function CafeCard({ name, tagline, free }: Readonly<{ name: string; tagli
           <image href="/themes/cafe/logo.png" x="-12" y="-4" width="24" height="8" filter="url(#ink-stamp)" />
         </g>
       ))}
-    </>
-  );
-}
-
-/** A kraft card behind the café's: black print on brown stock, the shop's name along the top. */
-export function BakeryCard({ name }: Readonly<{ name: string }>) {
-  const { width, height } = CARD;
-  return (
-    <>
-      <Stock fill="#c8a673" edge="#b08d5a" grain={1} />
-      <text x="26" y="24" fontSize="12.5" fontWeight="700" letterSpacing="3.4" fill="#2b2016" style={SERIF}>
-        {name.toUpperCase()}
-      </text>
-      <rect x="22" y="98" width={width - 44} height={height - 130} rx="3" stroke="#2b2016" strokeOpacity="0.35" fill="none" />
-    </>
-  );
-}
-
-/** A white card behind the café's: navy print inside a double rule, the shop's name set wide. */
-export function BarberCard({ name }: Readonly<{ name: string }>) {
-  const { width, height } = CARD;
-  return (
-    <>
-      <Stock fill="#f1f3f5" edge="#d4d9de" />
-      <rect x="7" y="7" width={width - 14} height={height - 14} rx="4" stroke="#1f2f4a" strokeOpacity="0.55" fill="none" />
-      <rect x="10.5" y="10.5" width={width - 21} height={height - 21} rx="3" stroke="#1f2f4a" strokeOpacity="0.3" fill="none" />
-      <text x={width - 24} y={height - 12} textAnchor="end" fontSize="10.5" fontWeight="700" letterSpacing="5" fill="#1f2f4a" style={SANS}>
-        {name.toUpperCase()}
-      </text>
     </>
   );
 }
