@@ -1,6 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { BOT_LOGIN } from "./check";
-import { triage, type PullRequest } from "./triage";
+import { BOT_LOGIN, triage, type PullRequest } from "./triage";
 
 const REPO = "stampeo/showcase";
 const pr = (overrides: Partial<PullRequest>): PullRequest => ({
@@ -14,10 +13,10 @@ const pr = (overrides: Partial<PullRequest>): PullRequest => ({
 
 describe("triage", () => {
   it.each([
-    ["to main", { base: "main" }],
-    ["to dev", { base: "dev" }],
-    ["to a content branch", { base: "content/a-post" }],
+    ["to main", { base: "main", headRef: "fix/a-bug" }],
+    ["to dev", { base: "dev", headRef: "feat/a-feature" }],
     ["from a fork's main to dev", { base: "dev", headRef: "main", headRepo: "someone/showcase" }],
+    ["from a branch whose name only contains content/", { base: "main", headRef: "feat/content/a-post" }],
   ])("passes anyone else's pull request %s without reading it", (_case, overrides) => {
     expect(triage(pr({ author: "harryviennot", ...overrides }))).toEqual({
       action: "pass",
@@ -27,6 +26,22 @@ describe("triage", () => {
 
   it("checks the bot's content pull request to main", () => {
     expect(triage(pr({}))).toEqual({ action: "check" });
+  });
+
+  // A pull request from a content/* branch is the bot's whoever opened it, from this repository or from a fork.
+  it.each([
+    ["a person's", { author: "harryviennot" }],
+    ["a fork's", { author: "someone", headRepo: "someone/showcase" }],
+    ["another app's", { author: "other-bot[bot]" }],
+  ])("checks %s pull request from a content branch to main", (_case, overrides) => {
+    expect(triage(pr(overrides))).toEqual({ action: "check" });
+  });
+
+  it("refuses a person's pull request from a content branch to dev", () => {
+    expect(triage(pr({ author: "harryviennot", base: "dev" }))).toEqual({
+      action: "fail",
+      problem: expect.stringContaining("must target main"),
+    });
   });
 
   it.each([

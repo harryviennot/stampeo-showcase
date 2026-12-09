@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { BOT_LOGIN } from "../lib/blog/content-gate/check";
+import { BOT_LOGIN } from "../lib/blog/content-gate/triage";
 import { GOOD_POST } from "../lib/blog/content-gate/test-support";
 
 const CLI = join(import.meta.dir, "content-gate.ts");
