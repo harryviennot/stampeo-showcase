@@ -2,37 +2,45 @@ import { describe, expect, test } from "bun:test";
 import { serialize } from "next-mdx-remote/serialize";
 import { blogMdxOptions } from "./mdx-options";
 
-/** Minimal article using a component that takes a real object prop. */
-const SOURCE = `Une intro.
-
-<PointsCardStyles items={[
-  { style: "big_point", label: "Grand chiffre" },
-  { style: "circle_progress", label: "Anneau" }
-]} />
-`;
-
 // serialize() is what compileMDX() calls under the hood; the third argument is
 // the RSC flag the blog pipeline uses.
-const compile = (source: string) => serialize(source, blogMdxOptions, true);
+const compile = async (source: string) => (await serialize(source, blogMdxOptions, true)).compiledSource;
 
 describe("blogMdxOptions", () => {
-  test("keeps JSX attribute expressions, so components get their object props", async () => {
-    const { compiledSource } = await compile(SOURCE);
-
-    expect(compiledSource).toContain("items:");
-    expect(compiledSource).toContain("big_point");
-    expect(compiledSource).toContain("circle_progress");
-  });
-
   test("keeps plain string attributes", async () => {
-    const { compiledSource } = await compile(`<InfoBox type="tip" title="Astuce">Texte</InfoBox>\n`);
+    const compiled = await compile(`<InfoBox type="tip" title="Astuce">Texte</InfoBox>\n`);
 
-    expect(compiledSource).toContain("tip");
-    expect(compiledSource).toContain("Astuce");
+    expect(compiled).toContain("tip");
+    expect(compiled).toContain("Astuce");
   });
 
-  test("still refuses dangerous JavaScript in an expression", async () => {
-    await expect(compile(`<InfoBox title={eval("1+1")} />\n`)).rejects.toThrow();
-    await expect(compile(`<InfoBox title={process.env.SECRET} />\n`)).rejects.toThrow();
+  test("keeps a named variant, the only prop PointsCardStyles takes", async () => {
+    expect(await compile(`<PointsCardStyles variant="balance-styles-en" />\n`)).toContain("balance-styles-en");
+  });
+
+  // A post is data: an expression in it never reaches the compiled page, so it cannot run.
+  test.each([
+    ["an assignment in the text", `Texte {globalThis.__ran = true}\n`, "__ran"],
+    ["a dynamic import in the text", `{import("node:child_process")}\n`, "child_process"],
+    ["a call in an attribute", `<InfoBox title={eval("1+1")} />\n`, "eval"],
+    ["an environment read in an attribute", `<InfoBox title={process.env.SECRET} />\n`, "SECRET"],
+    ["a spread attribute", `<InfoBox {...globalThis.__ran} />\n`, "__ran"],
+    ["an object prop", `<PointsCardStyles items={[{ style: "big_point", label: "x" }]} />\n`, "big_point"],
+  ])("drops %s", async (_case, source, marker) => {
+    expect(await compile(source)).not.toContain(marker);
+  });
+
+  test("drops an import and an export", async () => {
+    const compiled = await compile(`import fs from "node:fs"\n\nexport const x = 1\n\nTexte\n`);
+
+    expect(compiled).not.toContain("node:fs");
+    expect(compiled).not.toContain("const x");
+  });
+
+  test("compiles a {/* comment */} to nothing", async () => {
+    const compiled = await compile(`Avant {/* TODO: link the cost post */} après.\n\n{/* TODO: a comment on its own */}\n`);
+
+    expect(compiled).not.toContain("TODO");
+    expect(compiled).toContain("Avant");
   });
 });
