@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseFrontMatter } from "./frontmatter";
 
 declare global {
@@ -70,5 +72,13 @@ Normal body.
 
   it("reads --- inside a YAML value as text, because it is not at the start of a line", () => {
     expect(parseFrontMatter('---\ntitle: "a --- b"\n---\n\nBody\n').data).toEqual({ title: "a --- b" });
+  });
+
+  it("refuses a byte order mark followed by a ---<script> header line", () => {
+    expect(() => parseFrontMatter("\uFEFF---\ntitle: a\n---<script>x</script>: y\n---\n\nBody\n")).toThrow(/---/);
+  });
+
+  it("writes the byte order mark as an escape in its source, never as the invisible character", () => {
+    expect(readFileSync(join(import.meta.dir, "frontmatter.ts"), "utf8")).not.toContain("\uFEFF");
   });
 });

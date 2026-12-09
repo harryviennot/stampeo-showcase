@@ -50,8 +50,9 @@ describe("ci.yml", () => {
     expect(workflow.permissions).toEqual({ contents: "read" });
   });
 
-  it("does not run Lighthouse, which gets a secret and runs the repository's config, for the content bot's branches", () => {
+  it("does not run Lighthouse, which gets a secret and runs the repository's config, for the content bot or its branches", () => {
     expect(workflow.jobs.lighthouse.if).toContain("!startsWith(github.head_ref, 'content/')");
+    expect(workflow.jobs.lighthouse.if).toContain("github.event.pull_request.user.login != 'stampeo-content-bot[bot]'");
   });
 });
 
@@ -83,9 +84,17 @@ describe("content-gate.yml", () => {
     expect(checkout.with?.repository).toBeUndefined();
   });
 
-  it("pins the Bun version", () => {
-    const setup = job[1].steps.find((step) => step.uses?.startsWith("oven-sh/setup-bun"));
-    expect(setup?.with?.["bun-version"]).toMatch(/^\d+\.\d+\.\d+$/);
+  it("pins every action by commit", () => {
+    for (const step of job[1].steps.filter((s) => s.uses)) expect(step.uses).toMatch(/^[\w-]+\/[\w-]+@[0-9a-f]{40}$/);
+  });
+
+  it("pins the Bun version, to the one ci.yml and indexnow.yml use", () => {
+    const version = (file: string) =>
+      steps(load(file).workflow).find((step) => step.uses?.startsWith("oven-sh/setup-bun"))?.with?.["bun-version"];
+
+    expect(version("content-gate.yml")).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(version("ci.yml")).toBe(version("content-gate.yml"));
+    expect(version("indexnow.yml")).toBe(version("content-gate.yml"));
   });
 
   it("fetches the head commit by its sha as data, fails if it cannot, and checks that commit", () => {

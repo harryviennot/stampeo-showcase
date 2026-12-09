@@ -12,7 +12,7 @@ describe("the content gate on the posts that are live", () => {
     const posts = postFiles(locale).map(({ file, source }) => ({ path: `content/blog/${locale}/${file}`, content: source }));
 
     for (let i = 0; i < posts.length; i += MAX_FILES) {
-      expect(checkContentChange("origin/main", "head-sha", fakeReader(posts.slice(i, i + MAX_FILES)))).toEqual([]);
+      expect(checkContentChange("origin/main", "head-sha", fakeReader(posts.slice(i, i + MAX_FILES)), new Date().toISOString().slice(0, 10))).toEqual([]);
     }
   });
 

@@ -37,6 +37,10 @@ describe("triage", () => {
     expect(triage(pr(overrides))).toEqual({ action: "check" });
   });
 
+  it.each(["Content/a-post", "CONTENT/a-post"])("checks a pull request from %s, as GitHub's startsWith ignores case", (headRef) => {
+    expect(triage(pr({ author: "harryviennot", headRef }))).toEqual({ action: "check" });
+  });
+
   it("refuses a person's pull request from a content branch to dev", () => {
     expect(triage(pr({ author: "harryviennot", base: "dev" }))).toEqual({
       action: "fail",

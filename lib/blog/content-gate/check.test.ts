@@ -2,7 +2,8 @@ import { describe, expect, it } from "bun:test";
 import { checkContentChange, MAX_FILES, MAX_FILE_BYTES } from "./check";
 import { fakeReader, GOOD_POST, goodPost, type FakeChange } from "./test-support";
 
-const check = (changes: Array<FakeChange & { before?: string }>) => checkContentChange("origin/main", "head-sha", fakeReader(changes));
+const TODAY = "2026-12-09";
+const check = (changes: Array<FakeChange & { before?: string }>) => checkContentChange("origin/main", "head-sha", fakeReader(changes), TODAY);
 const POST = "content/blog/en/a-post.mdx";
 const PROOF_OF_CONCEPT = `---
 title: "Tips"
@@ -63,6 +64,9 @@ describe("checkContentChange", () => {
     ["a header that names a language", "---js\n(globalThis.__ran = true, {})\n---\n\nBody\n", "front matter"],
     ["a header that is not YAML", "---\ntitle: [unclosed\n---\n\nBody\n", "front matter"],
     ["a header that ends on a ---<script> line", PROOF_OF_CONCEPT, "front matter"],
+    ["a header that is only a null", "---\n~\n---\n\nBody\n", "front matter"],
+    ["a header with a date that does not exist", GOOD_POST.replace("2026-08-03", "2026-13-45"), "publishedAt"],
+    ["a header dated after today", GOOD_POST.replace("2026-12-01", "2026-12-10"), "updatedAt"],
     ["a header with the wrong author", GOOD_POST.replace("Harry Viennot", "Someone Else"), "author"],
     ["a header with a key the blog does not know", goodPost("en", "layout: wide\n"), "layout"],
     ["a featured flag the base does not have", goodPost("en", "featured: true\n"), "featured"],
@@ -72,6 +76,10 @@ describe("checkContentChange", () => {
     ["a price in a component attribute", GOOD_POST + '\n<StatBox\n  value="€20"\n  label="a month on Starter"\n/>\n', "content/blog/en/a-post.mdx:"],
   ])("refuses a post with %s", (_case, content, mention) => {
     expect(check([{ path: POST, content, before: GOOD_POST }]).join("\n")).toContain(mention);
+  });
+
+  it("refuses an edit that moves the publication date", () => {
+    expect(check([{ path: POST, content: GOOD_POST.replace("2026-08-03", "2026-07-01"), before: GOOD_POST }]).join("\n")).toContain("publishedAt");
   });
 
   it("refuses a post that is not text, and names every problem of every file", () => {
