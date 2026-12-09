@@ -13,14 +13,21 @@ export interface FakeChange {
   content?: string | Uint8Array;
 }
 
-/** A post that passes every rule. */
-export const GOOD_POST = `---
+const CATEGORY: Record<string, string> = { en: "Guides", fr: "Guides", es: "Guías" };
+
+/** A post of a locale that passes every rule. */
+export const goodPost = (locale = "en", extra = "") => `---
 title: "A post"
 description: "What it covers."
+publishedAt: "2026-08-03"
+updatedAt: "2026-12-01"
+author: "Harry Viennot"
+category: "${CATEGORY[locale]}"
+tags: ["loyalty", "cards"]
 faqs:
   - question: "Is it flat?"
     answer: "Yes, on every plan."
----
+${extra}---
 
 Some text with a [link](/en/blog/other-post) and a [source](https://example.org/study).
 
@@ -31,9 +38,14 @@ Body text.
 {/* TODO: link the cost post */}
 `;
 
-/** A reader over an in-memory change list, as the CLI's git reader would report it. */
-export function fakeReader(changes: FakeChange[]): GitReader {
-  const files = new Map(changes.map((change) => [change.path, change.content ?? GOOD_POST]));
+export const GOOD_POST = goodPost();
+
+const localeOf = (path: string) => path.split("/")[2];
+
+/** A reader over an in-memory change list, as the CLI's git reader would report it. `before` is the file at the base. */
+export function fakeReader(changes: Array<FakeChange & { before?: string }>): GitReader {
+  const head = new Map(changes.map((change) => [change.path, change.content ?? goodPost(localeOf(change.path))]));
+  const base = new Map(changes.map((change) => [change.path, change.before ?? change.content ?? goodPost(localeOf(change.path))]));
   return {
     diffRaw: () =>
       changes
@@ -41,8 +53,8 @@ export function fakeReader(changes: FakeChange[]): GitReader {
           rawRecord(status, oldMode ?? (status === "A" ? "000000" : "100644"), newMode ?? (status === "D" ? "000000" : "100644"), path)
         )
         .join(""),
-    readFile: (_ref, path) => {
-      const content = files.get(path);
+    readFile: (ref, path) => {
+      const content = (ref === "origin/main" ? base : head).get(path);
       if (content === undefined) throw new Error(`no such file: ${path}`);
       return typeof content === "string" ? new TextEncoder().encode(content) : content;
     },
