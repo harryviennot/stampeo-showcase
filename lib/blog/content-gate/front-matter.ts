@@ -1,27 +1,24 @@
-import yaml from "js-yaml";
+import { parseFrontMatter } from "../../frontmatter";
 
 export type FrontMatter = { data: Record<string, unknown>; body: string; bodyLine: number } | { problem: string };
 
 /**
- * Splits a post into its YAML header and its body. The first line must be
- * exactly `---`: gray-matter reads anything after it as a language to evaluate,
- * so the gate never calls it. js-yaml's default schema builds plain data only.
- * `bodyLine` is the file line the body starts on.
+ * Splits a post with the splitter the site uses, so the gate checks exactly the
+ * body that is rendered. The header must be a YAML mapping; `bodyLine` is the
+ * file line the body starts on.
  */
 export function readFrontMatter(source: string): FrontMatter {
-  const lines = source.split("\n");
-  if (lines[0] !== "---") return { problem: "the first line must be exactly ---" };
-  const close = lines.indexOf("---", 1);
-  if (close === -1) return { problem: "there is no closing --- line" };
+  if (source.startsWith("\uFEFF")) return { problem: "the file starts with a byte order mark" };
 
-  let data: unknown;
+  let parsed: ReturnType<typeof parseFrontMatter>;
   try {
-    data = yaml.load(lines.slice(1, close).join("\n"));
+    parsed = parseFrontMatter(source);
   } catch (error) {
-    return { problem: `not valid YAML (${(error as Error).message.split("\n")[0]})` };
+    return { problem: (error as Error).message.split("\n")[0] };
   }
-  if (typeof data !== "object" || data === null || Array.isArray(data)) {
+  if (!parsed.matter.trim() || typeof parsed.data !== "object" || Array.isArray(parsed.data)) {
     return { problem: "the header must be a YAML mapping of keys to values" };
   }
-  return { data: data as Record<string, unknown>, body: lines.slice(close + 1).join("\n"), bodyLine: close + 2 };
+  const bodyLine = source.slice(0, source.length - parsed.content.length).split("\n").length;
+  return { data: parsed.data, body: parsed.content, bodyLine };
 }
