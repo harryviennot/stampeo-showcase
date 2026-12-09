@@ -18,6 +18,8 @@ export interface PlanFacts {
   loyaltyTypes: readonly LoyaltyType[];
   /** `programs.levels`: the most levels a program can have; customers move up as they earn. */
   levels: number;
+  /** `rewards.birthday`: an automatic gift on each customer's card on their birthday. */
+  birthdayGift: boolean;
   /** `team.max_members`, owner included. */
   teamMembers: number | Unlimited;
   /** See which team member made each scan (`team.employee_tracking`). */
@@ -62,6 +64,7 @@ export const PLAN_FACTS: Readonly<Record<TierId, PlanFacts>> = {
   starter: {
     loyaltyTypes: ["stamps", "points"],
     levels: 5,
+    birthdayGift: true,
     teamMembers: 2,
     employeeTracking: false,
     broadcastsPerMonth: 8,
@@ -78,6 +81,7 @@ export const PLAN_FACTS: Readonly<Record<TierId, PlanFacts>> = {
   growth: {
     loyaltyTypes: ["stamps", "points"],
     levels: 5,
+    birthdayGift: true,
     teamMembers: "unlimited",
     employeeTracking: true,
     broadcastsPerMonth: "unlimited",
@@ -94,6 +98,7 @@ export const PLAN_FACTS: Readonly<Record<TierId, PlanFacts>> = {
   pro: {
     loyaltyTypes: ["stamps", "points"],
     levels: 5,
+    birthdayGift: true,
     teamMembers: "unlimited",
     employeeTracking: true,
     broadcastsPerMonth: "unlimited",
@@ -146,6 +151,7 @@ export function planFactLines(tier: TierId): string[] {
   const facts = PLAN_FACTS[tier];
   const lines: string[] = [facts.loyaltyTypes.join(" or ")];
   if (facts.levels > 0) lines.push(`up to ${facts.levels} levels`);
+  if (facts.birthdayGift) lines.push("automatic birthday gifts");
 
   lines.push(
     typeof facts.teamMembers === "number"

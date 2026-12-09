@@ -43,6 +43,7 @@ export const FEATURE_CATEGORIES: FeatureCategory[] = [
       { key: "earningCaps", starter: "cross", growth: "check", pro: "check" },
       { key: "basketBoost", starter: "cross", growth: "text", pro: "text" },
       { key: "rewardExpiry", starter: "cross", growth: "check", pro: "check" },
+      fromFacts("birthdayGift", (facts) => (facts.birthdayGift ? "check" : "cross")),
     ],
   },
   {
