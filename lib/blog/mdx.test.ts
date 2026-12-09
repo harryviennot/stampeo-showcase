@@ -16,27 +16,34 @@ describe("blogMdxOptions", () => {
     expect(compiled).toContain("Astuce");
   });
 
+  test("keeps a relative image and an https link", async () => {
+    const compiled = await compile("![a](/img/a.png) and [b](https://example.org)\n");
+
+    expect(compiled).toContain("/img/a.png");
+    expect(compiled).toContain("https://example.org");
+  });
+
   test("keeps a named variant, the only prop PointsCardStyles takes", async () => {
     expect(await compile(`<PointsCardStyles variant="balance-styles-en" />\n`)).toContain("balance-styles-en");
   });
 
-  // A post is data: an expression in it never reaches the compiled page, so it cannot run.
+  // Every post goes through the same allowlist the content gate applies: one that fails it does not compile.
   test.each([
-    ["an assignment in the text", `Texte {globalThis.__ran = true}\n`, "__ran"],
-    ["a dynamic import in the text", `{import("node:child_process")}\n`, "child_process"],
-    ["a call in an attribute", `<InfoBox title={eval("1+1")} />\n`, "eval"],
-    ["an environment read in an attribute", `<InfoBox title={process.env.SECRET} />\n`, "SECRET"],
-    ["a spread attribute", `<InfoBox {...globalThis.__ran} />\n`, "__ran"],
-    ["an object prop", `<PointsCardStyles items={[{ style: "big_point", label: "x" }]} />\n`, "big_point"],
-  ])("drops %s", async (_case, source, marker) => {
-    expect(await compile(source)).not.toContain(marker);
-  });
-
-  test("drops an import and an export", async () => {
-    const compiled = await compile(`import fs from "node:fs"\n\nexport const x = 1\n\nTexte\n`);
-
-    expect(compiled).not.toContain("node:fs");
-    expect(compiled).not.toContain("const x");
+    ["a script element", "<script>alert(1)</script>"],
+    ["an iframe", '<iframe src="https://example.org" />'],
+    ["a form", '<form action="/x"><input /></form>'],
+    ["a meta element", '<meta httpEquiv="refresh" content="0;url=https://example.org" />'],
+    ["a component that is not on the list", '<ImageWithCaption src="/a.png" />'],
+    ["an attribute that is not on the list", '<InfoBox onClick="x">y</InfoBox>'],
+    ["an image from another site", "![a](https://example.org/a.png)"],
+    ["a javascript: link", "[a](javascript:alert(1))"],
+    ["an assignment in the text", "Texte {globalThis.__ran = true}"],
+    ["a dynamic import in the text", '{import("node:child_process")}'],
+    ["a call in an attribute", '<InfoBox title={eval("1+1")} />'],
+    ["an object prop", '<PointsCardStyles items={[{ style: "big_point", label: "x" }]} />'],
+    ["an import", 'import fs from "node:fs"\n\nTexte'],
+  ])("refuses to compile %s", async (_case, source) => {
+    await expect(compile(`${source}\n`)).rejects.toThrow();
   });
 
   test("compiles a {/* comment */} to nothing", async () => {

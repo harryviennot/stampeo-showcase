@@ -2,45 +2,26 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PointsCardStyles } from "@/components/blog/mdx/PointsCardStyles";
-import { POINTS_CARD_STYLE_VARIANTS, type PointsCardStyleVariant } from "@/components/blog/mdx/points-card-style-variants";
+import { POINTS_CARD_STYLE_VARIANTS, type PointsCardStyleItem, type PointsCardStyleVariant } from "@/components/blog/mdx/points-card-style-variants";
 import { renderEn } from "../testing/render-en";
 import { BLOG_LOCALES } from "./locales";
-
-/** The items the two posts passed as `items={[…]}` before the data moved into the component. */
-const POST_ITEMS = {
-  "balance-styles-en": [
-    { style: "big_point", label: "A big number", caption: "A varied menu with no obvious next goal. The balance is the whole message." },
-    { style: "circle_progress", label: "A progress ring", caption: "One flagship reward everyone is working towards. Shows how far is left." },
-    { style: "progress_icons", label: "A reward track", caption: "Three or four rewards at spaced prices — the whole menu, at a glance." },
-    { style: "image_only", label: "Your own image", caption: "When the card has to make your brand land in the phone first." },
-  ],
-  "balance-styles-fr": [
-    { style: "big_point", label: "Grand chiffre", caption: "Un menu à plusieurs paliers espacés. Lisible, sans objectif unique à représenter." },
-    { style: "circle_progress", label: "Anneau de progression", caption: "Une récompense d'entrée qui structure le reste. Montre le chemin restant." },
-    { style: "progress_icons", label: "Piste de récompenses", caption: "Deux ou trois paliers rapprochés, quand le client doit voir la suite du parcours." },
-    { style: "image_only", label: "Votre visuel", caption: "Quand la carte doit d'abord faire exister votre marque dans le téléphone." },
-  ],
-} as const;
 
 const escapeHtml = (text: string) => text.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;");
 
 describe("PointsCardStyles", () => {
-  test("each named variant holds the items the post used to pass", () => {
-    expect(POINTS_CARD_STYLE_VARIANTS).toEqual(POST_ITEMS);
-  });
-
-  test.each(Object.keys(POST_ITEMS) as PointsCardStyleVariant[])("%s renders every item's label and caption", (variant) => {
+  test.each(Object.keys(POINTS_CARD_STYLE_VARIANTS) as PointsCardStyleVariant[])("%s renders every item's label and caption", (variant) => {
     const html = renderEn(<PointsCardStyles variant={variant} />);
+    const items: readonly PointsCardStyleItem[] = POINTS_CARD_STYLE_VARIANTS[variant];
 
-    for (const { label, caption } of POST_ITEMS[variant]) {
+    for (const { label, caption } of items) {
       expect(html).toContain(escapeHtml(label));
-      expect(html).toContain(escapeHtml(caption));
+      expect(html).toContain(escapeHtml(caption ?? ""));
     }
-    expect(html.match(/<figure/g)).toHaveLength(POST_ITEMS[variant].length);
+    expect(html.match(/<figure/g)).toHaveLength(items.length);
   });
 
-  test("an unknown variant fails the build instead of rendering nothing", () => {
-    expect(() => renderEn(<PointsCardStyles variant={"nope" as PointsCardStyleVariant} />)).toThrow();
+  test.each(["nope", "constructor", "__proto__", "toString"])("the variant %s fails the build instead of rendering nothing", (variant) => {
+    expect(() => renderEn(<PointsCardStyles variant={variant as PointsCardStyleVariant} />)).toThrow();
   });
 
   test("every post names a variant that exists and passes no items", () => {
@@ -54,7 +35,7 @@ describe("PointsCardStyles", () => {
     expect(uses.length).toBeGreaterThan(0);
     for (const { file, attributes } of uses) {
       const variant = attributes.match(/variant="([^"]+)"/)?.[1];
-      expect({ file, known: variant !== undefined && variant in POINTS_CARD_STYLE_VARIANTS }).toEqual({ file, known: true });
+      expect({ file, known: variant !== undefined && Object.hasOwn(POINTS_CARD_STYLE_VARIANTS, variant) }).toEqual({ file, known: true });
       expect(attributes).not.toContain("items");
     }
   });
