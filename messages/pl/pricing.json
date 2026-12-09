@@ -184,6 +184,9 @@
         "rewardExpiry": {
           "label": "Daty wygaśnięcia nagród"
         },
+        "birthdayGift": {
+          "label": "Automatyczny prezent urodzinowy"
+        },
         "fullCustomisation": {
           "label": "Pełna personalizacja karty"
         },

@@ -184,6 +184,9 @@
         "rewardExpiry": {
           "label": "Reward expiry dates"
         },
+        "birthdayGift": {
+          "label": "Automatic birthday gift"
+        },
         "fullCustomisation": {
           "label": "Full card customisation"
         },
