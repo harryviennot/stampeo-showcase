@@ -13,7 +13,7 @@ export const MAX_FILE_BYTES = 60 * 1024;
 /** `content/blog/<locale>/<kebab-slug>.mdx`: the only path a bot's pull request may touch. */
 const POST_PATH = new RegExp(`^content/blog/(${BLOG_LOCALES.join("|")})/([a-z0-9]+(?:-[a-z0-9]+)*)\\.mdx$`);
 
-/** Git access, injected so the gate stays a pure function of what the two refs hold. */
+/** Git access, injected so the gate is a pure function of what the two refs hold. */
 export interface GitReader {
   /** The output of `git -c core.quotePath=false diff --raw -z --no-renames <base>...<head>`. */
   diffRaw(base: string, head: string): string;
@@ -56,11 +56,7 @@ function postProblems(path: string, head: string, reader: GitReader): string[] {
   ];
 }
 
-/**
- * Everything wrong with a bot's pull request, as lines; none means it may merge.
- * It reads the head as data (the diff and the bytes of each post) and never
- * runs anything from it.
- */
+/** Everything wrong with a bot's pull request, as lines; none means it may merge. */
 export function checkContentChange(base: string, head: string, reader: GitReader): string[] {
   let changes: Change[];
   try {

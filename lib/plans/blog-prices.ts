@@ -1,18 +1,16 @@
 import { COMPETITOR_FACTS } from "../compare/facts";
 
 /**
- * The price rule for blog posts: a post never types a Stampeo price. Prices
- * change, so a post names the plans (Starter, Growth, Pro) and links the pricing
- * page. Competitor prices are fine when the sentence names the competitor.
+ * The price rule for blog posts: a post never types a Stampeo price, because
+ * prices change. It names the plans (Starter, Growth, Pro) and links the pricing
+ * page; a competitor's prices are fine when its name is on the line.
  *
- * The rule fails closed. A sentence with an amount is a Stampeo price when it:
- * - says Stampeo, "we" or "our plans";
- * - names a bare plan name, whatever else it names (another vendor's tier is
- *   written "its Starter plan");
- * - opens with a plan noun ("Plans start at …");
- * - is a recurring price (a month, a year) that names no other vendor;
- * - follows a sentence about Stampeo and names no other vendor ("It starts at …");
- * or when it sits in a table row about Stampeo or under a Stampeo column.
+ * The rule fails closed. A sentence with an amount is a Stampeo price when it
+ * says Stampeo, "we" or "our", names a plan nobody owns ("its Starter plan" is
+ * someone else's), opens on a plan noun ("Plans start at …"), gives a recurring
+ * price on a line that names no other vendor, or continues a sentence about
+ * Stampeo without naming one ("It starts at …"). So does a table row about
+ * Stampeo, or an amount under a Stampeo column.
  */
 
 export interface PriceFinding {

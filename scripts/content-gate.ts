@@ -1,7 +1,6 @@
 /**
- * The trusted content gate, run by `.github/workflows/content-gate.yml` from the
- * base branch. It checks a content bot's pull request by reading its head as
- * data through git, and never runs anything from it.
+ * Checks a content bot's pull request: `.github/workflows/content-gate.yml` runs
+ * this from the base branch, with the head fetched as data.
  *
  *   bun scripts/content-gate.ts --base-ref origin/main --pr-base main --head FETCH_HEAD --author <login>
  */
