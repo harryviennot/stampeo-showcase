@@ -1,7 +1,6 @@
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
-import { matterOptions } from "../frontmatter";
+import { parseFrontMatter } from "../frontmatter";
 import { marketPath } from "../markets";
 import {
   factIdsIn,
@@ -67,9 +66,9 @@ function readPage(
   }
 
   const source = fs.readFileSync(/*turbopackIgnore: true*/ file, "utf-8");
-  let parsed: matter.GrayMatterFile<string>;
+  let parsed: ReturnType<typeof parseFrontMatter>;
   try {
-    parsed = matter(source, matterOptions);
+    parsed = parseFrontMatter(source);
   } catch (error) {
     return { problems: [...problems, `${where}: frontmatter is not valid YAML (${(error as Error).message})`] };
   }

@@ -38,7 +38,7 @@ describe("parseFrontMatter", () => {
   );
 
   it("refuses a language header after a byte order mark", () => {
-    expect(() => parseFrontMatter("﻿---js\n(globalThis.__frontMatterRan = true, {})\n---\n")).toThrow(/YAML/);
+    expect(() => parseFrontMatter("\uFEFF---js\n(globalThis.__frontMatterRan = true, {})\n---\n")).toThrow(/YAML/);
     expect(globalThis.__frontMatterRan).toBeUndefined();
   });
 });

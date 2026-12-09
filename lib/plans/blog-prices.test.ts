@@ -38,7 +38,7 @@ describe("stampeoPrices", () => {
     ["fr", "Stampeo démarre à 20 € par mois."],
     ["fr", "Chez Stampeo, comptez 20 euros par mois."],
     ["fr", "Trois formules : Starter 20 €, Growth 40 € et Pro 60 €."],
-    ["fr", "Stampeo, c'est 20 €/mois."],
+    ["fr", "Stampeo, c'est 20\u202f€/mois."],
     ["fr", "Dans nos plans, le prix démarre à 20 € par mois."],
     ["fr", "Loopy Loyalty affiche 25 $ par mois, alors que Starter est à 20 €."],
     ["fr", "Stampeo n'a pas de frais par visite. Ça démarre à 20 €."],
