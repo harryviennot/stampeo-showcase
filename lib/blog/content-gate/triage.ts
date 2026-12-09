@@ -1,4 +1,5 @@
-import { BOT_LOGIN } from "./check";
+/** The GitHub App that writes the blog. */
+export const BOT_LOGIN = "stampeo-content-bot[bot]";
 
 export interface PullRequest {
   author: string;
@@ -13,15 +14,16 @@ export interface PullRequest {
 export type Triage = { action: "pass"; message: string } | { action: "check" } | { action: "fail"; problem: string };
 
 /**
- * What the gate does with a pull request before it reads a file: anyone else's
- * passes, the bot's back-merge passes (the head is this repository's own main,
- * never a fork's branch of that name), and every other bot pull request must
- * target main and be checked.
+ * What the gate does with a pull request before it reads a file. The bot's pull
+ * requests, and any from a `content/*` branch whoever opens it, must target main
+ * and are checked; the bot's back-merge of this repository's main into dev
+ * (never a fork's branch of that name) passes; everything else passes untouched.
  */
 export function triage(pr: PullRequest): Triage {
-  if (pr.author !== BOT_LOGIN) return { action: "pass", message: "not a bot PR: nothing to check" };
+  const fromBot = pr.author === BOT_LOGIN;
+  if (!fromBot && !pr.headRef.startsWith("content/")) return { action: "pass", message: "not a bot PR: nothing to check" };
 
-  const backMerge = pr.base === "dev" && pr.headRef === "main" && pr.headRepo.toLowerCase() === pr.baseRepo.toLowerCase();
+  const backMerge = fromBot && pr.base === "dev" && pr.headRef === "main" && pr.headRepo.toLowerCase() === pr.baseRepo.toLowerCase();
   if (backMerge) return { action: "pass", message: "back-merge of main into dev: nothing to check" };
 
   if (pr.base !== "main") {

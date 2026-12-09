@@ -2,7 +2,7 @@
  * Checks a content bot's pull request: `.github/workflows/content-gate.yml` runs
  * this from the base branch, with the head fetched as data.
  *
- *   bun scripts/content-gate.ts --base-ref origin/main --pr-base main --head FETCH_HEAD --author <login> \
+ *   bun scripts/content-gate.ts --base-ref origin/main --pr-base main --head <sha> --author <login> \
  *     --head-ref <branch> --head-repo <owner/name> --base-repo <owner/name>
  */
 

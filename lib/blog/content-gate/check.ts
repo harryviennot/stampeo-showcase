@@ -5,9 +5,6 @@ import { readFrontMatter } from "./front-matter";
 import { frontMatterProblems } from "./front-matter-schema";
 import { mdxProblems } from "./mdx-allowlist";
 
-/** The GitHub App whose pull requests the gate checks; any other author passes untouched. */
-export const BOT_LOGIN = "stampeo-content-bot[bot]";
-
 export const MAX_FILES = 6;
 export const MAX_FILE_BYTES = 60 * 1024;
 
