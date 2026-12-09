@@ -1,0 +1,95 @@
+---
+title: Give customers a gift on their birthday
+description: Choose a gift that lands on each customer's card on their birthday, with a lock-screen message. They redeem it at the counter like any reward.
+type: how-to
+audience: [owner]
+keywords: [birthday, birthday reward, birthday treat, birthday offer, birthday discount, birthday coupon, birthday voucher, birthday present, birthday surprise, anniversary, happy birthday, birthday message, birthday notification, birthday push, birthday campaign, date of birth, free gift]
+screens: [/program/settings, /program/notifications]
+sources:
+  - web/src/components/program/forms/BirthdayGiftCard.tsx
+  - web/src/app/(dashboard)/program/settings/page.tsx
+  - web/messages/en/loyalty-program.json
+  - web/messages/en/notifications.json
+  - web/messages/en/customers.json
+  - backend/app/services/rewards/birthday
+  - backend/app/services/programs/notification_defaults.py
+  - backend/app/core/features.py
+  - scanner-app/src/locales/en/stamp.json
+  - showcase/components/acquisition/BirthdayGiftLine.tsx
+related: [set-your-time-zone, plans-and-limits, export-your-customer-list, roles]
+updated: 2026-12-07
+draft: true
+---
+
+Choose a gift, like a free dessert. On each customer's birthday, it appears on their card with a message on their lock screen. They show their card at the counter to get it.
+
+## Before you start
+
+- Only the owner can set up the gift.
+- Customers need a birthday on file. Your sign-up form asks for it when its **Birthday** field is **Optional** or **Required**.
+- Birthdays are the day and month only. Customers never give their year.
+
+## Set up the gift
+
+1. Open **Configuration** in the sidebar.
+2. On the **Birthday gift** card, turn on **Give a gift on their birthday**.
+3. In **What they get**, type the gift's name, for example "Free dessert".
+4. Set **Valid for**: how many days customers have to use it, from 1 to 365. It starts at 14.
+5. Select **Save changes**.
+
+If your sign-up form doesn't ask for birthdays, the card says so. Select **Ask for birthdays** to set the **Birthday** field to **Optional**. It is saved with the gift.
+
+<OpenInDashboard path="/program/settings" label="Open Configuration" />
+
+## What your customers see
+
+On their birthday, from 9am in your [business time zone](/help/set-your-time-zone), the gift appears on their card under **Your rewards**. They also get a message on their lock screen. Each customer gets one birthday gift a year.
+
+Your sign-up page shows the gift under the **Birthday** field, for example "A gift on your birthday: Free dessert".
+
+## Give the gift at the counter
+
+Scan the card as usual. The scanner app lists the gift under **Rewards to redeem**, tagged **Birthday**. Tap **Redeem**. Their stamps or points don't change.
+
+In the dashboard, the customer's page shows it as **Birthday gift**, and **Activity** says they "received a birthday gift".
+
+## Change the birthday message
+
+The message is on by default. To change it, select **Edit the message** on the **Birthday gift** card, or open **Notifications** and select **Birthday**. Both appear once a gift is saved. On Starter, the message keeps Stampeo's wording. Growth and Pro can rewrite it. Add `{{birthday_gift}}` to the text to show the gift's name. If you turn the message off, the gift still lands on the card, without a message.
+
+<Details summary="If you change or turn off the gift">
+- A new name or number of days applies to the next gifts only. Gifts already given keep theirs.
+- If you turn off **Give a gift on their birthday**, no new gifts are given. Gifts already given stay valid until they expire.
+- If you set the **Birthday** field to **Off**, no gifts are given.
+</Details>
+
+<Details summary="Birthdays added on the day, and 29 February">
+- A customer who signs up on their birthday still gets the gift that day, if it's before 9pm. The same goes for a birthday you add that day.
+- To add a birthday yourself, open the customer's page and select **Edit customer info**. Owners and admins can do this.
+- Customers born on 29 February get their gift on 28 February in other years.
+</Details>
+
+<Details summary="Take a gift back">
+Open the customer's page, find the gift in their rewards, and select **Take back**. They don't get a second gift that year, even if you change their birthday.
+</Details>
+
+<Details summary="What birthday gifts can't do">
+- The gift arrives on the birthday itself, never a few days before.
+- The gift is always an item. It can't be stamps or points.
+- Stampeo doesn't send birthday texts or emails.
+- Broadcasts can't target customers by their birthday.
+</Details>
+
+## Troubleshooting
+
+<Symptom title="A customer didn't get their gift">
+Open their page and check their birthday. If it's missing, add it with **Edit customer info**. The gift then arrives on their next birthday, or today if it's their birthday and before 9pm. No gifts are given while the **Birthday** field is **Off**. Each customer gets one gift a year, even if you took it back.
+</Symptom>
+
+<Symptom title="It says &quot;Name the gift so customers know what they get.&quot;">
+The gift has no name. Type one in **What they get**, then select **Save changes** again.
+</Symptom>
+
+<Symptom title="The Birthday message isn't in Notifications">
+It appears once the gift is saved. Turn on **Give a gift on their birthday**, name the gift, and select **Save changes**.
+</Symptom>
