@@ -10,13 +10,10 @@ import type { MDXRemoteProps } from "next-mdx-remote/rsc";
  * component map (and the client components behind it) into the test runtime.
  */
 export const blogMdxOptions: NonNullable<MDXRemoteProps["options"]> = {
-  // next-mdx-remote v6 strips every MDX expression by default — including JSX
-  // attribute expressions, so `<PointsCardStyles items={[...]} />` reached the
-  // component with items undefined. That default guards *remote, untrusted*
-  // MDX; our articles are first-party files committed to this repo, so we turn
-  // it off and keep blockDangerousJS (on by default), which still rejects eval,
-  // Function, process and friends.
-  blockJS: false,
+  // A post is data, not code: next-mdx-remote drops every `{…}` expression
+  // (comments included) and every attribute expression before compiling, and
+  // imports and exports with them.
+  blockJS: true,
   mdxOptions: {
     remarkPlugins: [remarkGfm],
     rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: "wrap" }]],

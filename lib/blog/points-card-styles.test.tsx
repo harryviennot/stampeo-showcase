@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { renderToStaticMarkup } from "react-dom/server";
 import { PointsCardStyles } from "@/components/blog/mdx/PointsCardStyles";
 import { POINTS_CARD_STYLE_VARIANTS, type PointsCardStyleVariant } from "@/components/blog/mdx/points-card-style-variants";
+import { renderEn } from "../testing/render-en";
 import { BLOG_LOCALES } from "./locales";
 
 /** The items the two posts passed as `items={[…]}` before the data moved into the component. */
@@ -30,7 +30,7 @@ describe("PointsCardStyles", () => {
   });
 
   test.each(Object.keys(POST_ITEMS) as PointsCardStyleVariant[])("%s renders every item's label and caption", (variant) => {
-    const html = renderToStaticMarkup(<PointsCardStyles variant={variant} />);
+    const html = renderEn(<PointsCardStyles variant={variant} />);
 
     for (const { label, caption } of POST_ITEMS[variant]) {
       expect(html).toContain(escapeHtml(label));
@@ -40,7 +40,7 @@ describe("PointsCardStyles", () => {
   });
 
   test("an unknown variant fails the build instead of rendering nothing", () => {
-    expect(() => renderToStaticMarkup(<PointsCardStyles variant={"nope" as PointsCardStyleVariant} />)).toThrow();
+    expect(() => renderEn(<PointsCardStyles variant={"nope" as PointsCardStyleVariant} />)).toThrow();
   });
 
   test("every post names a variant that exists and passes no items", () => {

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { serialize } from "next-mdx-remote/serialize";
+import { getAllPosts } from "./index";
+import { BLOG_LOCALES } from "./locales";
 import { blogMdxOptions } from "./mdx-options";
 
 // serialize() is what compileMDX() calls under the hood; the third argument is
@@ -42,5 +44,11 @@ describe("blogMdxOptions", () => {
 
     expect(compiled).not.toContain("TODO");
     expect(compiled).toContain("Avant");
+  });
+
+  test.each(BLOG_LOCALES)("every %s post compiles", async (locale) => {
+    for (const post of getAllPosts(locale)) {
+      expect({ slug: post.slug, compiled: (await compile(post.content)).length > 0 }).toEqual({ slug: post.slug, compiled: true });
+    }
   });
 });
