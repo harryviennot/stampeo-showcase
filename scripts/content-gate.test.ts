@@ -25,9 +25,14 @@ const branch = (name: string, change: () => void) => {
   git("commit", "-q", "-m", name);
   git("checkout", "-q", "main");
 };
-const run = (head: string, { author = BOT_LOGIN, prBase = "main" } = {}) => {
+const REPO = "stampeo/showcase";
+const run = (head: string, { author = BOT_LOGIN, prBase = "main", headRef = head, headRepo = REPO } = {}) => {
   const result = Bun.spawnSync(
-    [process.execPath, CLI, "--base-ref", "main", "--pr-base", prBase, "--head", head, "--author", author],
+    [
+      process.execPath, CLI,
+      "--base-ref", "main", "--pr-base", prBase, "--head", head, "--author", author,
+      "--head-ref", headRef, "--head-repo", headRepo, "--base-repo", REPO,
+    ],
     { cwd: repo }
   );
   return { code: result.exitCode, output: `${result.stdout}${result.stderr}` };
@@ -72,10 +77,24 @@ describe("content-gate CLI", () => {
     expect(code).toBe(1);
   });
 
-  it("fails a bot pull request whose base is not main, whatever it changes", () => {
-    const { code, output } = run("good-edit", { prBase: "content/other" });
+  it.each(["dev", "content/other"])("fails a bot pull request to %s, whatever it changes", (prBase) => {
+    const { code, output } = run("good-edit", { prBase });
 
-    expect(output).toContain("base");
+    expect(output).toContain("must target main");
+    expect(code).toBe(1);
+  });
+
+  it("lets the bot's back-merge of main into dev through without reading it", () => {
+    const { code, output } = run("no-such-branch", { prBase: "dev", headRef: "main" });
+
+    expect(output).toContain("back-merge of main into dev: nothing to check");
+    expect(code).toBe(0);
+  });
+
+  it("fails a fork's pull request from a branch named main to dev", () => {
+    const { code, output } = run("js-header", { prBase: "dev", headRef: "main", headRepo: "someone/showcase" });
+
+    expect(output).toContain("must target main");
     expect(code).toBe(1);
   });
 

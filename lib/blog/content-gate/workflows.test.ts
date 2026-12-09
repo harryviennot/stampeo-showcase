@@ -40,10 +40,17 @@ describe("content-gate.yml", () => {
   const [job] = Object.entries(workflow.jobs);
   const steps = job[1].steps;
 
-  it("runs on pull_request_target for the main branch, again when the pull request is edited", () => {
+  it("runs on pull_request_target for every base branch, again when the pull request is edited", () => {
     expect(Object.keys(workflow.on)).toEqual(["pull_request_target"]);
-    expect(workflow.on.pull_request_target.branches).toEqual(["main"]);
+    expect(workflow.on.pull_request_target.branches).toBeUndefined();
     expect(workflow.on.pull_request_target.types).toEqual(["opened", "synchronize", "reopened", "edited"]);
+  });
+
+  it("hands the gate the author, the base, the head branch and both repositories through env", () => {
+    const gate = steps.at(-1);
+
+    expect(Object.keys(gate?.env ?? {})).toEqual(["PR_AUTHOR", "PR_BASE", "PR_HEAD_REF", "PR_HEAD_REPO", "PR_BASE_REPO"]);
+    for (const flag of ["--author", "--pr-base", "--head-ref", "--head-repo", "--base-repo"]) expect(gate?.run).toContain(flag);
   });
 
   it("is one job named content-gate that never skips", () => {
