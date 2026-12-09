@@ -1,6 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { postFiles } from "../testing/blog-posts";
 import { ACCEPTED_PRICES, priceProblems, stampeoPrices } from "./blog-prices";
 
 /** A post as its lines: rows with a newline are several lines. */
@@ -150,7 +149,7 @@ describe("priceProblems", () => {
   it("keeps only accepted sentences that a post still holds and the rule still flags", () => {
     const stale = Object.entries(ACCEPTED_PRICES).flatMap(([post, { sentences }]) => {
       const [locale, file] = post.split("/");
-      const lines = readFileSync(join(import.meta.dir, "../../content/blog", locale, file), "utf8").split("\n");
+      const lines = postFiles(locale).find((post) => post.file === file)?.lines ?? [];
       const flagged = stampeoPrices(locale, lines).map((finding) => finding.sentence);
       return sentences.filter((sentence) => !flagged.includes(sentence)).map((sentence) => `${post}: ${sentence}`);
     });

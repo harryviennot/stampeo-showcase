@@ -1,8 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { PointsCardStyles } from "@/components/blog/mdx/PointsCardStyles";
 import { POINTS_CARD_STYLE_VARIANTS, type PointsCardStyleItem, type PointsCardStyleVariant } from "@/components/blog/mdx/points-card-style-variants";
+import { postFiles } from "../testing/blog-posts";
 import { renderEn } from "../testing/render-en";
 import { BLOG_LOCALES } from "./locales";
 
@@ -26,10 +25,9 @@ describe("PointsCardStyles", () => {
 
   test("every post names a variant that exists and passes no items", () => {
     const uses = BLOG_LOCALES.flatMap((locale) =>
-      readdirSync(join(import.meta.dir, "../../content/blog", locale)).flatMap((file) => {
-        const source = readFileSync(join(import.meta.dir, "../../content/blog", locale, file), "utf8");
-        return [...source.matchAll(/<PointsCardStyles\b([^>]*)\/>/g)].map(([, attributes]) => ({ file, attributes }));
-      })
+      postFiles(locale).flatMap(({ file, source }) =>
+        [...source.matchAll(/<PointsCardStyles\b([^>]*)\/>/g)].map(([, attributes]) => ({ file, attributes }))
+      )
     );
 
     expect(uses.length).toBeGreaterThan(0);
