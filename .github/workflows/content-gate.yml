@@ -1,0 +1,41 @@
+# The gate for the content bot's pull requests.
+#
+# It runs on pull_request_target so that it executes the BASE branch's code: a
+# pull request cannot edit the gate that judges it, change this workflow, or skip
+# the check. The PR head is only fetched as git data and read by scripts/content-gate.ts.
+#
+# Never add to this workflow: a checkout of the PR head (a ref or repository on
+# actions/checkout), any secret or token, a step that runs, builds or imports
+# code from the PR, or an `if:` on the job (a skipped check counts as passed).
+# lib/blog/content-gate/workflows.test.ts fails on the first three.
+name: Content gate
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  content-gate:
+    runs-on: ubuntu-latest
+    steps:
+      # The default checkout of pull_request_target is the base branch.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Fetch the pull request head as data
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head"
+      - name: Check the pull request
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_BASE: ${{ github.event.pull_request.base.ref }}
+        run: bun scripts/content-gate.ts --base-ref origin/main --pr-base "$PR_BASE" --head FETCH_HEAD --author "$PR_AUTHOR"
