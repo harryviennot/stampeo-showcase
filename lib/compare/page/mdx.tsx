@@ -12,7 +12,7 @@ import { PageSection } from "@/components/compare/PageSection";
 import { PriceCard, PriceCardPair } from "@/components/compare/PriceCard";
 import type { Side } from "@/components/compare/SideCard";
 import { Strengths, StrengthsPair } from "@/components/compare/Strengths";
-import { blogMdxOptions } from "@/lib/blog/mdx-options";
+import { comparisonMdxOptions } from "@/lib/blog/mdx-options";
 import { arrangeBody, splitVerdict } from "./body";
 import { COPY } from "./copy";
 import type { ComparisonView } from "./view";
@@ -77,7 +77,7 @@ export async function compileComparisonMDX(
   view: ViewForComponents,
 ): Promise<{ verdict: ReactNode | null; body: ReactNode }> {
   const components = comparisonComponents(view);
-  const compile = async (source: string) => (await compileMDX({ source, components, options: blogMdxOptions })).content;
+  const compile = async (source: string) => (await compileMDX({ source, components, options: comparisonMdxOptions })).content;
 
   const { verdict, rest } = splitVerdict(view.page.content);
   return {
