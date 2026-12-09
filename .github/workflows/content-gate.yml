@@ -4,6 +4,10 @@
 # pull request cannot edit the gate that judges it, change this workflow, or skip
 # the check. The PR head is only fetched as git data and read by scripts/content-gate.ts.
 #
+# It runs on every pull request, whatever its base, so no pull request can dodge it
+# by changing its base; anyone else's passes at once, and the bot's back-merge of
+# main into dev passes without a check.
+#
 # Never add to this workflow: a checkout of the PR head (a ref or repository on
 # actions/checkout), any secret or token, a step that runs, builds or imports
 # code from the PR, or an `if:` on the job (a skipped check counts as passed).
@@ -13,7 +17,6 @@ name: Content gate
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited]
-    branches: [main]
 
 permissions:
   contents: read
@@ -38,4 +41,10 @@ jobs:
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_BASE: ${{ github.event.pull_request.base.ref }}
-        run: bun scripts/content-gate.ts --base-ref origin/main --pr-base "$PR_BASE" --head FETCH_HEAD --author "$PR_AUTHOR"
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+        run: >-
+          bun scripts/content-gate.ts --base-ref origin/main --head FETCH_HEAD
+          --author "$PR_AUTHOR" --pr-base "$PR_BASE" --head-ref "$PR_HEAD_REF"
+          --head-repo "$PR_HEAD_REPO" --base-repo "$PR_BASE_REPO"

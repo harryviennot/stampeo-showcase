@@ -2,12 +2,14 @@
  * Checks a content bot's pull request: `.github/workflows/content-gate.yml` runs
  * this from the base branch, with the head fetched as data.
  *
- *   bun scripts/content-gate.ts --base-ref origin/main --pr-base main --head FETCH_HEAD --author <login>
+ *   bun scripts/content-gate.ts --base-ref origin/main --pr-base main --head FETCH_HEAD --author <login> \
+ *     --head-ref <branch> --head-repo <owner/name> --base-repo <owner/name>
  */
 
-import { BOT_LOGIN, checkContentChange, type GitReader } from "../lib/blog/content-gate/check";
+import { checkContentChange, type GitReader } from "../lib/blog/content-gate/check";
+import { triage } from "../lib/blog/content-gate/triage";
 
-const FLAGS = ["--base-ref", "--pr-base", "--head", "--author"] as const;
+const FLAGS = ["--base-ref", "--pr-base", "--head", "--author", "--head-ref", "--head-repo", "--base-repo"] as const;
 
 function readFlags(argv: string[]): Record<(typeof FLAGS)[number], string> {
   const values = Object.fromEntries(FLAGS.map((flag) => [flag, argv[argv.indexOf(flag) + 1]]));
@@ -33,15 +35,20 @@ const printable = (text: string) => text.replace(/[\u0000-\u001f\u007f]/g, (c) =
 
 function main(argv: string[]): number {
   const flags = readFlags(argv);
-  if (flags["--author"] !== BOT_LOGIN) {
-    console.log("not a bot PR: nothing to check");
+  const verdict = triage({
+    author: flags["--author"],
+    base: flags["--pr-base"],
+    headRef: flags["--head-ref"],
+    headRepo: flags["--head-repo"],
+    baseRepo: flags["--base-repo"],
+  });
+  if (verdict.action === "pass") {
+    console.log(verdict.message);
     return 0;
   }
 
   const problems =
-    flags["--pr-base"] !== "main"
-      ? [`the pull request's base is "${flags["--pr-base"]}", a content pull request must target main`]
-      : checkContentChange(flags["--base-ref"], flags["--head"], gitReader);
+    verdict.action === "fail" ? [verdict.problem] : checkContentChange(flags["--base-ref"], flags["--head"], gitReader);
 
   if (problems.length > 0) {
     const lines = problems.map(printable);
