@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ACCEPTED_PRICES, priceProblems, stampeoPrices } from "./blog-prices";
 
 /** A post as its lines: rows with a newline are several lines. */
@@ -26,6 +28,22 @@ describe("stampeoPrices", () => {
     // A sentence that continues the Stampeo one, in the same paragraph or the next.
     ["en", "Stampeo has no per-visit fees. It starts at €20 a month."],
     ["en", "Stampeo has no per-visit fees.\n\n## What it costs\n\nIt starts at €20."],
+    // Platform names do not make a price someone else's, and a vendor named after a Stampeo sentence does not either.
+    ["en", "Stampeo has no per-visit fees. For €20 a month, your card lives in Apple Wallet and Google Wallet."],
+    ["en", "Your card goes in Apple Wallet. It costs €20 a month."],
+    ["en", "An Apple Developer account costs $99 a year."],
+    ["en", "Stampeo has no per-visit fees. At €20 a month, it costs less than Loopy."],
+    ["en", "Stampeo has no per-visit fees. Loopy Loyalty lists $25 a month."],
+    ["en", "Stampeo has flat pricing. Its Starter plan is €20."],
+    // "us" and "we" speak as Stampeo; so do their French and Spanish forms.
+    ["en", "With us, it's €20."],
+    ["fr", "Chez nous, c'est 20 €."],
+    ["es", "Con nosotros son 20 €."],
+    // A price in the attributes of a component, on one line or spread over several.
+    ["en", '<StatBox value="€20" label="a month on Starter" />'],
+    ["en", '<StatBox\n  value="€20"\n  label="a month on Starter"\n/>'],
+    ["en", '<StatBox\n  value="€20"\n  label="every month"\n/>'],
+    ["fr", '<StatBox\n  value="20 €"\n  label="par mois, plan Starter"\n/>'],
     // A subject that is only a plan noun, or a recurring price that names nobody.
     ["en", "Plans start at €20 a month."],
     ["en", "Pricing: from $20."],
@@ -80,16 +98,22 @@ describe("stampeoPrices", () => {
     ["es", "El cartón son entre 30 y 80 € por tanda de 500, repetidos varias veces al año."],
     // Stampeo without an amount, or an amount in a sentence that names a vendor.
     ["en", "Stampeo gives every new business a 14-day free trial, with no card required."],
-    ["en", "Stampeo charges no per-customer or per-visit fees. Loopy Loyalty lists $25 a month."],
+    ["en", "Stampeo charges no per-customer or per-visit fees. Loopy Loyalty lists its Starter plan at $25."],
     ["en", "Pricing: see the [pricing page](/us/pricing) for what each Starter, Growth and Pro plan costs today."],
     ["en", "Pro adds scheduled broadcasts and one year of analytics history."],
     ["en", "| | Loopy | Stampeo |\n|---|---|---|\n| Free trial | 15 days | 14 days |"],
     ["fr", "Stampeo offre 14 jours gratuits, sans carte bancaire, puis un plan Starter, Growth ou Pro sans engagement."],
-    ["fr", "Chez Stampeo, aucun frais par client. Les cartes papier chez Avery coûtent 50 €."],
-    ["es", "En Stampeo no hay comisión por cliente. Loopy Loyalty cobra 25 $ al mes."],
+    ["fr", "Chez Stampeo, aucun frais par client. Loopy Loyalty affiche son plan Starter à 25 $."],
+    ["es", "En Stampeo no hay comisión por cliente. Loopy Loyalty muestra su plan Starter a 25 $."],
     ["es", "Los precios actuales están en la [página de precios](/es/pricing): Starter, Growth y Pro."],
   ])("%s: leaves %p alone", (locale, text) => {
     expect(flagged(locale, text)).toEqual([]);
+  });
+
+  it("reads a tag spread over lines as the line it starts on", () => {
+    expect(flagged("en", 'Intro.\n\n<StatBox\n  value="€20"\n  label="a month on Starter"\n/>\n\nAfter.')).toEqual([
+      { line: 3, sentence: expect.stringContaining('value="€20"') },
+    ]);
   });
 
   it("names the line of each finding", () => {
@@ -106,7 +130,7 @@ describe("stampeoPrices", () => {
 describe("priceProblems", () => {
   it("names each unaccepted finding by post and line", () => {
     expect(priceProblems("en/a-post.mdx", ["Intro.", "Stampeo starts at $20 a month."])).toEqual([
-      "en/a-post.mdx:2: Stampeo starts at $20 a month.",
+      "content/blog/en/a-post.mdx:2: Stampeo starts at $20 a month.",
     ]);
   });
 
@@ -121,5 +145,15 @@ describe("priceProblems", () => {
 
   it("gives every accepted price a reason", () => {
     for (const { why } of Object.values(ACCEPTED_PRICES)) expect(why.length).toBeGreaterThan(10);
+  });
+
+  it("keeps only accepted sentences that a post still holds and the rule still flags", () => {
+    const stale = Object.entries(ACCEPTED_PRICES).flatMap(([post, { sentences }]) => {
+      const [locale, file] = post.split("/");
+      const lines = readFileSync(join(import.meta.dir, "../../content/blog", locale, file), "utf8").split("\n");
+      const flagged = stampeoPrices(locale, lines).map((finding) => finding.sentence);
+      return sentences.filter((sentence) => !flagged.includes(sentence)).map((sentence) => `${post}: ${sentence}`);
+    });
+    expect(stale).toEqual([]);
   });
 });
