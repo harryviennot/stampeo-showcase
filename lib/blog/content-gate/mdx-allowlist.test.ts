@@ -1,0 +1,64 @@
+import { describe, expect, it } from "bun:test";
+import { mdxProblems } from "./mdx-allowlist";
+
+describe("mdxProblems", () => {
+  it.each([
+    ["plain markdown", "# A title\n\nSome *text*, a list:\n\n- one\n- two\n"],
+    ["a table", "| a | b |\n|---|---|\n| 1 | 2 |\n"],
+    ["a relative link and an https link", "[a](/en/blog/post) and [b](https://example.org/x?y=1) and ![c](/img/c.png)\n"],
+    ["a reference link to an https URL", "[a][1]\n\n[1]: https://example.org\n"],
+    ["a comment", "Text {/* TODO: link the cost post */} more.\n\n{/* another */}\n"],
+    ["a component with string attributes", '<InfoBox type="tip" title="A tip">\nBody\n</InfoBox>\n'],
+    ["every allowed component", [
+      '<FAQItem question="Q?">\nA.\n</FAQItem>',
+      '<StatBox value="34%" label="finished the card" />',
+      '<CallToAction title="Try it" buttonText="Start" href="/onboarding" />',
+      "<Highlight>Key point</Highlight>",
+      '<PointsCardStyles variant="balance-styles-en" />',
+    ].join("\n\n") + "\n"],
+    ["a component inside a component", '<FAQItem question="Q?">\nSee <Highlight>this</Highlight> and [a post](/en/blog/x).\n</FAQItem>\n'],
+  ])("lets %s through", (_case, body) => {
+    expect(mdxProblems(body)).toEqual([]);
+  });
+
+  it.each([
+    ["a raw HTML element", '<iframe src="https://example.org"></iframe>\n', "<iframe>"],
+    ["a script element", "<script>alert(1)</script>\n", "<script>"],
+    ["a lowercase element around markdown", "<div>\n\ntext\n\n</div>\n", "<div>"],
+    ["a fragment", "<>text</>\n", "fragment"],
+    ["a component that is not allowed", '<ImageWithCaption src="/a.png" />\n', "<ImageWithCaption>"],
+    ["a dynamic import", '{import("node:child_process")}\n', "expression"],
+    ["an expression in the text", "Sum: {1 + 1}\n", "expression"],
+    ["code hidden after a comment", "{/* a */ alert(1) /* b */}\n", "expression"],
+    ["an import", 'import x from "node:fs"\n\nText\n', "import or export"],
+    ["an export", "export const x = 1\n\nText\n", "import or export"],
+    ["an attribute expression", '<InfoBox type="tip" title={"a"}>x</InfoBox>\n', "string"],
+    ["a spread attribute", "<InfoBox {...props}>x</InfoBox>\n", "string"],
+    ["a bare attribute", "<InfoBox collapsed>x</InfoBox>\n", "string"],
+    ["an attribute the component does not take", '<InfoBox onClick="x">y</InfoBox>\n', "onClick"],
+    ["an object prop on PointsCardStyles", '<PointsCardStyles items={[{ style: "big_point" }]} />\n', "string"],
+    ["a javascript: link", "[a](javascript:alert(1))\n", "javascript:"],
+    ["a javascript: link spelled with an entity", "[a](java&#115;cript:alert(1))\n", "javascript:"],
+    ["a data: link", "[a](data:text/html,x)\n", "data:"],
+    ["an http link", "[a](http://example.org)\n", "http://"],
+    ["a mailto link", "[a](mailto:x@example.org)\n", "mailto:"],
+    ["a protocol-relative link", "[a](//example.org)\n", "//example.org"],
+    ["a backslash link", "[a](/\\example.org)\n", "example.org"],
+    ["an anchor-only link", "[a](#top)\n", "#top"],
+    ["a javascript: image", "![a](javascript:alert(1))\n", "javascript:"],
+    ["a javascript: reference", "[a][1]\n\n[1]: javascript:alert(1)\n", "javascript:"],
+    ["a javascript: href on a component", '<CallToAction title="a" buttonText="b" href="javascript:alert(1)" />\n', "javascript:"],
+    ["an element nested in an allowed component", '<FAQItem question="Q?"><iframe /></FAQItem>\n', "<iframe>"],
+    ["an HTML comment", "<!-- hidden -->\n", "parse"],
+    ["an unclosed component", '<InfoBox type="tip">text\n', "parse"],
+  ])("refuses %s", (_case, body, mention) => {
+    const problems = mdxProblems(body);
+
+    expect(problems.length).toBeGreaterThan(0);
+    expect(problems.join("\n")).toContain(mention);
+  });
+
+  it("numbers the line of a problem from the line the body starts on", () => {
+    expect(mdxProblems("Fine.\n\n<iframe />\n", 10)).toEqual([expect.stringContaining("line 12")]);
+  });
+});
