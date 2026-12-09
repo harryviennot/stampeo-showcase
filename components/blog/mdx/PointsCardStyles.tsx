@@ -18,8 +18,8 @@ import { POINTS_CARD_STYLE_VARIANTS, type PointsCardStyleVariant } from "./point
  * ```
  */
 export function PointsCardStyles({ variant }: { variant: PointsCardStyleVariant }) {
+  if (!Object.hasOwn(POINTS_CARD_STYLE_VARIANTS, variant)) throw new Error(`PointsCardStyles: unknown variant "${variant}"`);
   const items = POINTS_CARD_STYLE_VARIANTS[variant];
-  if (!items) throw new Error(`PointsCardStyles: unknown variant "${variant}"`);
 
   const resolved = items
     .map((item) => ({

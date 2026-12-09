@@ -12,7 +12,7 @@ import { PageSection } from "@/components/compare/PageSection";
 import { PriceCard, PriceCardPair } from "@/components/compare/PriceCard";
 import type { Side } from "@/components/compare/SideCard";
 import { Strengths, StrengthsPair } from "@/components/compare/Strengths";
-import { comparisonMdxOptions } from "@/lib/blog/mdx-options";
+import { comparisonMdxOptions } from "./mdx-options";
 import { arrangeBody, splitVerdict } from "./body";
 import { COPY } from "./copy";
 import type { ComparisonView } from "./view";
