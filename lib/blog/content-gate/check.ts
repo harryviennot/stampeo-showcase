@@ -2,6 +2,7 @@ import { BLOG_LOCALES } from "../locales";
 import { priceProblems } from "../../plans/blog-prices";
 import { parseRawDiff, type Change } from "./diff";
 import { readFrontMatter } from "./front-matter";
+import { frontMatterProblems } from "./front-matter-schema";
 import { mdxProblems } from "./mdx-allowlist";
 
 /** The GitHub App whose pull requests the gate checks; any other author passes untouched. */
@@ -34,8 +35,19 @@ function changeProblem({ status, oldMode, newMode, paths }: Change): string | un
   return undefined;
 }
 
+/** The header of the post at the base, when it has one: `featured` may not move from it. */
+function baseHeader(base: string, path: string, reader: GitReader): Record<string, unknown> | undefined {
+  try {
+    const header = readFrontMatter(new TextDecoder().decode(reader.readFile(base, path)));
+    return "data" in header ? header.data : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** What is wrong inside one post, as lines that start with the post's path. */
-function postProblems(path: string, head: string, reader: GitReader): string[] {
+function postProblems(change: Change, base: string, head: string, reader: GitReader): string[] {
+  const path = change.paths[0];
   const bytes = reader.readFile(head, path);
   if (bytes.length > MAX_FILE_BYTES) return [`${path}: ${bytes.length} bytes, the limit is ${MAX_FILE_BYTES}`];
 
@@ -50,7 +62,10 @@ function postProblems(path: string, head: string, reader: GitReader): string[] {
   if ("problem" in header) return [`${path}: front matter: ${header.problem}`];
 
   const post = path.replace(/^content\/blog\//, "");
+  const locale = post.split("/")[0];
+  const previous = change.status === "M" ? baseHeader(base, path, reader) : undefined;
   return [
+    ...frontMatterProblems(header.data, locale, previous).map((problem) => `${path}: front matter: ${problem}`),
     ...mdxProblems(header.body, header.bodyLine).map((problem) => `${path}: ${problem}`),
     ...priceProblems(post, text.split("\n")),
   ];
@@ -69,6 +84,6 @@ export function checkContentChange(base: string, head: string, reader: GitReader
 
   return changes.flatMap((change) => {
     const problem = changeProblem(change);
-    return problem ? [problem] : postProblems(change.paths[0], head, reader);
+    return problem ? [problem] : postProblems(change, base, head, reader);
   });
 }
