@@ -16,8 +16,12 @@ describe("stampeoPrices", () => {
     ["en", "Pro is priced at 60 USD, billed monthly."],
     ["en", "We charge $20 a month. Our plans start at $20 a month."],
     ["en", "answer: \"Stampeo charges $20 a month after a 14-day free trial.\""],
-    // A vendor's name does not exempt a bare plan name: only "its / their / 's" does.
+    // A vendor's name does not exempt a bare plan name: only "its / their / 's" does (see the rows that leave it alone).
+    ["en", "The Starter plan is $25."],
+    ["fr", "Le plan Starter est à 25 $."],
+    ["es", "El plan Starter cuesta 25 $."],
     ["en", "Loopy Loyalty starts at $25 a month, while Starter is €20."],
+    ["en", "It's Starter at $20."],
     ["en", "Stamp Me. $49/month Lite, $79/month Pro, $199/month Elite."],
     // A sentence that continues the Stampeo one, in the same paragraph or the next.
     ["en", "Stampeo has no per-visit fees. It starts at €20 a month."],
@@ -54,12 +58,12 @@ describe("stampeoPrices", () => {
 
   it.each([
     // "its / their / 's" alone decides that a plan is someone else's: no vendor is named in these rows.
-    ["en", "Its Starter plan is $25 a month."],
-    ["en", "Their Pro tier is $79 a month."],
-    ["fr", "Son plan Starter est à 25 $ par mois."],
-    ["fr", "Leur formule Pro coûte 79 $ par mois."],
-    ["es", "Su plan Starter cuesta 25 $ al mes."],
-    ["es", "Sus planes Pro cuestan 79 $ al mes."],
+    ["en", "Its Starter plan is $25."],
+    ["en", "Their Pro tier is $79."],
+    ["fr", "Son plan Starter est à 25 $."],
+    ["fr", "Leur formule Pro coûte 79 $."],
+    ["es", "Su plan Starter cuesta 25 $."],
+    ["es", "Sus planes Pro cuestan 79 $."],
     // A vendor's own prices, in the sentence or in the paragraph about it.
     ["en", "Loopy Loyalty lists its Starter plan at $25 a month, billed monthly."],
     ["en", "Square Loyalty's Pro tier is $75 a month."],
