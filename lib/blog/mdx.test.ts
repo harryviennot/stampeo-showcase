@@ -16,6 +16,10 @@ describe("blogMdxOptions", () => {
     expect(compiled).toContain("Astuce");
   });
 
+  test("keeps a CallToAction that leads to a page of the site", async () => {
+    expect(await compile('<CallToAction title="Start" buttonText="Go" href="/onboarding" />\n')).toContain("/onboarding");
+  });
+
   test("keeps a relative image and an https link", async () => {
     const compiled = await compile("![a](/img/a.png) and [b](https://example.org)\n");
 
@@ -37,6 +41,7 @@ describe("blogMdxOptions", () => {
     ["an attribute that is not on the list", '<InfoBox onClick="x">y</InfoBox>'],
     ["an image from another site", "![a](https://example.org/a.png)"],
     ["a javascript: link", "[a](javascript:alert(1))"],
+    ["a CallToAction that leads to another site", '<CallToAction title="a" buttonText="b" href="https://evil.example/x" />'],
     ["an assignment in the text", "Texte {globalThis.__ran = true}"],
     ["a dynamic import in the text", '{import("node:child_process")}'],
     ["a call in an attribute", '<InfoBox title={eval("1+1")} />'],
