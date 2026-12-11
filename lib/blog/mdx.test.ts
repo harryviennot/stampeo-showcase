@@ -41,6 +41,7 @@ describe("blogMdxOptions", () => {
     ["an attribute that is not on the list", '<InfoBox onClick="x">y</InfoBox>'],
     ["an image from another site", "![a](https://example.org/a.png)"],
     ["a javascript: link", "[a](javascript:alert(1))"],
+    ["a link whose address is written with a character reference", "[a](https&#58;//evil.example)"],
     ["a CallToAction that leads to another site", '<CallToAction title="a" buttonText="b" href="https://evil.example/x" />'],
     ["an assignment in the text", "Texte {globalThis.__ran = true}"],
     ["a dynamic import in the text", '{import("node:child_process")}'],
