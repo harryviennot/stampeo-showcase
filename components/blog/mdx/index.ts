@@ -12,7 +12,7 @@ import { PointsCardStyles } from "./PointsCardStyles";
 export const mdxComponents: MDXComponents = {
   h2: (props) => Heading({ level: 2, ...props }),
   h3: (props) => Heading({ level: 3, ...props }),
-  a: (props) => BlogLink({ ...props, nofollowOutside: true }),
+  a: BlogLink,
   CallToAction,
   InfoBox,
   ImageWithCaption,

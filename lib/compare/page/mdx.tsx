@@ -30,7 +30,7 @@ function comparisonComponents(view: ViewForComponents): MDXComponents {
 
   return {
     ...blogComponents,
-    a: (props: ComponentProps<"a">) => <BlogLink {...props} trackAs="comparison_link" />,
+    a: (props: ComponentProps<"a">) => <BlogLink {...props} trackAs="comparison_link" nofollowOutside={false} />,
     Fact: ({ id }: { id: string }) => <Fact id={id} view={view} />,
     PageSection,
     ChooseIf: ({ side, title, children }: { side: Side; title?: string; children?: ReactNode }) => (

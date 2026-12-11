@@ -14,12 +14,12 @@ import { blogLinkLocation, isDirectContactHref } from "@/lib/cta/taxonomy";
 export function BlogLink({
   href,
   trackAs: signupAs = "blog_link",
-  nofollowOutside = false,
+  nofollowOutside = true,
   ...props
 }: ComponentProps<"a"> & {
   /** Where a link to the signup page is reported from, for pages that reuse this link. */
   trackAs?: Extract<CTALocation, "blog_link" | "comparison_link">;
-  /** Mark links to other sites `nofollow ugc noopener`: the blog's posts do, the comparison pages do not. */
+  /** Mark links to other sites `nofollow ugc noopener`. The blog's posts do; the comparison pages turn it off. */
   nofollowOutside?: boolean;
 }) {
   if (href !== undefined && isDirectContactHref(href)) {

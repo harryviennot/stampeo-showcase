@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import type { ComponentProps, ComponentType } from "react";
-import { BlogLink } from "@/components/blog/mdx/BlogLink";
 import { mdxComponents } from "@/components/blog/mdx";
 import { getPostBySlug } from "./index";
 import { compileBlogMDX } from "./mdx";
+import { compileComparisonMDX } from "../compare/page/mdx";
 import { renderEn } from "../testing/render-en";
 
 /** The `a` a blog post's markdown links render through. */
@@ -33,8 +33,13 @@ describe("a link in a blog post", () => {
     expect(renderEn(<PostLink href="https://example.org/study">a source</PostLink>)).not.toContain("target=");
   });
 
-  test("the comparison pages, which render the same link without the blog's flag, keep their external links as written", () => {
-    expect(rel(renderEn(<BlogLink href="https://example.org/source">a source</BlogLink>))).toBeUndefined();
+  test("the comparison pages, which turn it off, keep their links to other sites as written", async () => {
+    const view = { page: { market: "us", content: "A [source](https://example.org/source) link." }, competitor: { name: "Acme" }, stampeo: {} };
+    const { verdict } = await compileComparisonMDX(view as never);
+    const html = renderEn(verdict);
+
+    expect(html).toContain('href="https://example.org/source"');
+    expect(rel(html)).toBeUndefined();
   });
 
   test("a live post's outside link reaches the HTML with the rel", async () => {
