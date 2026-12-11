@@ -1,11 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { routing } from "@/i18n/routing";
 import { BENCHMARK, sourceLine } from "./benchmark";
 import { BLOG_LOCALES } from "../blog/locales";
 import { PLAN_FACTS, PLAN_NAMES, planMessageArgs, tiersWhere } from "./plan-facts";
 import { FEATURE_CATEGORIES } from "../pricing-features";
+import { postFiles } from "../testing/blog-posts";
 import { catalogFiles, catalogStrings, loadCatalog, strictTranslator } from "../testing/catalogs";
 import { CARD_NEEDED, MONTH_TRIAL, type ClaimLocale } from "../testing/copy-claims";
 
@@ -25,9 +24,6 @@ import { CARD_NEEDED, MONTH_TRIAL, type ClaimLocale } from "../testing/copy-clai
  *   feature page and some posts still describe it as live.
  */
 
-const ROOT = join(import.meta.dir, "..", "..");
-const BLOG = join(ROOT, "content", "blog");
-
 interface Passage {
   where: string;
   text: string;
@@ -38,14 +34,6 @@ function messagePassages(locale: string): Passage[] {
   return catalogFiles(locale).flatMap((file) =>
     catalogStrings(loadCatalog(locale, file), `${locale}/${file}::`),
   );
-}
-
-/** Every post of a locale with its lines, frontmatter included. */
-function postFiles(locale: string): Array<{ file: string; lines: string[] }> {
-  if (!(BLOG_LOCALES as readonly string[]).includes(locale)) return [];
-  return readdirSync(join(BLOG, locale))
-    .filter((f) => f.endsWith(".mdx"))
-    .map((file) => ({ file, lines: readFileSync(join(BLOG, locale, file), "utf8").split("\n") }));
 }
 
 /** Every line of every post, as `locale/slug.mdx:line`. */
