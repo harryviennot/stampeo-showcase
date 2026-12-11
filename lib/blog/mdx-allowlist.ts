@@ -1,13 +1,13 @@
 import { POINTS_CARD_STYLE_VARIANTS } from "../../components/blog/mdx/points-card-style-variants";
 
-/** Free text, a link target, or one of a fixed set of values. */
-type AttributeRule = "text" | "url" | readonly string[];
+/** Free text, a path on this site, or one of a fixed set of values. */
+type AttributeRule = "text" | "path" | readonly string[];
 
 /** The components a blog post may use, each with the string attributes it takes. */
 const COMPONENTS = new Map<string, ReadonlyMap<string, AttributeRule>>([
   ["FAQItem", new Map<string, AttributeRule>([["question", "text"]])],
   ["StatBox", new Map<string, AttributeRule>([["value", "text"], ["label", "text"]])],
-  ["CallToAction", new Map<string, AttributeRule>([["title", "text"], ["buttonText", "text"], ["href", "url"]])],
+  ["CallToAction", new Map<string, AttributeRule>([["title", "text"], ["buttonText", "text"], ["href", "path"]])],
   ["Highlight", new Map()],
   ["InfoBox", new Map<string, AttributeRule>([["type", ["tip", "info", "warning"]], ["title", "text"]])],
   ["PointsCardStyles", new Map<string, AttributeRule>([["variant", Object.keys(POINTS_CARD_STYLE_VARIANTS)]])],
@@ -75,7 +75,9 @@ export function allowlistProblems(tree: unknown, firstLine = 1): string[] {
       }
       const rule = rules.get(attribute.name ?? "");
       if (rule === undefined) report(node, `<${node.name}> does not take the attribute ${attribute.name}`);
-      else if (rule === "url") checkLink(node, value);
+      else if (rule === "path") {
+        if (!PATH.test(value)) report(node, `<${node.name}> ${attribute.name} "${value}" must be a site path starting with /, not another address`);
+      }
       else if (typeof rule !== "string" && !rule.includes(value)) {
         report(node, `<${node.name}> ${attribute.name} is "${value}", one of ${rule.join(", ")} is expected`);
       }
