@@ -2,23 +2,23 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import type { MDXRemoteProps } from "next-mdx-remote/rsc";
+import { remarkMdxAllowlist } from "./mdx-allowlist";
+
+/** The plugins the blog and the comparison pages share. */
+export const sharedMdxOptions = {
+  remarkPlugins: [remarkGfm],
+  rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: "wrap" }]],
+} satisfies NonNullable<MDXRemoteProps["options"]>["mdxOptions"];
 
 /**
- * Compile options shared by the blog MDX pipeline.
+ * Compile options of the blog, kept apart from mdx.ts so tests can assert on
+ * them without pulling the whole component map into the test runtime.
  *
- * Kept apart from mdx.ts so tests can assert on them without pulling the whole
- * component map (and the client components behind it) into the test runtime.
+ * A post is data, not code: the allowlist plugin throws on any element,
+ * attribute, expression, import or URL the content gate refuses, and
+ * next-mdx-remote drops what is left of them (`blockJS`) in case one gets by.
  */
 export const blogMdxOptions: NonNullable<MDXRemoteProps["options"]> = {
-  // next-mdx-remote v6 strips every MDX expression by default — including JSX
-  // attribute expressions, so `<PointsCardStyles items={[...]} />` reached the
-  // component with items undefined. That default guards *remote, untrusted*
-  // MDX; our articles are first-party files committed to this repo, so we turn
-  // it off and keep blockDangerousJS (on by default), which still rejects eval,
-  // Function, process and friends.
-  blockJS: false,
-  mdxOptions: {
-    remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: "wrap" }]],
-  },
+  blockJS: true,
+  mdxOptions: { ...sharedMdxOptions, remarkPlugins: [...sharedMdxOptions.remarkPlugins, remarkMdxAllowlist] },
 };

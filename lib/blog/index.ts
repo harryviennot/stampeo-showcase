@@ -1,8 +1,7 @@
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
 import readingTime from "reading-time";
-import { matterOptions } from "../frontmatter";
+import { parseFrontMatter } from "../frontmatter";
 import type { BlogPost, BlogPostMeta } from "./types";
 
 const CONTENT_DIR = path.join(process.cwd(), "content/blog");
@@ -21,7 +20,7 @@ export function getPostBySlug(
   if (!fs.existsSync(filePath)) return null;
 
   const source = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(source, matterOptions);
+  const { data, content } = parseFrontMatter(source);
 
   return {
     title: data.title,
@@ -51,7 +50,7 @@ export function getAllPosts(locale: string): BlogPostMeta[] {
   const posts = files.map((file) => {
     const slug = file.replace(/\.mdx$/, "");
     const source = fs.readFileSync(path.join(dir, file), "utf-8");
-    const { data, content } = matter(source, matterOptions);
+    const { data, content } = parseFrontMatter(source);
 
     return {
       title: data.title,

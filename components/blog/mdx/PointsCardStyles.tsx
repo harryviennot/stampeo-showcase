@@ -1,33 +1,26 @@
 import { WalletCard } from "@/components/card/WalletCard";
 import { ScaledCardWrapper } from "@/components/card/ScaledCardWrapper";
 import { POINTS_SAMPLES } from "@/lib/loyalty-samples";
-import type { PointsStripStyle } from "@/lib/types/design";
-
-/** One column of the grid: a real points card plus the copy that names it.
- *  `label` and `caption` come from the MDX, not from i18n — the blog engine is
- *  per-language, so the article supplies its own wording. */
-export interface PointsCardStyleItem {
-  style: PointsStripStyle;
-  label: string;
-  caption?: string;
-}
+import { POINTS_CARD_STYLE_VARIANTS, type PointsCardStyleVariant } from "./points-card-style-variants";
 
 /**
  * Shows the points balance display styles side by side, rendered with the same
- * <WalletCard> the product and the card-design page use — so a blog post can
+ * <WalletCard> the product and the card-design page use, so a blog post can
  * never drift from what an owner actually gets.
  *
- * Cards come from POINTS_SAMPLES (the hand-designed fictional brands); this
- * picks the first sample matching each requested style. A style with no sample
- * is skipped rather than rendered empty.
+ * A post names the grid it wants; the items live in `points-card-style-variants.ts`.
+ * Cards come from POINTS_SAMPLES (the hand-designed fictional brands): the first
+ * sample matching each style. A style with no sample is skipped rather than
+ * rendered empty, and an unknown variant throws so the build fails.
  *
  * ```mdx
- * <PointsCardStyles items={[
- *   { style: "big_point", label: "Grand chiffre", caption: "..." },
- * ]} />
+ * <PointsCardStyles variant="balance-styles-en" />
  * ```
  */
-export function PointsCardStyles({ items }: { items: PointsCardStyleItem[] }) {
+export function PointsCardStyles({ variant }: { variant: PointsCardStyleVariant }) {
+  if (!Object.hasOwn(POINTS_CARD_STYLE_VARIANTS, variant)) throw new Error(`PointsCardStyles: unknown variant "${variant}"`);
+  const items = POINTS_CARD_STYLE_VARIANTS[variant];
+
   const resolved = items
     .map((item) => ({
       item,
