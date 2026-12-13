@@ -100,7 +100,7 @@ None found. The blog (https://winstamp.com/blog) lists five general loyalty-stra
 - Multi-location below the top plan: up to 5 locations on Plus and up to 20 on Premium, with a quote beyond that (`locations.multiple`). In Stampeo, multi-location is on Pro only, with no cap (STAMPEO.md §6).
 - 20 app languages, including Finnish, German, Italian and Japanese (`languages`); Stampeo covers French, English, Spanish and Polish (STAMPEO.md §1).
 - A customer app that gathers cards from many businesses and has 4.1K ratings at 4.9, so customers who already use WinStamp at other shops have the app installed (`card.where`, `size.app_rating.customer`).
-- Birthday rewards (`rewards.extras`); Stampeo has no automated birthday rewards (STAMPEO.md §8).
+- Birthday rewards (`rewards.extras`). Stampeo gives an automatic birthday gift on every plan (one item, on the birthday, with a lock-screen notification; STAMPEO.md §6); it has no birthday targeting for broadcasts and no birthday SMS or email.
 - Several loyalty programs per business (`program.multiple`); Stampeo runs one program per business (STAMPEO.md §6).
 - Customer feedback collected in the app (`feedback`); not in STAMPEO.md.
 - Stamps tracked by date and by employee in Statistics on every plan (`stats.staff`). Stampeo names who made each scan in the Activity feed on every plan, and shows each member's last scan and all-time scans on Growth and Pro (STAMPEO.md §5).
@@ -120,14 +120,14 @@ From STAMPEO.md §8:
 - No geofencing yet.
 - One loyalty program per business; no card design per location.
 - Multi-location only on Pro; no broadcasts on Starter; no permanent free tier.
-- No automatic birthday messages or rewards.
+- No birthday targeting for broadcasts and no birthday SMS or email. Stampeo does give an automatic birthday gift on every plan: one item, on the birthday, with a lock-screen notification (STAMPEO.md §6).
 - Interface languages limited to French, English, Spanish and Polish.
 
 ## Draft verdict (for Harry's gate)
 - **Choose WinStamp if:**
   - You have up to 20 locations and want a plan priced by location count, and your customers are happy to use a loyalty app.
   - Your customers already use the WinStamp app, or you need an app language Stampeo does not offer.
-  - You want several loyalty programs in one business, or birthday rewards.
+  - You want several loyalty programs in one business.
   - You prefer to pay through your Apple or Google account.
 - **Choose Stampeo if:**
   - You want customers to add the card to Apple Wallet or Google Wallet from a QR code, with no app and no account.

@@ -30,7 +30,7 @@ const EVERY_PLAN: Record<string, RegExp> = {
 describe("plan facts", () => {
   it("summarises each plan in plain English", () => {
     expect(planSummary("starter")).toBe(
-      "stamps or points, up to 5 levels, 2 team members (owner + 1), 8 broadcasts per month, single location, 30 days of analytics history, a visits chart and analytics highlights"
+      "stamps or points, up to 5 levels, automatic birthday gifts, 2 team members (owner + 1), 8 broadcasts per month, single location, 30 days of analytics history, a visits chart and analytics highlights"
     );
     expect(planSummary("growth")).toContain("unlimited broadcasts");
     expect(planSummary("growth")).not.toMatch(/advanced|schedul|multiple locations|geofencing/);
@@ -673,6 +673,35 @@ describe("the landing FAQ and the feature copy state the Analytics plan facts", 
           plans: tiersWhere((f) => f.analyticsHistoryDays !== PLAN_FACTS.starter.analyticsHistoryDays),
         });
       }
+    });
+  }
+});
+
+describe("the birthday gift on the pricing page", () => {
+  const loyaltyRows = FEATURE_CATEGORIES.find((category) => category.key === "loyalty")!.rows;
+  const row = loyaltyRows.find((r) => r.key === "birthdayGift");
+
+  it("is a row of the loyalty group, right after reward expiry", () => {
+    const keys = loyaltyRows.map((r) => r.key);
+    expect(keys.indexOf("birthdayGift")).toBe(keys.indexOf("rewardExpiry") + 1);
+  });
+
+  it("reads as the plan facts say: a tick on every plan, as backend rewards.birthday has it", () => {
+    expect(TIERS.map((tier) => row?.[tier])).toEqual(
+      TIERS.map((tier) => (PLAN_FACTS[tier].birthdayGift ? "check" : "cross"))
+    );
+    expect(availability((f) => f.birthdayGift)).toBe("every plan");
+  });
+
+  it("is in the plan summary quoted by llms.txt and the Offers, on each plan that has it", () => {
+    expect(TIERS.map((tier) => planFactLines(tier).includes("automatic birthday gifts"))).toEqual(
+      TIERS.map((tier) => PLAN_FACTS[tier].birthdayGift)
+    );
+  });
+
+  for (const locale of routing.locales) {
+    it(`${locale}: the row is named`, () => {
+      expect(loadCatalog(locale, "pricing.json").pricingPage.comparison.rows.birthdayGift?.label).toBeTruthy();
     });
   }
 });

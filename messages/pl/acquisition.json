@@ -23,6 +23,7 @@
       "birthdayDay": "Dzień",
       "birthdayMonth": "Miesiąc",
       "birthdayHint": "Tylko dzień i miesiąc. O rok nigdy nie pytamy.",
+      "birthdayGift": "Na urodziny czeka na ciebie upominek: <b>{gift}</b>",
       "birthdayIncomplete": "Wybierz dzień i miesiąc",
       "fieldRequired": "To pole jest wymagane",
       "numberInvalid": "Wpisz liczbę",
