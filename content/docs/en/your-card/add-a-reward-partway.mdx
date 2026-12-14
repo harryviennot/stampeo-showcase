@@ -3,13 +3,17 @@ title: Add a reward partway through your stamp card
 description: Give a smaller reward before the card is full, like 50% off at stamp 5 and a free drink at stamp 10. Customers keep their stamps.
 type: how-to
 audience: [owner]
-keywords: [halfway reward, midway reward, middle reward, second reward, two rewards, multiple rewards, reward tiers, tiered rewards, reward ladder, bonus reward, intermediate reward, discount halfway, half price, 50% off, small reward, reward at stamp 5]
+keywords: [halfway reward, midway reward, middle reward, second reward, two rewards, multiple rewards, reward tiers, tiered rewards, reward ladder, bonus reward, intermediate reward, discount halfway, half price, 50% off, small reward, reward at stamp 5, use reward immediately, apply automatically, reward expiry, time limit, expire]
 screens: [/program/settings]
 sources:
   - web/src/components/program/forms/PartwayRewardsEditor.tsx
   - web/src/components/program/forms/StackableRewardsField.tsx
   - web/src/app/(dashboard)/program/settings/page.tsx
   - web/src/lib/program/partway-rewards.ts
+  - web/src/components/program/forms/PartwayUseRow.tsx
+  - backend/app/services/programs/auto_apply.py
+  - backend/app/services/programs/reward_use.py
+  - scanner-app/src/components/confirmation/AppliedRewardsBanner.tsx
   - web/messages/en/loyalty-program.json
   - backend/app/services/programs/stamp_ladder.py
   - backend/app/services/programs/ladder_write.py
@@ -33,17 +37,28 @@ Give customers something before their card is full. For example, 50% off a drink
 2. Under **Reward**, select **Add a reward partway**.
 3. In **At stamp**, type the stamp that gives it, for example 5.
 4. Type its name, for example "50% off a drink".
-5. Select **Save changes**.
+5. Under **Use it**, choose when it's used (see below).
+6. Select **Save changes**.
 
 <OpenInDashboard path="/program/settings" label="Open Configuration" />
 
 The stamps at the top of the page show a gift on every stamp that gives a reward. **Stackable rewards** turns on and stays on, so the card keeps going after the first reward.
 
+## Choose when it's used
+
+- **Now**: the scan that reaches the stamp uses the reward on the spot. The scanner app shows **Give 50% off a drink now** so your employee hands it over.
+- **Within 14 days**: the customer keeps it for the number of days you set in **Days to use it**. This option is on Growth and Pro.
+- **Anytime**: the customer keeps it with no time limit. This is the default.
+
+<Details summary="When &quot;Now&quot; keeps the reward instead">
+A stamp added from the dashboard, or a scan from a scanner app older than version 2.4.0, can't hand the reward over. The customer keeps it instead, with no time limit, and you redeem it at their next visit.
+</Details>
+
 ## What your customers see
 
 Their card shows the reward icon on stamp 5, as on the last stamp. When they reach stamp 5, the reward lands on their card with a message on their lock screen. After the last stamp, the card starts again from zero.
 
-## Give the reward at the counter
+## Give a kept reward at the counter
 
 Scan the card as usual. The scanner app lists the reward by name under **Rewards to redeem**. Tap **Redeem** next to it. Their stamps don't change.
 
