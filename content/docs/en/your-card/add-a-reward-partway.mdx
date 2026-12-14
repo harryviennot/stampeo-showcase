@@ -1,0 +1,78 @@
+---
+title: Add a reward partway through your stamp card
+description: Give a smaller reward before the card is full, like 50% off at stamp 5 and a free drink at stamp 10. Customers keep their stamps.
+type: how-to
+audience: [owner]
+keywords: [halfway reward, midway reward, middle reward, second reward, two rewards, multiple rewards, reward tiers, tiered rewards, reward ladder, bonus reward, intermediate reward, discount halfway, half price, 50% off, small reward, reward at stamp 5]
+screens: [/program/settings]
+sources:
+  - web/src/components/program/forms/PartwayRewardsEditor.tsx
+  - web/src/components/program/forms/StackableRewardsField.tsx
+  - web/src/app/(dashboard)/program/settings/page.tsx
+  - web/src/lib/program/partway-rewards.ts
+  - web/messages/en/loyalty-program.json
+  - backend/app/services/programs/stamp_ladder.py
+  - backend/app/services/programs/ladder_write.py
+  - scanner-app/src/locales/en/stamp.json
+related: [give-a-birthday-gift]
+updated: 2026-12-14
+draft: true
+---
+
+Give customers something before their card is full. For example, 50% off a drink at stamp 5 and a free drink at stamp 10. They keep their stamps and carry on to the last reward.
+
+## Before you start
+
+- Only the owner can change rewards.
+- It works on stamp cards, on every plan.
+- A card can have up to 3 rewards partway, plus the one on its last stamp.
+
+## Add the reward
+
+1. Open **Configuration** in the sidebar.
+2. Under **Reward**, select **Add a reward partway**.
+3. In **At stamp**, type the stamp that gives it, for example 5.
+4. Type its name, for example "50% off a drink".
+5. Select **Save changes**.
+
+<OpenInDashboard path="/program/settings" label="Open Configuration" />
+
+The stamps at the top of the page show a gift on every stamp that gives a reward. **Stackable rewards** turns on and stays on, so the card keeps going after the first reward.
+
+## What your customers see
+
+Their card shows the reward icon on stamp 5, as on the last stamp. When they reach stamp 5, the reward lands on their card with a message on their lock screen. After the last stamp, the card starts again from zero.
+
+## Give the reward at the counter
+
+Scan the card as usual. The scanner app lists the reward by name under **Rewards to redeem**. Tap **Redeem** next to it. Their stamps don't change.
+
+<Details summary="Customers who already have stamps">
+A customer below the new stamp gets the reward when they reach it. A customer already past it gets it from their next card. Rewards they already hold stay valid.
+</Details>
+
+<Details summary="Change or remove a reward partway">
+Change its stamp or its name, then select **Save changes**. To remove it, select the bin next to it. Customers who already earned it keep it until they redeem it. Every card updates by itself.
+</Details>
+
+<Details summary="Show how far the next reward is">
+In your card's text, `{{stamps_to_next}}` shows how many stamps are left until the next reward. At stamp 3 on the card above, it shows 2.
+</Details>
+
+<Details summary="Loyalty levels">
+Rewards partway can't be added or changed while loyalty levels are on or being set up. The number of stamps and the last reward stay editable.
+</Details>
+
+## Troubleshooting
+
+<Symptom title="It says &quot;Pick a stamp from 1 to 9.&quot;">
+A reward partway comes before the last stamp. On a 10-stamp card, pick a stamp from 1 to 9. If you lowered the number of stamps, move or remove the rewards that are now past the end.
+</Symptom>
+
+<Symptom title="It says &quot;Another reward is already on this stamp.&quot;">
+Two rewards sit on the same stamp. Move one of them.
+</Symptom>
+
+<Symptom title="I can't find Add a reward partway">
+It shows on stamp cards only, and not while loyalty levels are on or being set up. It also hides once the card has 3 rewards partway, or when every stamp before the last already has one.
+</Symptom>
