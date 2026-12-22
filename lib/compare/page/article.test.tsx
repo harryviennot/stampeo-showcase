@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, mock } from "bun:test";
+import { beforeAll, describe, expect, it } from "bun:test";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -7,6 +7,7 @@ import { CallToAction } from "@/components/blog/mdx/CallToAction";
 import { FeatureCTA } from "@/components/features/FeatureCTA";
 import { FALLBACK_PRICING, formatMoney } from "@/lib/pricing";
 import { loadCatalog } from "@/lib/testing/catalogs";
+import { tracked } from "@/lib/testing/cta-recorder";
 import { checkedDate } from "../checked";
 import { FIXTURES, withUsFacts } from "../__fixtures__";
 import { fixtureView } from "../__fixtures__/view";
@@ -14,23 +15,11 @@ import { COPY } from "./copy";
 import { compileComparisonMDX } from "./mdx";
 import { otherComparisons } from "./load";
 
-// A click is reported by where its link sits, so the tests read the location and href the tracking hook is given.
-type Click = { trackAs: string; href: string };
-const clicks: Click[] = [];
-const realTracking = await import("@/hooks/use-cta-tracking");
-mock.module("@/hooks/use-cta-tracking", () => ({
-  useCtaTracking: (trackAs: string, href: string) => {
-    clicks.push({ trackAs, href });
-    return () => {};
-  },
-}));
-afterAll(() => mock.module("@/hooks/use-cta-tracking", () => realTracking));
-
 const LOCALE = { us: "en", fr: "fr" } as const;
 
-/** The markup of a node on a page in the given locale; `clicks` holds what it reported. */
+/** The markup of a node on a page in the given locale; `tracked` holds the location and href of its buttons. */
 function renderIn(locale: "en" | "fr", node: ReactNode): string {
-  clicks.length = 0;
+  tracked.length = 0;
   return renderToStaticMarkup(
     <NextIntlClientProvider locale={locale} messages={loadCatalog(locale)} timeZone="UTC">
       {node}
@@ -45,7 +34,7 @@ async function render(slug: string) {
     LOCALE[view.page.market],
     <ComparisonArticle view={view} verdict={verdict} body={body} others={otherComparisons(view, FIXTURES)} heroVisual={<div data-hero-visual />} />,
   );
-  return { html, clicks: [...clicks] };
+  return { html, clicks: [...tracked] };
 }
 
 /** The visible words: tags dropped, entities decoded, every kind of space a plain one. */
@@ -415,7 +404,7 @@ describe("where a button or a link reports its click from", () => {
   it("a blog post's call to action keeps its own location unless told otherwise", () => {
     const locationOf = (props: object) => {
       renderIn("en", <CallToAction title="t" buttonText="b" {...props} />);
-      return clicks[0].trackAs;
+      return tracked[0].trackAs;
     };
     expect(locationOf({})).toBe("blog_cta");
     expect(locationOf({ trackAs: "comparison_cta" })).toBe("comparison_cta");
@@ -424,7 +413,7 @@ describe("where a button or a link reports its click from", () => {
   it("a feature page's call to action keeps its own location unless told otherwise", () => {
     const locationOf = (props: object) => {
       renderIn("en", <FeatureCTA title="t" subtitle="s" {...props} />);
-      return clicks[0].trackAs;
+      return tracked[0].trackAs;
     };
     expect(locationOf({})).toBe("feature_cta");
     expect(locationOf({ trackAs: "comparison_final_cta" })).toBe("comparison_final_cta");
@@ -436,7 +425,7 @@ describe("where a button or a link reports its click from", () => {
     const { body } = await compileComparisonMDX(linked);
 
     renderIn("en", body);
-    expect(clicks).toContainEqual({ trackAs: "comparison_link", href: "/onboarding" });
-    expect(clicks.map((click) => click.trackAs)).not.toContain("blog_link");
+    expect(tracked).toContainEqual({ trackAs: "comparison_link", href: "/onboarding" });
+    expect(tracked.map((click) => click.trackAs)).not.toContain("blog_link");
   });
 });
