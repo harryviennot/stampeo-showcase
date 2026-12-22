@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, it, mock } from "bun:test";
+import { describe, expect, it } from "bun:test";
 import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ComparisonArticle } from "@/components/compare/ComparisonArticle";
@@ -8,11 +8,6 @@ import { allComparisonPages } from "../content";
 import { buildStampeoColumn } from "../stampeo";
 import { otherComparisons, loadComparison } from "./load";
 import { compileComparisonMDX } from "./mdx";
-
-// Clicks need a Next request to be tracked; this test is about the words on the page.
-const realTracking = await import("@/hooks/use-cta-tracking");
-mock.module("@/hooks/use-cta-tracking", () => ({ useCtaTracking: () => () => {} }));
-afterAll(() => mock.module("@/hooks/use-cta-tracking", () => realTracking));
 
 describe.each(allComparisonPages().map((page) => [`${page.locale}/${page.slug}`, page] as const))(
   "the page content/compare/%s",
